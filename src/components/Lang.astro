@@ -1,0 +1,8 @@
+---
+const { lang = 'en' } = Astro.props;
+---
+<div class="lang" role="group" aria-label="Language">
+  <a href="/" lang="en" aria-current={lang === 'en' ? 'true' : undefined}>EN</a>
+  <a href="/zh-hk/" lang="zh-HK" aria-current={lang === 'zh-HK' ? 'true' : undefined}>繁</a>
+  <a href="/zh-cn/" lang="zh-CN" aria-current={lang === 'zh-CN' ? 'true' : undefined}>简</a>
+</div>

@@ -1,0 +1,31 @@
+---
+import { contact, footerNav } from '../data/site';
+import { t } from '../data/i18n';
+import Lang from './Lang.astro';
+const { lang = 'en' } = Astro.props;
+const s = t[lang];
+---
+<footer class="t-deep footer">
+  <div class="wrap">
+    <div class="footer__grid">
+      <div class="stack" style="gap:22px">
+        <img src="/brand/logo/lipad-wordmark-vellum.svg" alt="Lipad Aviation" width="200" height="61" style="width:200px;height:auto" />
+        <p class="small" style="max-width:24em">{s.footer}</p>
+        <img src="/brand/logo/lipad-glyph-vellum.svg" alt="" width="56" height="52" style="width:56px;opacity:.8" />
+      </div>
+      {footerNav.map((col) => (
+        <nav aria-label={col.title}>
+          <p class="eyebrow">{col.title}</p>
+          {col.links.map(([href, label]) => <a class="small" href={href}>{label}</a>)}
+        </nav>
+      ))}
+    </div>
+    <div class="footer__base">
+      <p class="small">© 2026 {contact.company}. Lipad Aviation {s.legal}</p>
+      <div class="actions" style="gap:24px">
+        <a class="small" href="/contact/">Contact</a>
+        <Lang lang={lang} />
+      </div>
+    </div>
+  </div>
+</footer>

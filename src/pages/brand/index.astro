@@ -1,0 +1,384 @@
+---
+import Base from '../../layouts/Base.astro';
+
+const hex2rgb = (h: string) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
+const cmyk = (h: string) => {
+  const [r, g, b] = hex2rgb(h).map((v) => v / 255);
+  const k = 1 - Math.max(r, g, b);
+  if (k === 1) return [0, 0, 0, 100];
+  return [(1 - r - k) / (1 - k), (1 - g - k) / (1 - k), (1 - b - k) / (1 - k), k].map((v) => Math.round(v * 100));
+};
+const lum = (h: string) => { const c = hex2rgb(h).map((v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }); return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]; };
+const ratio = (a: string, b: string) => { const [x, y] = [lum(a), lum(b)].sort((m, n) => n - m); return (x + 0.05) / (y + 0.05); };
+
+const core = [
+  { name: 'Hangar Olive', token: '--hangar', hex: '#3A3D2B', ink: '#E7E2CF', use: 'The ground. Heroes, bands, the app tile.' },
+  { name: 'Lacquer', token: '--lacquer', hex: '#1F2119', ink: '#E7E2CF', use: 'The deepest band, header and footer; text on light grounds.' },
+  { name: 'Vellum', token: '--vellum', hex: '#E7E2CF', ink: '#1F2119', use: 'Text and marks on olive and lacquer.' },
+  { name: 'Jade', token: '--jade', hex: '#9DB3A1', ink: '#1F2119', use: 'The single accent: rules, markers, active states.' },
+];
+const support = [
+  { name: 'Bone', token: '--bone', hex: '#F2EFE4', ink: '#1F2119', use: 'Paper ground for reading bands.' },
+  { name: 'Stone', token: '--stone', hex: '#B9B29A', ink: '#1F2119', use: 'Muted text on olive and lacquer.' },
+  { name: 'Moss', token: '--moss', hex: '#5B5E45', ink: '#E7E2CF', use: 'Muted text on bone and vellum.' },
+  { name: 'Jade Deep', token: '--jade-deep', hex: '#4E6B57', ink: '#F2EFE4', use: 'The accent on light grounds.' },
+];
+const pairs = [
+  ['Vellum on Hangar Olive', '#E7E2CF', '#3A3D2B'], ['Stone on Hangar Olive', '#B9B29A', '#3A3D2B'], ['Jade on Hangar Olive', '#9DB3A1', '#3A3D2B'],
+  ['Vellum on Lacquer', '#E7E2CF', '#1F2119'], ['Lacquer on Bone', '#1F2119', '#F2EFE4'], ['Moss on Bone', '#5B5E45', '#F2EFE4'],
+  ['Jade Deep on Bone', '#4E6B57', '#F2EFE4'], ['Jade on Bone', '#9DB3A1', '#F2EFE4'],
+].map(([n, f, b]) => { const r = ratio(f, b); return { n, f, b, r: r.toFixed(1), grade: r >= 7 ? 'AAA' : r >= 4.5 ? 'AA' : r >= 3 ? 'Large only' : 'Fail' }; });
+const scale = [
+  ['Display XL', 'Bodoni Moda · 400 · 92px · 0.98', 'display-xl', 'Tell us where you want to be.'],
+  ['Display L', 'Bodoni Moda · 400 · 62px · 1.04', 'display-l', 'One relationship, the whole journey.'],
+  ['Display M', 'Bodoni Moda · 400 · 44px · 1.1', 'display-m', 'Time and access, not better care.'],
+  ['Headline', 'Bodoni Moda · 500 · 28px · 1.2', 'headline', 'Private jets'],
+  ['Lead', 'Hanken Grotesk · 400 · 20px · 1.6', 'lead', 'We hold no aircraft, so we have no fleet to defend.'],
+  ['Body', 'Hanken Grotesk · 400 · 16px · 27px', 'body', 'Every aircraft comes from a licensed operator, checked for your specific flight.'],
+  ['Eyebrow', 'Hanken Grotesk · 600 · 11px · +0.24em · caps', 'eyebrow', 'Private aviation house · London'],
+  ['Data', 'IBM Plex Mono · 400 · 13px · +0.04em', 'data', 'EGLF → VHHH · 9,660 km · c. 11h 30m'],
+];
+const sayAvoid = [
+  { h: 'Say the useful thing', p: 'Name the airport, the block time, the trade-off. A fact beats an adjective every time.', rows: [['Farnborough adds twenty minutes by road and saves forty in the queue.', 'A seamless, world-class departure experience.'], ['The aircraft that fits six with skis is a midsize jet.', 'Our unparalleled fleet options.'], ['A same-day return is often better value than two one-ways.', 'Unbeatable prices on every flight!']] },
+  { h: 'Say what we do not do', p: 'Candour is the luxury. Clients trust a broker who states the limits before they matter.', rows: [['We hold no aircraft, so we have no fleet to defend.', 'Our extensive fleet is at your disposal.'], ['We do not promise a landing site before it is confirmed.', 'Land anywhere you like.'], ['Membership buys time and access, never better care.', 'Members enjoy a superior level of service.']] },
+  { h: 'Write to a person', p: 'We for the house, you for the client. Never users, customers or passengers in a heading.', rows: [['Tell us where you want to be.', 'Book your private jet experience now.'], ['Your broker will reply within the hour.', 'A member of our team will get back to you shortly.'], ['Request a charter', 'Click here to learn more']] },
+];
+const exportsList = [
+  ['Crest', [['lipad-crest-lacquer.svg', 'Lacquer'], ['lipad-crest-vellum.svg', 'Vellum']]],
+  ['Lockup, horizontal', [['lipad-lockup-horizontal-lacquer.svg', 'Lacquer'], ['lipad-lockup-horizontal-vellum.svg', 'Vellum']]],
+  ['Lockup, vertical', [['lipad-lockup-vertical-lacquer.svg', 'Lacquer'], ['lipad-lockup-vertical-vellum.svg', 'Vellum']]],
+  ['Wordmark', [['lipad-wordmark-lacquer.svg', 'Lacquer'], ['lipad-wordmark-vellum.svg', 'Vellum']]],
+  ['Glyph', [['lipad-glyph-lacquer.svg', 'Lacquer'], ['lipad-glyph-vellum.svg', 'Vellum']]],
+  ['App icon', [['lipad-app-icon.svg', 'Olive tile']]],
+] as [string, [string, string][]][];
+const tokens = `:root {\n  --hangar: #3A3D2B;\n  --lacquer: #1F2119;\n  --vellum: #E7E2CF;\n  --bone: #F2EFE4;\n  --stone: #B9B29A;\n  --moss: #5B5E45;\n  --jade: #9DB3A1;\n  --jade-deep: #4E6B57;\n  --font-display: "Bodoni Moda", Didot, Georgia, serif;\n  --font-text: "Hanken Grotesk", "Helvetica Neue", Arial, sans-serif;\n  --font-data: "IBM Plex Mono", ui-monospace, Menlo, monospace;\n}`;
+const sections = [['foundation', 'Foundation'], ['marks', 'Marks'], ['color', 'Colour palette'], ['typography', 'Typography'], ['voice', 'Tone of voice'], ['applications', 'Applications'], ['exports', 'Exports']];
+---
+<Base title="Lipad Aviation Guidelines" description="Brand guidelines for Lipad Aviation: marks, colour, typography, tone of voice and downloadable assets." bare>
+  <div class="bg" data-theme="dark">
+    <aside class="bg-side">
+      <a class="bg-brand" href="/"><img src="/brand/logo/lipad-wordmark-vellum.svg" alt="Lipad Aviation" class="on-dark" /><img src="/brand/logo/lipad-wordmark-lacquer.svg" alt="" class="on-light" /></a>
+      <button class="bg-menu" type="button" aria-expanded="false" aria-controls="bg-nav">Contents</button>
+      <nav id="bg-nav" class="bg-nav" aria-label="Guidelines">
+        {sections.map(([id, l]) => <a href={`#${id}`} data-spy={id}>{l}</a>)}
+      </nav>
+      <div class="bg-tools">
+        <a href="/brand/lipad-brand-assets.zip" download>↓ Export all assets</a>
+        <button type="button" data-copy={tokens}>⧉ Copy colour tokens</button>
+        <button type="button" class="bg-theme">◐ Light mode</button>
+      </div>
+    </aside>
+
+    <article class="bg-main">
+      <header class="bg-head" id="foundation">
+        <h1>Lipad Aviation Guidelines</h1>
+        <p>Private aviation house, London. One relationship, the whole journey.</p>
+      </header>
+
+      <section class="bg-sec">
+        <h2>Introduction</h2>
+        <figure class="bg-hero"><img src="/images/relief.webp" alt="The Lipad crest carved into a limestone tile on olive" /></figure>
+        <div class="bg-prose">
+          <p>Lipad Aviation is an independent private aviation house in London. It arranges private jets and helicopters, and everything on either side of the flight: the car, the house, the table and the reason for the trip. Its identity should feel like a house that has been trusted for generations and still moves at the speed of the day.</p>
+          <p><b>Lipad</b> is Filipino for flight (<i>lipád</i>, said lee-PAHD): the moment of leaving, which is what the house really arranges. The crest carries the same idea. Two red-crowned cranes, symbols of flight and longevity, stand on a bank of cloud while a jade disc rises between them as the morning sun. Around them sits an instrument ring taken from an attitude indicator: heritage inside, precision around it.</p>
+          <p>Hangar Olive and Lacquer give the brand its ground, Vellum carries the words, and Jade is the single accent. Bodoni Moda speaks for the house; Hanken Grotesk does the explaining; IBM Plex Mono sets the flight data. Photography is calm, wide and slightly underexposed.</p>
+        </div>
+      </section>
+
+      <section class="bg-sec" id="marks">
+        <h2>Logotype scale</h2>
+        <div class="bg-card bg-scale">
+          {[72, 60, 48, 38, 30, 24, 18].map((h) => (
+            <div class="bg-scale-row"><img src="/brand/logo/lipad-lockup-horizontal-vellum.svg" alt={`Lipad lockup at ${h} pixels`} style={`height:${h}px`} class="on-dark" /><img src="/brand/logo/lipad-lockup-horizontal-lacquer.svg" alt="" style={`height:${h}px`} class="on-light" /><span>{h} px</span></div>
+          ))}
+        </div>
+        <p class="bg-note">Use the supplied lockup as a single piece of artwork. Below 48px tall the crest loses its feathers: switch to the wordmark alone, and below 32px to the glyph or app icon. Clear space on every side equals the height of the A in LIPAD.</p>
+      </section>
+
+      <section class="bg-sec">
+        <h2>Mark construction</h2>
+        <div class="bg-card bg-construct">
+          <img src="/brand/logo/lipad-crest-vellum.svg" alt="The Lipad crest" class="on-dark" /><img src="/brand/logo/lipad-crest-lacquer.svg" alt="" class="on-light" />
+          <ol>
+            <li><b>Instrument ring</b><span>5° ticks, 30° majors and four cardinal diamonds, after an attitude indicator. Never rotate it.</span></li>
+            <li><b>Rising disc</b><span>A jade bi disc rising as the morning sun. It stands alone as the glyph.</span></li>
+            <li><b>Cranes</b><span>Perfectly mirrored, wings raised. Flight and longevity.</span></li>
+            <li><b>Cloud bank</b><span>The ground the cranes stand on and rise from.</span></li>
+          </ol>
+        </div>
+        <p class="bg-note">The crest is drawn for screens and review. Commission an engraver's redraw of the feathers before it is printed, embossed or registered.</p>
+      </section>
+
+      <section class="bg-sec">
+        <h2>Colour versions</h2>
+        <div class="bg-two">
+          <figure class="bg-version" style="background:#F2EFE4"><img src="/brand/logo/lipad-lockup-vertical-lacquer.svg" alt="Lacquer lockup on Bone" /><figcaption><span>Lacquer on light grounds</span><a href="/brand/logo/lipad-lockup-vertical-lacquer.svg" download>SVG</a></figcaption></figure>
+          <figure class="bg-version" style="background:#3A3D2B"><img src="/brand/logo/lipad-lockup-vertical-vellum.svg" alt="Vellum lockup on Hangar Olive" /><figcaption style="color:#E7E2CF"><span>Vellum on olive, lacquer and dark photography</span><a href="/brand/logo/lipad-lockup-vertical-vellum.svg" download>SVG</a></figcaption></figure>
+        </div>
+        <p class="bg-note">The marks are single-ink. Never recolour them in jade or gold, add an outline, gradient or shadow, or place them on a busy part of a photograph.</p>
+      </section>
+
+      <section class="bg-sec" id="color">
+        <div class="bg-sec-head"><h2>Core palette</h2><button type="button" class="bg-icon" data-copy={tokens} aria-label="Copy colour tokens">⧉</button></div>
+        <div class="bg-swatches">
+          {core.map((c) => (
+            <div class="bg-swatch" style={`background:${c.hex};color:${c.ink}`}>
+              <b>{c.name}</b>
+              <div class="bg-vals">
+                <button type="button" data-copy={c.hex}><span>HEX</span>{c.hex}</button>
+                <button type="button" data-copy={hex2rgb(c.hex).join(', ')}><span>RGB</span>{hex2rgb(c.hex).join(', ')}</button>
+                <button type="button" data-copy={cmyk(c.hex).join(', ')}><span>CMYK</span>{cmyk(c.hex).join(', ')}</button>
+              </div>
+            </div>
+          ))}
+        </div>
+        <div class="bg-swatches bg-swatches--small">
+          {support.map((c) => (
+            <div class="bg-swatch" style={`background:${c.hex};color:${c.ink}`}><b>{c.name}</b><button type="button" data-copy={c.hex}><span>HEX</span>{c.hex}</button></div>
+          ))}
+        </div>
+        <p class="bg-note">Olive is the brand's ground and Lacquer its deepest band. Vellum carries every word on them. Jade is the single accent: spend it on rules, markers and active states, never on a large fill. Gold is deliberately absent; most of the category already uses it.</p>
+      </section>
+
+      <section class="bg-sec">
+        <h2>Colour proportions</h2>
+        <div class="bg-prop">
+          <div style="flex:50;background:#3A3D2B;color:#E7E2CF"><b>Hangar Olive</b><span>50%</span></div>
+          <div style="flex:20;background:#1F2119;color:#E7E2CF"><b>Lacquer</b><span>20%</span></div>
+          <div style="flex:24;background:#F2EFE4;color:#1F2119"><b>Bone and Vellum</b><span>24%</span></div>
+          <div style="flex:6;background:#9DB3A1;color:#1F2119"><b>Jade</b><span>6%</span></div>
+        </div>
+        <p class="bg-note">Most pages open on olive, move to bone for anything read for more than a minute, and close on lacquer. Jade stays scarce so that wherever it appears, it means something.</p>
+      </section>
+
+      <section class="bg-sec">
+        <h2>Readable combinations</h2>
+        <div class="bg-table">
+          {pairs.map((p) => (
+            <div class="bg-row"><span class="bg-aa" style={`background:${p.b};color:${p.f}`}>Aa</span><b>{p.n}</b><span class="bg-mono">{p.r}:1</span><span class={`bg-grade ${p.grade === 'Fail' ? 'is-fail' : ''}`}>{p.grade}</span></div>
+          ))}
+        </div>
+        <p class="bg-note">Use AA or AAA pairs for paragraphs, contact details and interface labels. Jade on Bone is for rules and markers only, never for text. Ratios are WCAG 2 contrast for these exact hex values.</p>
+      </section>
+
+      <section class="bg-sec" id="typography">
+        <h2>Type system</h2>
+        <div class="bg-specimen"><p class="bg-spec-display">Bodoni Moda: Tell us where you want to be.</p><a href="https://fonts.google.com/specimen/Bodoni+Moda" target="_blank" rel="noopener">Explore Bodoni Moda ↗</a></div>
+        <p class="bg-note">Bodoni Moda is the voice of the house: headlines, route cities, service names and client words in italic. Sentence case, generous space, never tracked out.</p>
+        <div class="bg-specimen"><p class="bg-spec-text">Hanken Grotesk: We hold no aircraft, so we have no fleet to defend.</p><a href="https://fonts.google.com/specimen/Hanken+Grotesk" target="_blank" rel="noopener">Explore Hanken Grotesk ↗</a></div>
+        <p class="bg-note">Hanken Grotesk does the explaining: leads, body copy, labels and buttons. Eyebrows and buttons are set in capitals with open tracking.</p>
+        <div class="bg-specimen"><p class="bg-spec-data">IBM Plex Mono: EGLF → VHHH · 9,660 km · c. 11h 30m</p><a href="https://fonts.google.com/specimen/IBM+Plex+Mono" target="_blank" rel="noopener">Explore IBM Plex Mono ↗</a></div>
+        <p class="bg-note">IBM Plex Mono sets the flight data: ICAO codes, distances, block times and seat counts. Show the real numbers, set like a flight plan. Chinese pages use Noto Serif and Noto Sans in Traditional or Simplified, never the Latin faces.</p>
+      </section>
+
+      <section class="bg-sec">
+        <h2>Type scale</h2>
+        <div class="bg-typescale">
+          {scale.map(([n, spec, cls, sample]) => (
+            <div class="bg-ts-row"><div class="bg-ts-meta"><span>{n}</span><span>{spec}</span></div><p class={`bg-ts-${cls}`}>{sample}</p></div>
+          ))}
+        </div>
+      </section>
+
+      <section class="bg-sec" id="voice">
+        <h2>Tone of voice</h2>
+        <div class="bg-prose">
+          <p>Lipad sounds like a senior broker who has done this for thirty years and has nothing to prove: quiet, exact, a little dry, and always on the client's side. Say the useful thing, show the number instead of the adjective, and state the limits before they matter.</p>
+          <p>Write in British English and sentence case. Use we for the house and you for the client. No superlatives, no exclamation marks, no em dashes. Chinese copy is written by native copywriters for Hong Kong and for the mainland, addressing the client as 您, with the same restraint.</p>
+        </div>
+        <h3 class="bg-h3">A direct conversation about the journey</h3>
+        <dl class="bg-examples">
+          <div><dt>Signature</dt><dd>One relationship, the whole journey.</dd></div>
+          <div><dt>Headline</dt><dd>Tell us where you want to be.</dd></div>
+          <div><dt>Brand statement</dt><dd>Lipad arranges the aircraft, and everything on either side of it.</dd></div>
+          <div><dt>Membership</dt><dd>Membership buys time and access. Never better care.</dd></div>
+          <div><dt>Call to action</dt><dd>Request a charter.</dd></div>
+        </dl>
+        {sayAvoid.map((g) => (
+          <div class="bg-sa">
+            <h3 class="bg-h3">{g.h}</h3>
+            <p class="bg-note" style="margin-top:0">{g.p}</p>
+            <div class="bg-sa-table"><div class="bg-sa-head"><span>Say</span><span>Avoid</span></div>{g.rows.map(([s, a]) => <div class="bg-sa-row"><span>{s}</span><span>{a}</span></div>)}</div>
+          </div>
+        ))}
+      </section>
+
+      <section class="bg-sec" id="applications">
+        <h2>One brand across screen sizes</h2>
+        <div class="bg-apps">
+          <figure class="bg-app bg-app--wide"><img src="/brand/apps/home-desktop.webp" alt="The Lipad homepage on desktop" /></figure>
+          <figure class="bg-app bg-app--phone"><img src="/brand/apps/home-phone.webp" alt="The Lipad homepage on a phone" /><img src="/brand/apps/route-phone.webp" alt="A Lipad route page on a phone" /></figure>
+          <figure class="bg-app bg-app--wide"><img src="/brand/apps/membership-desktop.webp" alt="The Lipad membership page" /></figure>
+          <figure class="bg-app bg-app--wide"><img src="/brand/apps/home-zh.webp" alt="The Lipad homepage in Traditional Chinese" /></figure>
+        </div>
+        <h3 class="bg-h3">Photography</h3>
+        <div class="bg-photos">
+          {['hero', 'family', 'tea', 'chauffeur', 'terrace', 'chalet'].map((p) => <img src={`/images/${p}-900.webp`} alt="" />)}
+        </div>
+        <p class="bg-note">Blue hour, mist, cabin light, terraces at dusk. Show the whole journey, not just aircraft. Keep faces discreet and never show logos or tail registrations. Every image carries one grade: lifted blacks, olive shadows, warm highlights, fine grain. The current set is generated for review; replace it with a commissioned shoot held to the same grade.</p>
+      </section>
+
+      <section class="bg-sec" id="exports">
+        <h2>Export assets</h2>
+        <div class="bg-export-actions">
+          <a href="/brand/lipad-brand-assets.zip" download>↓ Export all assets</a>
+          <button type="button" data-copy={tokens}>⧉ Copy colour tokens</button>
+        </div>
+        {exportsList.map(([title, files]) => (
+          <div class="bg-export">
+            <h3 class="bg-h3">{title}</h3>
+            <div class="bg-export-grid">
+              {files.map(([f, l]) => (
+                <a class="bg-export-tile" href={`/brand/logo/${f}`} download style={`background:${f.includes('vellum') ? '#3A3D2B' : f.includes('app-icon') ? '#2A2C22' : '#F2EFE4'};color:${f.includes('lacquer') ? '#1F2119' : '#E7E2CF'}`}>
+                  <img src={`/brand/logo/${f}`} alt={`${title}, ${l}`} /><span>{l} · SVG ↓</span>
+                </a>
+              ))}
+            </div>
+          </div>
+        ))}
+        <p class="bg-note">© 2026 Lipad Aviation. Guidelines version 1.0, November 2026.</p>
+      </section>
+    </article>
+    <div class="bg-toast" role="status" aria-live="polite"></div>
+  </div>
+
+  <style is:global>
+    .bg{--c-bg:#16170F;--c-panel:#1F2119;--c-line:rgba(231,226,207,.12);--c-ink:#ECE8DA;--c-mute:#A39F8C;display:grid;grid-template-columns:240px minmax(0,1fr);min-height:100vh;background:var(--c-bg);color:var(--c-ink);font-family:var(--font-text)}
+    .bg[data-theme="light"]{--c-bg:#F6F4EC;--c-panel:#ECE8DA;--c-line:rgba(31,33,25,.12);--c-ink:#1F2119;--c-mute:#5B5E45}
+    .bg .on-light{display:none}.bg[data-theme="light"] .on-light{display:block}.bg[data-theme="light"] .on-dark{display:none}
+    body:has(.bg){background:#16170F}
+    .bg-side{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;gap:36px;padding:28px 24px;border-right:1px solid var(--c-line)}
+    .bg-brand img{width:120px;height:auto}
+    .bg-nav{display:flex;flex-direction:column;gap:2px}
+    .bg-nav a{font-size:13px;line-height:20px;color:var(--c-mute);text-decoration:none;padding:6px 0 6px 12px;border-left:1px solid transparent}
+    .bg-nav a:hover{color:var(--c-ink)}
+    .bg-nav a.is-active{color:var(--c-ink);border-left-color:var(--jade)}
+    .bg-tools{margin-top:auto;display:flex;flex-direction:column;gap:6px}
+    .bg-tools a,.bg-tools button,.bg-export-actions a,.bg-export-actions button{appearance:none;background:none;border:0;color:var(--c-mute);font:inherit;font-size:13px;line-height:20px;text-align:left;cursor:pointer;padding:6px 0;text-decoration:none}
+    .bg-tools a:hover,.bg-tools button:hover{color:var(--c-ink)}
+    .bg-menu{display:none}
+    .bg-main{max-width:920px;width:100%;margin:0 auto;padding:72px clamp(16px,4vw,48px) 120px}
+    .bg-head h1{font-family:var(--font-display);font-weight:400;font-size:clamp(34px,4vw,48px);line-height:1.05;margin:0;letter-spacing:-.01em}
+    .bg-head p{margin:12px 0 0;color:var(--c-mute);font-size:15px}
+    .bg-sec{padding-top:88px}
+    .bg-sec h2{font-family:var(--font-display);font-weight:400;font-size:28px;line-height:1.2;margin:0 0 22px;padding-bottom:16px;border-bottom:1px solid var(--c-line)}
+    .bg-sec-head{display:flex;justify-content:space-between;align-items:flex-start;border-bottom:1px solid var(--c-line);margin-bottom:22px}
+    .bg-sec-head h2{border:0;margin:0;padding-bottom:16px}
+    .bg-icon{appearance:none;background:none;border:1px solid var(--c-line);color:var(--c-mute);width:34px;height:34px;border-radius:2px;cursor:pointer}
+    .bg-h3{font-family:var(--font-text);font-weight:600;font-size:16px;margin:44px 0 10px;color:var(--c-ink)}
+    .bg-prose p,.bg-note{font-size:15px;line-height:1.7;color:var(--c-mute);max-width:62ch;margin:20px 0 0}
+    .bg-prose p b{color:var(--c-ink);font-weight:600}
+    .bg-hero{margin:0;background:#3A3D2B}
+    .bg-hero img{width:100%;aspect-ratio:16/9;object-fit:cover}
+    .bg-card{background:var(--c-panel);border:1px solid var(--c-line);padding:32px}
+    .bg-scale{display:flex;flex-direction:column;gap:22px}
+    .bg-scale-row{display:flex;align-items:center;justify-content:space-between;gap:24px;padding-bottom:22px;border-bottom:1px solid var(--c-line)}
+    .bg-scale-row:last-child{border:0;padding-bottom:0}
+    .bg-scale-row img{width:auto;max-width:80%}
+    .bg-scale-row span,.bg-mono{font-family:var(--font-data);font-size:12px;color:var(--c-mute)}
+    .bg-construct{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:center}
+    .bg-construct img{width:100%;max-width:340px}
+    .bg-construct ol{list-style:none;margin:0;padding:0;counter-reset:c;display:flex;flex-direction:column;gap:18px}
+    .bg-construct li{counter-increment:c;display:grid;grid-template-columns:28px minmax(0,1fr);gap:4px 10px}
+    .bg-construct li::before{content:counter(c,decimal-leading-zero);font-family:var(--font-data);font-size:12px;color:var(--jade);grid-row:span 2}
+    .bg-construct b{font-weight:600;font-size:15px}
+    .bg-construct span{font-size:14px;line-height:1.55;color:var(--c-mute)}
+    .bg-two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+    .bg-version{margin:0;padding:36px 28px 20px;display:flex;flex-direction:column;gap:24px;align-items:center}
+    .bg-version img{width:72%}
+    .bg-version figcaption{width:100%;display:flex;justify-content:space-between;gap:12px;font-size:12px;color:#1F2119}
+    .bg-version a{color:inherit;font-family:var(--font-data)}
+    .bg-swatches{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+    .bg-swatch{display:flex;flex-direction:column;justify-content:space-between;gap:56px;min-height:300px;padding:18px;border:1px solid var(--c-line)}
+    .bg-swatches--small{margin-top:12px}
+    .bg-swatches--small .bg-swatch{min-height:120px;gap:20px}
+    .bg-swatch b{font-weight:500;font-size:15px}
+    .bg-vals{display:flex;flex-direction:column;gap:4px}
+    .bg-swatch button{appearance:none;background:none;border:0;color:inherit;font-family:var(--font-data);font-size:11.5px;text-align:left;cursor:pointer;padding:3px 0;display:grid;grid-template-columns:44px auto}
+    .bg-swatch button span{opacity:.65}
+    .bg-swatch button:hover{text-decoration:underline}
+    .bg-prop{display:flex;height:150px;border:1px solid var(--c-line)}
+    .bg-prop div{display:flex;flex-direction:column;justify-content:space-between;padding:14px;min-width:0;overflow:hidden}
+    .bg-prop b{font-weight:500;font-size:13px;white-space:nowrap}
+    .bg-prop span{font-family:var(--font-data);font-size:12px}
+    .bg-table{border-top:1px solid var(--c-line)}
+    .bg-row{display:grid;grid-template-columns:52px minmax(0,1fr) 70px 90px;gap:16px;align-items:center;padding:12px 0;border-bottom:1px solid var(--c-line)}
+    .bg-aa{width:44px;height:32px;display:grid;place-items:center;font-family:var(--font-display);font-size:16px;border:1px solid var(--c-line)}
+    .bg-row b{font-weight:500;font-size:14px}
+    .bg-grade{justify-self:end;font-family:var(--font-data);font-size:11px;padding:3px 8px;border:1px solid var(--c-line);color:var(--c-ink)}
+    .bg-grade.is-fail{color:#D98A7A}
+    .bg-specimen{display:flex;justify-content:space-between;align-items:baseline;gap:20px;padding:22px 0 10px;border-bottom:1px solid var(--c-line)}
+    .bg-specimen a{font-size:12px;color:var(--c-mute);white-space:nowrap}
+    .bg-spec-display{font-family:var(--font-display);font-size:30px;line-height:1.2;margin:0}
+    .bg-spec-text{font-size:22px;line-height:1.35;margin:0}
+    .bg-spec-data{font-family:var(--font-data);font-size:17px;margin:0}
+    .bg-typescale{border-top:1px solid var(--c-line)}
+    .bg-ts-row{padding:20px 0 24px;border-bottom:1px solid var(--c-line)}
+    .bg-ts-meta{display:flex;justify-content:space-between;gap:16px;font-size:11px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--c-mute);margin-bottom:12px}
+    .bg-ts-meta span:last-child{font-family:var(--font-data);font-weight:400;letter-spacing:.02em;text-transform:none}
+    .bg-typescale p{margin:0}
+    .bg-ts-display-xl{font-family:var(--font-display);font-size:clamp(40px,6vw,72px);line-height:1}
+    .bg-ts-display-l{font-family:var(--font-display);font-size:clamp(32px,4.4vw,56px);line-height:1.05}
+    .bg-ts-display-m{font-family:var(--font-display);font-size:clamp(28px,3.2vw,42px);line-height:1.1}
+    .bg-ts-headline{font-family:var(--font-display);font-weight:500;font-size:28px;line-height:1.2}
+    .bg-ts-lead{font-size:20px;line-height:1.6}
+    .bg-ts-body{font-size:16px;line-height:27px;color:var(--c-mute)}
+    .bg-ts-eyebrow{font-size:11px;font-weight:600;letter-spacing:.24em;text-transform:uppercase;color:var(--c-mute)}
+    .bg-ts-data{font-family:var(--font-data);font-size:13px;letter-spacing:.04em;color:var(--c-mute)}
+    .bg-examples{margin:0;border-top:1px solid var(--c-line)}
+    .bg-examples div{display:grid;grid-template-columns:160px minmax(0,1fr);gap:16px;padding:16px 0;border-bottom:1px solid var(--c-line)}
+    .bg-examples dt{font-size:11px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--c-mute);padding-top:6px}
+    .bg-examples dd{margin:0;font-family:var(--font-display);font-size:22px;line-height:1.3}
+    .bg-sa-table{border-top:1px solid var(--c-line);margin-top:16px}
+    .bg-sa-head,.bg-sa-row{display:grid;grid-template-columns:1fr 1fr;gap:24px;padding:12px 0;border-bottom:1px solid var(--c-line);font-size:14px;line-height:1.5}
+    .bg-sa-head span{font-size:11px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--c-mute)}
+    .bg-sa-row span:last-child{color:var(--c-mute);text-decoration:line-through;text-decoration-color:rgba(217,138,122,.6)}
+    .bg-apps{display:grid;grid-template-columns:1fr;gap:16px}
+    .bg-app{margin:0;background:var(--c-panel);border:1px solid var(--c-line);padding:20px}
+    .bg-app img{width:100%;height:auto}
+    .bg-app--phone{display:flex;justify-content:center;gap:24px;background:#3A3D2B}
+    .bg-app--phone img{width:min(38%,240px);border-radius:22px;border:1px solid rgba(231,226,207,.25)}
+    .bg-photos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+    .bg-photos img{width:100%;aspect-ratio:4/3;object-fit:cover}
+    .bg-export-actions{display:flex;flex-wrap:wrap;gap:8px}
+    .bg-export-actions a,.bg-export-actions button{flex:1;min-width:200px;border:1px solid var(--c-line);padding:14px 16px;color:var(--c-ink)}
+    .bg-export-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+    .bg-export-tile{aspect-ratio:1/1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:20px;text-decoration:none;border:1px solid var(--c-line)}
+    .bg-export-tile img{max-width:72%;max-height:60%;object-fit:contain}
+    .bg-export-tile span{font-family:var(--font-data);font-size:11px;opacity:.8}
+    .bg-toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#E7E2CF;color:#1F2119;padding:10px 16px;font-size:13px;opacity:0;transition:opacity .2s;pointer-events:none}
+    .bg-toast.is-on{opacity:1}
+    @media (max-width:900px){
+      .bg{grid-template-columns:1fr}
+      .bg-side{position:sticky;top:0;z-index:5;height:auto;flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px;background:var(--c-bg);border-right:0;border-bottom:1px solid var(--c-line)}
+      .bg-menu{display:block;appearance:none;background:none;border:1px solid var(--c-line);color:var(--c-ink);font:inherit;font-size:13px;padding:8px 14px;cursor:pointer;min-height:40px}
+      .bg-nav{display:none;width:100%}.bg-nav.is-open{display:flex}
+      .bg-tools{display:none}
+      .bg-swatches{grid-template-columns:1fr 1fr}
+      .bg-construct,.bg-two{grid-template-columns:1fr}
+      .bg-export-grid{grid-template-columns:1fr 1fr}
+      .bg-row{grid-template-columns:44px minmax(0,1fr) 60px}.bg-grade{grid-column:2/-1;justify-self:start}
+      .bg-examples div{grid-template-columns:1fr;gap:4px}
+      .bg-prop b{white-space:normal}
+    }
+  </style>
+  <script>
+    const root = document.querySelector('.bg') as HTMLElement;
+    const toast = document.querySelector('.bg-toast') as HTMLElement;
+    const say = (m: string) => { toast.textContent = m; toast.classList.add('is-on'); setTimeout(() => toast.classList.remove('is-on'), 1600); };
+    document.querySelectorAll<HTMLElement>('[data-copy]').forEach((b) => b.addEventListener('click', async () => {
+      const v = b.dataset.copy ?? '';
+      try { await navigator.clipboard.writeText(v); say(`Copied ${v.length > 24 ? 'tokens' : v}`); } catch { say('Copy not available here'); }
+    }));
+    const themeBtn = document.querySelector('.bg-theme') as HTMLElement;
+    const setTheme = (t: string) => { root.dataset.theme = t; themeBtn.textContent = t === 'dark' ? '◐ Light mode' : '◑ Dark mode'; try { localStorage.setItem('lipad-brand-theme', t); } catch {} };
+    try { const s = localStorage.getItem('lipad-brand-theme'); if (s) setTheme(s); } catch {}
+    themeBtn.addEventListener('click', () => setTheme(root.dataset.theme === 'dark' ? 'light' : 'dark'));
+    const menu = document.querySelector('.bg-menu') as HTMLElement; const nav = document.getElementById('bg-nav') as HTMLElement;
+    menu.addEventListener('click', () => { const o = nav.classList.toggle('is-open'); menu.setAttribute('aria-expanded', String(o)); });
+    nav.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => nav.classList.remove('is-open')));
+    const links = [...document.querySelectorAll<HTMLAnchorElement>('[data-spy]')];
+    const obs = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) links.forEach((l) => l.classList.toggle('is-active', l.dataset.spy === e.target.id)); }), { rootMargin: '-20% 0px -70% 0px' });
+    links.forEach((l) => { const t = document.getElementById(l.dataset.spy!); if (t) obs.observe(t); });
+  </script>
+</Base>

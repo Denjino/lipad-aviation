@@ -1,0 +1,101 @@
+---
+import Base from '../../layouts/Base.astro';
+import EnquiryBar from '../../components/EnquiryBar.astro';
+import RouteLine from '../../components/RouteLine.astro';
+import Faq from '../../components/Faq.astro';
+import Closing from '../../components/Closing.astro';
+import { routes } from '../../data/site';
+const cats = [
+  ['Very light jets', '2 to 4 guests · under 2 hours', 'Short European sectors for small groups. The least expensive way to fly privately, with real limits on cabin and baggage.'],
+  ['Light jets', '4 to 7 guests · up to 3 hours', 'The workhorse of London to Western Europe. The usual choice for Paris, Geneva or Amsterdam day trips.'],
+  ['Midsize jets', '6 to 9 guests · up to 4 hours', 'More cabin and luggage, and range that opens up the Mediterranean without a stop. Suits ski trips with bags and boards.'],
+  ['Super-midsize jets', '8 to 10 guests · up to 6 hours', 'Stand-up cabins and longer legs. The usual answer when the sector is over four hours but not transatlantic.'],
+  ['Heavy jets', '10 to 16 guests · up to 9 hours', 'Separate cabin zones, a proper galley, room to work or rest apart. London to New York or the Gulf.'],
+  ['Ultra-long-range jets', '12 to 17 guests · 12 hours and more', 'Non-stop to Asia, the Gulf or the US west coast, with beds and quiet.'],
+];
+const airports = [
+  ['Farnborough', 'EGLF', 'The dedicated business-aviation airport south-west of London, and the most requested departure point.'],
+  ['Biggin Hill', 'EGKB', 'South-east of the city, long established for private movements and often the shorter run from central and east London.'],
+  ['Luton', 'EGGW', 'North of London with substantial private handling, useful for larger aircraft.'],
+  ['London City', 'EGLC', 'Closest field to the financial districts, with aircraft restrictions that shape which types can use it.'],
+  ['Stansted', 'EGSS', 'North-east, with capacity for heavy and long-range aircraft and fewer constraints at unsociable hours.'],
+  ['RAF Northolt', 'EGWU', 'West London, available for civil private movements under its own access arrangements.'],
+];
+const rates = [
+  ['Light jets', '£2,200 to £3,500'], ['Midsize jets', '£3,000 to £4,500'], ['Super-midsize jets', '[£ to confirm]'], ['Heavy jets', '[£ to confirm]'], ['Ultra-long-range jets', '[£ to confirm]'],
+];
+const faqs = [
+  ['How far in advance should I book?', 'Short-notice charter is routine, and same-day departures are often possible. Notice mainly affects choice: the earlier you ask, the wider the range of aircraft and airports we can put in front of you.'],
+  ['Do I charter by the seat or by the aircraft?', 'By the aircraft. The price covers the whole aeroplane and crew for that flight, whether one person travels or the cabin is full.'],
+  ['Who operates the flight?', 'An appropriately licensed third-party operator, named before you pay. Lipad arranges the charter and remains your point of contact throughout; we do not own or operate aircraft.'],
+  ['Can the itinerary change after booking?', 'Usually, within limits. Timing changes are often straightforward; routing, aircraft or passenger numbers depend on the operator’s terms. We set out what is flexible before you commit.'],
+];
+---
+<Base title="Private jet charter from London · Lipad Aviation" description="Private jet charter from Farnborough, Biggin Hill, Luton, London City, Stansted and Northolt. Aircraft categories, airports, cost and how charter works." current="/private-jets/">
+  <section class="page-hero t-deep" style="border-bottom:0;padding-bottom:140px">
+    <div class="wrap split split--end">
+      <div class="stack" style="gap:24px">
+        <p class="crumbs"><a href="/">Home</a> / Private jets</p>
+        <p class="eyebrow eyebrow--accent">Private jet charter</p>
+        <h1 class="display-l">A flight arranged for you alone.</h1>
+      </div>
+      <p class="lead">Your departure time, your passengers, your airport. We source the aircraft from licensed operators and manage the arrangement end to end, from the first enquiry to the car at the other end.</p>
+    </div>
+  </section>
+  <div class="wrap overlap"><EnquiryBar /></div>
+
+  <section class="section" id="categories">
+    <div class="wrap stack" style="gap:40px">
+      <div class="split split--end">
+        <div class="stack" style="gap:20px"><p class="eyebrow">Which aircraft</p><h2 class="display-m">Category decides more than the destination does.</h2></div>
+        <p class="body">Range, cabin size and luggage follow from the category. The right answer depends on the sector, the group and how much of the day you want back. We own none of these, so we recommend whichever fits.</p>
+      </div>
+      <div class="services">
+        {cats.map(([n, d, l]) => (<div class="service service--3"><span class="name">{n}</span><span class="data ink">{d}</span><span class="line">{l}</span></div>))}
+      </div>
+      <p class="note">Guest numbers and ranges are typical for the category; each aircraft is confirmed for your flight.</p>
+    </div>
+  </section>
+
+  <section class="section t-bone">
+    <div class="wrap stack" style="gap:40px">
+      <div class="split split--end">
+        <div class="stack" style="gap:20px"><p class="eyebrow">Departure airports</p><h2 class="display-m">The airport is part of the flight.</h2></div>
+        <p class="body">Where you leave from changes the ground journey, the handling and sometimes the aircraft available on the day. We weigh all three rather than defaulting to one field.</p>
+      </div>
+      <div class="points points--3">
+        {airports.map(([n, c, l]) => (<div class="point"><p class="data" style="color:var(--accent)">{c}</p><h3 class="headline">{n}</h3><p class="body">{l}</p></div>))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="cost">
+    <div class="wrap split split--top">
+      <div class="stack">
+        <p class="eyebrow">What it costs</p>
+        <h2 class="display-m">Priced per flight, never per seat.</h2>
+        <p class="body">There is no rate card: the same city pair can differ substantially with the aircraft, the timing and where that aircraft has to come from. We will not invent a price before quoting, but we will tell you what the market charges per flying hour.</p>
+        <p class="small">What moves the number, roughly in order: aircraft category, flight time, where the aircraft starts, the airports at each end, the season, and one way or return.</p>
+      </div>
+      <dl class="specs">
+        {rates.map(([c, p]) => (<div class="spec" style="grid-template-columns:minmax(0,1fr) auto"><dt>{c}</dt><dd>{p} per flying hour</dd></div>))}
+        <p class="note" style="padding-top:14px">Indicative UK market rates. Your quote names the aircraft, operator and every inclusion.</p>
+      </dl>
+    </div>
+  </section>
+
+  <section class="section t-deep">
+    <div class="wrap stack" style="gap:16px">
+      <div class="actions" style="justify-content:space-between;padding-bottom:16px"><h2 class="display-m">Routes we are asked for most.</h2><a class="btn-text" href="/routes/">All routes <span class="arrow" aria-hidden="true">→</span></a></div>
+      {routes.slice(0, 6).map((r) => <RouteLine r={r} />)}
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap split split--top">
+      <div class="stack"><p class="eyebrow">Common questions</p><h2 class="display-m">Before you charter.</h2></div>
+      <Faq items={faqs} />
+    </div>
+  </section>
+  <Closing />
+</Base>

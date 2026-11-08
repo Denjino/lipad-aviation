@@ -1,0 +1,31 @@
+---
+import { contact } from '../data/site';
+import { t } from '../data/i18n';
+import Lang from './Lang.astro';
+const { lang = 'en' } = Astro.props;
+const s = t[lang];
+const wechatFirst = lang === 'zh-CN';
+---
+<div class="t-deep topbar">
+  <div class="wrap topbar__in">
+    <nav class="channels" aria-label="Speak to a broker">
+      {wechatFirst ? <a href="/contact/#wechat">WeChat</a> : <a href="/contact/#whatsapp">WhatsApp</a>}
+      {wechatFirst ? <a href="/contact/#whatsapp">WhatsApp</a> : <a href="/contact/#wechat">WeChat</a>}
+      <a href="/contact/#phone">{s.call} {contact.phone}</a>
+      <a href="/contact/#email">{s.email}</a>
+    </nav>
+    <div class="topbar__right">
+      <span class="data" data-clock>{s.duty} · London · Hong Kong · New York</span>
+      <Lang lang={lang} />
+    </div>
+  </div>
+</div>
+<script>
+  const el = document.querySelector('[data-clock]');
+  if (el) {
+    const fmt = (tz: string) => new Intl.DateTimeFormat('en-GB', { hour: '2-digit', minute: '2-digit', timeZone: tz }).format(new Date());
+    const label = el.textContent?.split(' · ')[0] ?? '';
+    const paint = () => { el.textContent = `${label} · London ${fmt('Europe/London')} · Hong Kong ${fmt('Asia/Hong_Kong')} · New York ${fmt('America/New_York')}`; };
+    paint(); setInterval(paint, 30000);
+  }
+</script>

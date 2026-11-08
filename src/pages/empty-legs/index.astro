@@ -1,0 +1,98 @@
+---
+import Base from '../../layouts/Base.astro';
+import Faq from '../../components/Faq.astro';
+// Sample rows show the format only. Live legs are shared with members and on request.
+const sample = [
+  ['London', 'EGLF', 'Geneva', 'LSGG', 'Within 3 days', 'Light jet', '7'],
+  ['Nice', 'LFMN', 'London', 'EGLF', 'Weekend window', 'Midsize jet', '8'],
+  ['London', 'EGLF', 'Dubai', 'OMDB', 'Next week', 'Heavy jet', '12'],
+  ['Palma', 'LEPA', 'London', 'EGLF', 'Within 5 days', 'Midsize jet', '9'],
+];
+const faqs = [
+  ['How much cheaper is an empty leg?', 'It varies by route and operator. We do not publish a fixed discount because there is not one: each leg is priced on its own terms, and we tell you the full-charter alternative alongside it.'],
+  ['Can I change the date once booked?', 'Usually not, or only within narrow limits. The date is tied to the charter that created the leg. Tell us the dates you can move on.'],
+  ['What happens if the original charter changes?', 'The empty leg usually changes or disappears with it. For a journey that cannot move, we will recommend a standard charter instead.'],
+  ['How do members hear about them?', 'Access members receive curated alerts on the routes they choose, Priority members see them earlier, and Patrons are offered short-notice legs first. Anyone can register dates below.'],
+];
+---
+<Base title="Empty leg flights · Lipad Aviation" description="Empty leg flights from London: aircraft already flying a route, offered at a reduced rate, with the trade-offs stated plainly." current="/empty-legs/">
+  <section class="page-hero t-deep">
+    <div class="wrap split split--end">
+      <div class="stack" style="gap:24px">
+        <p class="crumbs"><a href="/">Home</a> / Empty legs</p>
+        <p class="eyebrow eyebrow--accent">Empty legs</p>
+        <h1 class="display-l">An aircraft already flying your way.</h1>
+      </div>
+      <div class="stack" style="gap:20px">
+        <p class="lead">An empty leg is a flight an aircraft is making without passengers, repositioning after a charter or returning to base. It is offered at a reduced rate, with less flexibility than a charter built around you.</p>
+        <div class="actions"><a class="btn" href="#register">Register your dates <span class="arrow" aria-hidden="true">→</span></a><a class="btn-text" href="/membership/">Members hear first <span class="arrow" aria-hidden="true">→</span></a></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap stack" style="gap:28px">
+      <div class="actions" style="justify-content:space-between">
+        <div class="stack" style="gap:12px"><p class="eyebrow">How a leg is shown</p><h2 class="display-m">The format members receive.</h2></div>
+        <span class="tag">ILLUSTRATIVE · NOT LIVE AVAILABILITY</span>
+      </div>
+      <div class="legs" role="table" aria-label="Example empty-leg listings">
+        <div class="leg-row leg-row--head" role="row"><span role="columnheader">Route</span><span role="columnheader">Window</span><span role="columnheader">Aircraft</span><span role="columnheader">Seats</span><span role="columnheader"><span class="sr-only">Action</span></span></div>
+        {sample.map(([f, fc, t, tc, w, a, s]) => (
+          <div class="leg-row" role="row">
+            <span class="r" role="cell"><small>{fc} → {tc}</small>{f} to {t}</span>
+            <span class="data ink" role="cell">{w}</span>
+            <span class="data ink" role="cell">{a}</span>
+            <span class="data ink" role="cell">Up to {s}</span>
+            <span role="cell"><a class="btn-text" href="#register">Price on request</a></span>
+          </div>
+        ))}
+      </div>
+      <p class="small">Live legs change by the day and are never published on a fixed schedule. Members receive them as operators release them; anyone can register dates below.</p>
+    </div>
+  </section>
+
+  <section class="section t-bone">
+    <div class="wrap stack" style="gap:44px">
+      <div class="split split--end">
+        <div class="stack" style="gap:20px"><p class="eyebrow">The trade-offs</p><h2 class="display-m">Stated plainly, before you decide.</h2></div>
+        <p class="body">Empty legs suit flexible plans. When the date or the airport cannot move, a standard charter is the better answer, and we will say so.</p>
+      </div>
+      <div class="points points--4">
+        <div class="point"><h3 class="headline">Why it costs less</h3><p class="body">The aircraft is flying that route regardless. Filling the cabin offsets a cost the operator would otherwise absorb.</p></div>
+        <div class="point"><h3 class="headline">Fixed route and time</h3><p class="body">You take the airports and the departure window the aircraft is already flying.</p></div>
+        <div class="point"><h3 class="headline">It can be cancelled</h3><p class="body">If the charter that created the leg changes, the leg usually changes with it.</p></div>
+        <div class="point"><h3 class="headline">Short notice</h3><p class="body">Legs are confirmed a few days out at most, sometimes less.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section t-deep" id="register">
+    <div class="wrap split split--top">
+      <div class="stack">
+        <p class="eyebrow">Register your dates</p>
+        <h2 class="display-l">Tell us where you could go.</h2>
+        <p class="body">Give us rough dates and the routes you would consider. We flag suitable legs as operators release them, with the full-charter price beside each one.</p>
+      </div>
+      <form class="stack" style="gap:32px" name="empty-legs" method="POST" action="/thanks/" data-netlify="true" netlify-honeypot="company-url">
+        <input type="hidden" name="form-name" value="empty-legs" />
+        <p class="sr-only"><label>Leave this empty <input name="company-url" tabindex="-1" autocomplete="off" /></label></p>
+        <div class="form-grid">
+          <div class="field full"><label for="l-routes">Routes you would consider</label><input id="l-routes" name="routes" placeholder="London to anywhere in the Alps" required /></div>
+          <div class="field"><label for="l-dates">Dates</label><input id="l-dates" name="dates" placeholder="Any weekend in March" /></div>
+          <div class="field"><label for="l-pax">Guests</label><input id="l-pax" name="guests" inputmode="numeric" placeholder="How many" /></div>
+          <div class="field"><label for="l-name">Name</label><input id="l-name" name="name" required autocomplete="name" /></div>
+          <div class="field"><label for="l-contact">WhatsApp, WeChat or email</label><input id="l-contact" name="contact" required /></div>
+        </div>
+        <div class="actions"><button class="btn" type="submit">Register dates <span class="arrow" aria-hidden="true">→</span></button><span class="small">No commitment. We only contact you about matching legs.</span></div>
+      </form>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap split split--top">
+      <div class="stack"><p class="eyebrow">Common questions</p><h2 class="display-m">About empty legs.</h2></div>
+      <Faq items={faqs} />
+    </div>
+  </section>
+</Base>

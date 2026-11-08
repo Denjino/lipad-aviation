@@ -1,0 +1,77 @@
+---
+import Base from '../../layouts/Base.astro';
+import EnquiryBar from '../../components/EnquiryBar.astro';
+import RouteLine from '../../components/RouteLine.astro';
+import Faq from '../../components/Faq.astro';
+import Closing from '../../components/Closing.astro';
+import { routes, type Route } from '../../data/site';
+
+export function getStaticPaths() {
+  return routes.map((r) => ({ params: { slug: r.slug }, props: { r } }));
+}
+const { r } = Astro.props as { r: Route };
+const longHaul = r.km >= 3000;
+const related = routes.filter((x) => x.slug !== r.slug && (x.km >= 3000) === longHaul).slice(0, 3);
+const timeline = longHaul
+  ? [
+      ['19:40', 'Collected from home', 'A car briefed on the flight, not on a pickup time. Luggage for the whole family travels with you.'],
+      ['20:40', `${r.from.airport} private terminal`, 'Passports checked in a lounge, then a short drive to the aircraft steps.'],
+      ['21:00', 'Wheels up', 'Dinner served as you asked for it, then the cabin is made up for sleep.'],
+      ['Local', `${r.to.city} private terminal`, 'Immigration and customs handled in the private terminal, usually in minutes.'],
+      ['+20 min', 'Car at the steps', `Your driver in ${r.to.city} already knows the landing time, and the house or hotel expects you.`],
+    ]
+  : [
+      ['08:15', 'Collected from home', 'A car briefed on the flight, not on a pickup time.'],
+      ['09:00', `${r.from.airport} private terminal`, 'Through security in minutes, then a short drive to the steps.'],
+      ['09:20', 'Wheels up', 'Breakfast on board, served as you asked for it.'],
+      ['Local', `Landing in ${r.to.city}`, 'Through the private terminal and straight to the car.'],
+      ['+15 min', 'On your way', 'The car, the helicopter or the house, timed to the landing rather than the schedule.'],
+    ];
+const faqs = [
+  ['How early should we ask?', longHaul ? 'Short notice is routine, but the long-range fleet is smaller. Two to three weeks gives the widest choice of aircraft and slot times.' : 'Same-day and next-day departures are often possible. Asking earlier widens the choice of aircraft and airport.'],
+  ['Will everyone and the luggage fit?', 'Tell us the bags as well as the people. Hold space varies by aircraft, and a long stay needs a different answer to a short one.'],
+  ['What does it cost?', 'Charter is priced per aircraft, not per seat. We send a written shortlist with each option’s cost in money, time and comfort, and the operator named.'],
+];
+---
+<Base title={`Private jet ${r.from.city} to ${r.to.city} · Lipad Aviation`} description={`${r.from.city} to ${r.to.city} by private jet: ${r.km.toLocaleString('en-GB')} km, ${r.block}, ${r.category.toLowerCase()}. ${r.lead}`} current="/routes/">
+  <section class="section" style="padding-top:56px">
+    <div class="wrap split split--top">
+      <div class="stack" style="gap:26px">
+        <p class="crumbs"><a href="/">Home</a> / <a href="/routes/">Routes</a> / {r.from.city} to {r.to.city}</p>
+        <p class="eyebrow eyebrow--accent">{r.from.code} → {r.to.code}</p>
+        <h1 class="display-l">{r.title}</h1>
+        <p class="lead">{r.lead}</p>
+        <dl class="specs">
+          <div class="spec"><dt>Distance</dt><dd>{r.km.toLocaleString('en-GB')} km great circle</dd></div>
+          <div class="spec"><dt>Block time</dt><dd>{r.block}, typical</dd></div>
+          <div class="spec"><dt>Aircraft</dt><dd>{r.category}, e.g. {r.examples}</dd></div>
+          <div class="spec"><dt>Cabin</dt><dd>{r.seats}</dd></div>
+          <div class="spec"><dt>Time change</dt><dd>{r.timeChange}</dd></div>
+          <div class="spec"><dt>Guide price</dt><dd>[Range on request]</dd></div>
+        </dl>
+      </div>
+      <figure class="figure"><img src={`/images/${r.image ?? 'hero'}-900.webp`} alt="" style="aspect-ratio:4/5" /><figcaption class="cap">{r.to.code} · {r.to.city} · {r.to.airport}</figcaption></figure>
+    </div>
+  </section>
+  <div class="wrap" style="padding-bottom:var(--space-section)">
+    <EnquiryBar from={r.from.city} fromHint={`${r.from.code} · ${r.from.airport}`} to={r.to.city} toHint={`${r.to.code} · ${r.to.airport}`} label="Request this route" />
+  </div>
+  <section class="section t-bone">
+    <div class="wrap split split--top split--wide-right">
+      <div class="stack"><p class="eyebrow">How the day runs</p><h2 class="display-m">A sample departure, door to door.</h2><p class="body">Your broker sets the real times around your diary and the airport slots.</p></div>
+      <ol class="timeline">
+        {timeline.map(([tm, h, d]) => (<li class="step"><span class="tm">{tm}</span><span class="dot"></span><div class="tx"><span class="headline" style="font-size:22px">{h}</span><span class="small">{d}</span></div></li>))}
+      </ol>
+    </div>
+  </section>
+  <section class="section t-deep">
+    <div class="wrap split split--top">
+      <div class="stack"><p class="eyebrow">Before you book</p><h2 class="display-m">What people ask about this route.</h2></div>
+      <Faq items={faqs} />
+    </div>
+  </section>
+  <section class="section">
+    <div class="wrap stack" style="gap:0"><p class="eyebrow" style="padding-bottom:8px">Also from London</p>{related.map((x) => <RouteLine r={x} />)}</div>
+  </section>
+  <Closing />
+</Base>

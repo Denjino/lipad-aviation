@@ -1,0 +1,62 @@
+---
+import '@fontsource/bodoni-moda/400.css';
+import '@fontsource/bodoni-moda/500.css';
+import '@fontsource/bodoni-moda/400-italic.css';
+import '@fontsource/hanken-grotesk/400.css';
+import '@fontsource/hanken-grotesk/500.css';
+import '@fontsource/hanken-grotesk/600.css';
+import '@fontsource/ibm-plex-mono/400.css';
+import '../styles/global.css';
+import TopBar from '../components/TopBar.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import Dock from '../components/Dock.astro';
+
+interface Props {
+  title: string;
+  description: string;
+  overHero?: boolean;
+  lang?: 'en' | 'zh-HK' | 'zh-CN';
+  current?: string;
+  bare?: boolean;
+  noindex?: boolean;
+}
+const { title, description, overHero = false, lang = 'en', current = '', bare = false, noindex = false } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+---
+<!doctype html>
+<html lang={lang}>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>{title}</title>
+  <meta name="description" content={description} />
+  <link rel="canonical" href={canonical} />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <meta name="theme-color" content="#1F2119" />
+  <meta property="og:title" content={title} />
+  <meta property="og:description" content={description} />
+  <meta property="og:image" content={new URL('/images/hero.jpg', Astro.site)} />
+  {/* Preview build: keep out of search until the domain is live. */}
+  <meta name="robots" content="noindex" />
+  {lang === 'en' && <link rel="alternate" hreflang="zh-HK" href={new URL('/zh-hk/', Astro.site)} />}
+  {lang === 'en' && <link rel="alternate" hreflang="zh-CN" href={new URL('/zh-cn/', Astro.site)} />}
+  <slot name="head" />
+</head>
+<body class={lang !== 'en' ? 'zh' : ''}>
+  <a class="skip" href="#main">Skip to content</a>
+  {!bare && <TopBar lang={lang} />}
+  {!bare && <Header over={overHero} current={current} lang={lang} />}
+  <main id="main"><slot /></main>
+  {!bare && <Footer lang={lang} />}
+  {!bare && <Dock lang={lang} />}
+  <script>
+    const btn = document.querySelector('.menu-btn');
+    const nav = document.getElementById('site-nav');
+    btn?.addEventListener('click', () => {
+      const open = nav?.classList.toggle('is-open');
+      btn.setAttribute('aria-expanded', String(!!open));
+    });
+  </script>
+</body>
+</html>

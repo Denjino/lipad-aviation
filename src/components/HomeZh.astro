@@ -1,0 +1,114 @@
+---
+// Chinese homepage. Written in Traditional (Hong Kong); the Simplified page is converted at build
+// time with OpenCC as a working draft. Both need review by native copywriters before launch.
+import * as OpenCC from 'opencc-js';
+import EnquiryBar from './EnquiryBar.astro';
+import { routes, tiers } from '../data/site';
+const { lang } = Astro.props as { lang: 'zh-HK' | 'zh-CN' };
+const conv = OpenCC.Converter({ from: 'hk', to: 'cn' });
+const c = (s: string) => (lang === 'zh-CN' ? conv(s) : s);
+const city: Record<string, string> = { London: '倫敦', Geneva: '日內瓦', Nice: '尼斯', 'New York': '紐約', Dubai: '杜拜', 'Hong Kong': '香港', Singapore: '新加坡' };
+const featured = routes.filter((r) => r.featured);
+const services = [
+  ['飛行', '私人飛機', '從倫敦各機場點對點出發，按人數與航程挑選機型，而非遷就某一機隊。', '/private-jets/'],
+  ['飛行', '直升機', '越過最後一小時的車程：由市區到機場，或直達莊園。', '/helicopters/'],
+  ['抵達', '專屬司機', '座駕在舷梯旁等候，熟知航班動態，延誤時隨之調整。', '/journey/#chauffeur'],
+  ['入住', '酒店與別墅', '精選酒店與整棟私人宅邸，由熟悉物業的夥伴直接安排。', '/journey/#villas'],
+  ['體驗', '私享體驗', '那張餐桌、那座雪山、那個泊位、那條賽道。旅程的意義所在。', '/journey/#experiences'],
+];
+const tierZh: Record<string, [string, string]> = {
+  access: ['開放申請', '為每年飛行數次的客戶而設，率先收到合適的空載航班。'],
+  priority: ['開放申請', '為經常飛行的客戶而設，更早獲知機位，並有熟悉您的專屬訂位熱線。'],
+  patron: ['憑邀請', '為經常與我們飛行的客戶而設。Patron 會籍只能憑飛行贏得，不能購買。'],
+};
+const zhBar = { from: c('出發地'), to: c('目的地'), date: c('日期'), pax: c('人數'), ages: c('成人及兒童'), datePh: c('選擇日期'), paxPh: c('幾位'), toPh: c('城市或機場') };
+---
+<section class="hero t-olive">
+  <img class="hero__img" src="/images/hero.webp" alt={c('藍調時分，一架遠程私人飛機停在薄霧中的停機坪')} fetchpriority="high" />
+  <div class="hero__scrim" aria-hidden="true"></div>
+  <div class="wrap hero__copy">
+    <p class="eyebrow" style="color:var(--vellum)">{c('私人航空 · 倫敦')}</p>
+    <h1 class="zh-display" style="max-width:12em">{c('告訴我們，')}<br />{c('您想去哪裡。')}</h1>
+    <p class="zh-lead">{c('我們為您安排飛機，以及航班前後的一切。由一位專屬顧問，統籌航班、座駕、住所，以及這趟旅程的意義。')}</p>
+  </div>
+</section>
+<div class="wrap overlap">
+  <EnquiryBar from={c('倫敦')} to="" label={c('包機查詢')} zh={zhBar} />
+  <p class="small" style="margin-top:14px">{c('無需註冊，亦無任何承諾。顧問會回覆可行方案及各項取捨，絕不硬銷。您亦可立即透過 WhatsApp 或微信聯絡我們。')}</p>
+</div>
+
+<section class="section">
+  <div class="wrap split split--wide-left">
+    <div class="stack" style="gap:28px">
+      <p class="eyebrow">{c('為何選擇私人飛行')}</p>
+      <h2 class="zh-headline">{c('一位專屬顧問，')}<br />{c('安排整段旅程。')}</h2>
+      <p class="zh-lead">{c('包機從來不是為了飛機，而是為了把時間還給您。')}</p>
+      <p class="zh-body">{c('為您規劃行程的顧問，也會在出發當天早上接聽您的電話；航班時段一旦變動，亦由同一人為您調整座駕。飛機、直升機、專屬司機、酒店及目的地的體驗，全部只需一個聯絡號碼。')}</p>
+    </div>
+    <figure class="figure"><img src="/images/tea-900.webp" alt={c('機艙窗旁胡桃木桌上的青瓷茶具，窗外是雲海')} style="aspect-ratio:4/5" loading="lazy" /></figure>
+  </div>
+</section>
+
+<section class="section t-bone">
+  <div class="wrap split split--top split--wide-right">
+    <div class="stack">
+      <p class="eyebrow">{c('由航空開始')}</p>
+      <h2 class="zh-headline">{c('航空，')}<br />{c('只是旅程的起點。')}</h2>
+      <p class="zh-body">{c('我們不擁有任何飛機，因此毋須偏袒任何機隊。我們會為您的航班搜尋整個市場，並以書面列明每個方案的取捨。')}</p>
+    </div>
+    <ul class="services">
+      {services.map(([s, n, l, h]) => <li><a class="service" href={h}><span class="stage">{c(s)}</span><span class="name">{c(n)}</span><span class="line">{c(l)}</span><span class="go" aria-hidden="true">→</span></a></li>)}
+    </ul>
+  </div>
+</section>
+
+<section class="section t-deep">
+  <div class="wrap stack" style="gap:44px">
+    <div class="split split--end">
+      <div class="stack" style="gap:20px"><p class="eyebrow">{c('會籍')}</p><h2 class="zh-headline">{c('會籍換來的是時間與優先，而非更好的服務。')}</h2></div>
+      <p class="zh-body">{c('每一位客戶都有專屬顧問，旅程全程安排。會員更可率先獲知空載航班、保存個人偏好，並使用專屬熱線。')}</p>
+    </div>
+    <div class="points points--3">
+      {tiers.map((t) => (<a class="point" href={`/membership/#${t.id}`} style="text-decoration:none"><p class="eyebrow eyebrow--accent">{c(tierZh[t.id][0])}</p><h3 class="headline">{t.name}</h3><p class="data ink">{t.price} {c('每年')}</p><p class="zh-body">{c(tierZh[t.id][1])}</p></a>))}
+    </div>
+  </div>
+</section>
+
+<section style="padding-bottom:var(--space-section)">
+  <div style="position:relative">
+    <img class="band-img" src="/images/harbour.webp" alt="" loading="lazy" />
+    <div aria-hidden="true" style="position:absolute;inset:0;background:linear-gradient(0deg,var(--hangar) 0%,rgba(58,61,43,0) 50%)"></div>
+    <div class="wrap stack" style="position:absolute;left:0;right:0;bottom:48px;gap:18px"><p class="eyebrow" style="color:var(--vellum)">{c('航線')}</p><h2 class="zh-headline">{c('由倫敦出發，飛往世界各地。')}</h2></div>
+  </div>
+  <div class="wrap" style="padding-top:16px">
+    {featured.map((r) => (
+      <a class="route" href={`/routes/${r.slug}/`}>
+        <span class="end"><span class="code">{r.from.code}</span><span class="city">{c(city[r.from.city] ?? r.from.city)}</span></span>
+        <span class="track"><span class="meta data">{r.km.toLocaleString('en-GB')} {c('公里')}</span></span>
+        <span class="end to"><span class="code">{r.to.code}</span><span class="city">{c(city[r.to.city] ?? r.to.city)}</span></span>
+      </a>
+    ))}
+    <p class="small" style="padding-top:24px">{c('所列為大圓距離。實際機型、航路及是否需中途停站，由顧問按您的日期確認。航線詳情頁暫以英文提供。')}</p>
+  </div>
+</section>
+
+<section class="section t-deep">
+  <div class="wrap stack" style="gap:48px">
+    <div class="stack" style="gap:20px"><p class="eyebrow">{c('Lipad 準則')}</p><h2 class="zh-headline">{c('每一次查詢的基礎。')}</h2></div>
+    <div class="points points--4">
+      <div class="point"><h3 class="headline">{c('一位專屬顧問')}</h3><p class="zh-body">{c('規劃行程的顧問，亦是出發當天早上接聽電話、在時段變動時調整座駕的人。')}</p></div>
+      <div class="point"><h3 class="headline">{c('只選持牌營運商')}</h3><p class="zh-body">{c('每一架飛機均由持牌營運商執飛，並按您的航班逐一審核。')}</p></div>
+      <div class="point"><h3 class="headline">{c('私隱為先')}</h3><p class="zh-body">{c('您的行程、家人與喜好，只留在我們這裡。除航班或預訂所需外，絕不外洩。')}</p></div>
+      <div class="point"><h3 class="headline">{c('絕不誇大')}</h3><p class="zh-body">{c('直接合作的，我們會說明；只是代為引薦的，我們亦會坦白相告。')}</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap stack" style="gap:28px;align-items:flex-start">
+    <img src="/brand/logo/lipad-crest-vellum.svg" alt="" width="132" height="132" style="width:132px;opacity:.9" />
+    <h2 class="zh-display" style="font-size:clamp(34px,4vw,52px)">{c('您想去哪裡？')}</h2>
+    <p class="zh-lead">{c('告訴我們目的地與日期，其餘一切交給我們。')}</p>
+    <div class="actions"><a class="btn" href="/enquire/">{c('包機查詢')} <span class="arrow" aria-hidden="true">→</span></a><a class="btn btn--line" href="/contact/">{c('聯絡顧問')}</a></div>
+  </div>
+</section>

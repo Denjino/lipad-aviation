@@ -1,0 +1,28 @@
+---
+import Base from '../../layouts/Base.astro';
+import RouteLine from '../../components/RouteLine.astro';
+import Closing from '../../components/Closing.astro';
+import { routes } from '../../data/site';
+const short = routes.filter((r) => r.km < 3000);
+const long = routes.filter((r) => r.km >= 3000);
+---
+<Base title="Private jet routes from London · Lipad Aviation" description="Private jet routes from London with measured distances, typical block times and the aircraft that suit each one." current="/routes/">
+  <section class="page-hero t-deep">
+    <div class="wrap split split--end">
+      <div class="stack" style="gap:24px">
+        <p class="crumbs"><a href="/">Home</a> / Routes</p>
+        <p class="eyebrow eyebrow--accent">Where we fly</p>
+        <h1 class="display-l">Routes from London, measured rather than quoted.</h1>
+      </div>
+      <p class="lead">Each route shows the great-circle distance, a typical block time and the aircraft that suit it. Your broker confirms the real figures for your date.</p>
+    </div>
+  </section>
+  <section class="section">
+    <div class="wrap stack" style="gap:72px">
+      <div class="stack" style="gap:0"><p class="eyebrow" style="padding-bottom:8px">Europe</p>{short.map((r) => <RouteLine r={r} />)}</div>
+      <div class="stack" style="gap:0"><p class="eyebrow" style="padding-bottom:8px">Long haul</p>{long.map((r) => <RouteLine r={r} />)}</div>
+      <p class="small">Not listed? Most routes from London are possible. <a href="/enquire/">Ask about yours</a>.</p>
+    </div>
+  </section>
+  <Closing />
+</Base>

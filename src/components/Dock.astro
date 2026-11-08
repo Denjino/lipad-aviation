@@ -1,0 +1,9 @@
+---
+const { lang = 'en' } = Astro.props;
+const zhcn = lang === 'zh-CN';
+---
+<nav class="dock" aria-label="Speak to a broker">
+  {zhcn ? <a href="/contact/#wechat">WeChat</a> : <a href="/contact/#whatsapp">WhatsApp</a>}
+  {zhcn ? <a href="/contact/#whatsapp">WhatsApp</a> : <a href="/contact/#wechat">WeChat</a>}
+  <a href="/contact/#phone">Call</a>
+</nav>

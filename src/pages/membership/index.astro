@@ -1,0 +1,146 @@
+---
+import Base from '../../layouts/Base.astro';
+import Faq from '../../components/Faq.astro';
+import { tiers } from '../../data/site';
+
+const rows: [string, string[]][] = [
+  ['One broker from enquiry to arrival', ['y', 'y', 'y', 'y']],
+  ['A search of the whole market, operator named before you pay', ['y', 'y', 'y', 'y']],
+  ['The whole journey arranged: car, house, experience', ['y', 'y', 'y', 'y']],
+  ['Empty legs', ['On request', 'Curated alerts', 'Earlier alerts', 'Offered first']],
+  ['Member-only offers', ['n', 'y', 'y', 'y']],
+  ['Route, aircraft and cabin preferences on file', ['n', 'n', 'y', 'y']],
+  ['Dedicated booking line, named broker', ['n', 'n', 'y', 'y']],
+  ['Personal sourcing, including off-market aircraft', ['n', 'n', 'n', 'y']],
+  ['Short-notice opportunities offered first', ['n', 'n', 'n', 'y']],
+  ['Guest privileges for family and companions', ['n', 'n', 'n', 'y']],
+  ['Broader private aviation advice', ['n', 'n', 'n', 'y']],
+];
+const faqs = [
+  ['Do I need a membership to fly with Lipad?', 'No. Most clients charter flight by flight, and every one of them gets the same broker, the same market-wide search and the same care. Membership adds earlier access and convenience; it never decides how well you are looked after.'],
+  ['Is membership a jet card?', 'No. A jet card prepays flying hours at fixed rates. Membership prepays nothing: each flight is still quoted for its route, aircraft and date, and you only pay for the flights you take.'],
+  ['How is Patron earned?', 'Patron is offered to clients who already fly with us often, usually after [three] charters within twelve months. When you qualify we write to you; the membership year starts when you accept.'],
+  ['What do guest privileges cover?', 'Patron benefits extend to the family and travelling companions you name, so a booking made on your behalf is treated as your own. [Details to confirm before launch.]'],
+  ['Can I change or cancel a membership?', 'Memberships run for a year. Terms for upgrades, renewal and cancellation will be published with the first memberships. [To confirm before launch.]'],
+];
+---
+<Base title="Membership · Lipad Aviation" description="Lipad membership: Access, Priority and Patron. Earlier empty legs, preferences on file and a dedicated line. The full service on every booking, member or not." current="/membership/">
+  <section class="page-hero t-deep">
+    <div class="wrap split split--end">
+      <div class="stack" style="gap:24px">
+        <p class="crumbs"><a href="/">Home</a> / Membership</p>
+        <p class="eyebrow eyebrow--accent">Membership</p>
+        <h1 class="display-l">Time and access, not better care.</h1>
+      </div>
+      <div class="stack" style="gap:20px">
+        <p class="lead">Every client of Lipad gets one broker, a search of the whole market and the journey arranged end to end. Membership adds first sight of empty legs, preferences kept on file and priority when aircraft are scarce.</p>
+        <p class="small">Founding memberships open soon. <a href="#request">Request a place</a> and we will be in touch before they are released.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap stack" style="gap:28px">
+      <div class="tiers">
+        {tiers.map((t) => (
+          <article class={`tier ${t.id === 'patron' ? 'tier--patron' : ''}`} id={t.id}>
+            <p class="eyebrow eyebrow--accent">{t.who}</p>
+            <h2 class="display-m">{t.name}</h2>
+            <div class="tier__price"><b>{t.price}</b><span class="data">{t.terms}</span></div>
+            <p class="body">{t.summary}</p>
+            <ul>{t.benefits.map((b) => <li>{b}</li>)}</ul>
+            {t.id === 'patron'
+              ? <a class="btn btn--line btn--block" href="#patron-earned">How Patron is earned <span class="arrow" aria-hidden="true">→</span></a>
+              : <a class="btn btn--block" href={`#request`} data-tier={t.name}>Request {t.name} <span class="arrow" aria-hidden="true">→</span></a>}
+          </article>
+        ))}
+      </div>
+      <p class="note">Prices exclude VAT. Membership covers access and service; each flight is quoted separately.</p>
+    </div>
+  </section>
+
+  <section class="section t-bone" style="padding-top:var(--space-section)">
+    <div class="wrap stack" style="gap:36px">
+      <div class="split split--end">
+        <div class="stack" style="gap:20px">
+          <p class="eyebrow">Side by side</p>
+          <h2 class="display-m">What changes, and what never does.</h2>
+        </div>
+        <p class="body">The first three rows are the service itself. They are the same for every client, member or not.</p>
+      </div>
+      <div class="compare-wrap">
+        <table class="compare">
+          <thead><tr><th scope="col"><span class="sr-only">Benefit</span></th><th scope="col">Every client</th><th scope="col">Access</th><th scope="col">Priority</th><th scope="col">Patron</th></tr></thead>
+          <tbody>
+            {rows.map(([label, cells]) => (
+              <tr>
+                <th scope="row">{label}</th>
+                {cells.map((c) => <td>{c === 'y' ? <span class="yes" role="img" aria-label="Included"></span> : c === 'n' ? <span class="no" aria-label="Not included">·</span> : <span class="small ink">{c}</span>}</td>)}
+              </tr>
+            ))}
+          </tbody>
+          <tfoot><tr><th scope="row" class="data">Per year</th><td>Free</td><td>£500</td><td>£1,500</td><td>£5,000, by invitation</td></tr></tfoot>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="patron-earned">
+    <div class="wrap split">
+      <figure class="figure"><img src="/images/window-900.webp" alt="The view from an aircraft window over a sea of cloud" style="aspect-ratio:4/5" loading="lazy" /></figure>
+      <div class="stack" style="gap:24px">
+        <p class="eyebrow eyebrow--accent">Patron</p>
+        <h2 class="display-l">Offered, not sold.</h2>
+        <p class="lead">Patron is for clients who already fly with us often. It cannot be bought outright.</p>
+        <ol class="timeline">
+          <li class="step"><span class="tm">FLY</span><span class="dot"></span><div class="tx"><span class="headline" style="font-size:22px">Charter with Lipad</span><span class="small">As a client or as an Access or Priority member.</span></div></li>
+          <li class="step"><span class="tm">QUALIFY</span><span class="dot"></span><div class="tx"><span class="headline" style="font-size:22px">[Three] charters in twelve months</span><span class="small">Or an equivalent level of flying. [Threshold to confirm.]</span></div></li>
+          <li class="step"><span class="tm">INVITED</span><span class="dot"></span><div class="tx"><span class="headline" style="font-size:22px">We write to you</span><span class="small">Your Patron year starts when you accept the invitation.</span></div></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="section t-deep" id="request">
+    <div class="wrap split split--top">
+      <div class="stack">
+        <p class="eyebrow">Founding membership</p>
+        <h2 class="display-l">Request a place.</h2>
+        <p class="body">Tell us how you fly and which membership interests you. A broker will reply personally before founding memberships are released. Nothing is charged at this stage.</p>
+      </div>
+      <form class="stack" style="gap:32px" name="membership" method="POST" action="/thanks/" data-netlify="true" netlify-honeypot="company-url">
+        <input type="hidden" name="form-name" value="membership" />
+        <p class="sr-only"><label>Leave this empty <input name="company-url" tabindex="-1" autocomplete="off" /></label></p>
+        <fieldset>
+          <legend class="eyebrow">Membership</legend>
+          <div class="options options--3">
+            <label class="option"><input type="radio" name="tier" value="Access" checked /><span><b>Access</b><small>£500 a year</small></span></label>
+            <label class="option"><input type="radio" name="tier" value="Priority" /><span><b>Priority</b><small>£1,500 a year</small></span></label>
+            <label class="option"><input type="radio" name="tier" value="Not sure yet" /><span><b>Not sure yet</b><small>Help me choose</small></span></label>
+          </div>
+        </fieldset>
+        <div class="form-grid">
+          <div class="field"><label for="m-name">Name</label><input id="m-name" name="name" required autocomplete="name" placeholder="As you would like to be addressed" /></div>
+          <div class="field"><label for="m-contact">Email or phone</label><input id="m-contact" name="contact" required placeholder="Where to reach you" /></div>
+          <div class="field"><label for="m-routes">Routes you fly most</label><input id="m-routes" name="routes" placeholder="London to Geneva, Nice" /></div>
+          <div class="field"><label for="m-freq">Flights a year</label><select id="m-freq" name="frequency"><option>1 to 3</option><option>4 to 10</option><option>More than 10</option></select></div>
+        </div>
+        <div class="actions"><button class="btn" type="submit">Request a place <span class="arrow" aria-hidden="true">→</span></button><span class="small">We use these details only to reply about membership.</span></div>
+      </form>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap split split--top">
+      <div class="stack"><p class="eyebrow">Before you ask</p><h2 class="display-m">Membership questions.</h2></div>
+      <Faq items={faqs} />
+    </div>
+  </section>
+  <script>
+    document.querySelectorAll('[data-tier]').forEach((a) => a.addEventListener('click', () => {
+      const v = (a as HTMLElement).dataset.tier;
+      const r = document.querySelector(`input[name="tier"][value="${v}"]`) as HTMLInputElement | null;
+      if (r) r.checked = true;
+    }));
+  </script>
+</Base>

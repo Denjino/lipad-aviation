@@ -1,0 +1,38 @@
+---
+import Base from '../../layouts/Base.astro';
+import Closing from '../../components/Closing.astro';
+const parts = [
+  { id: 'chauffeur', stage: 'Arrive', title: 'Chauffeur', img: 'chauffeur', alt: 'A chauffeur holding the rear door of a dark green saloon beside a private jet', lead: 'Timed to the aircraft, not to a pickup slot.', body: 'A car at the steps at both ends, briefed on the flight so a delay moves the car instead of stranding you. Airport runs, days at someone’s disposal, and security-trained drivers where the trip needs one.' },
+  { id: 'cars', stage: 'Arrive', title: 'Cars to drive', img: 'hero', alt: 'A private jet on a misty apron at blue hour', lead: 'Waiting where you land, for the days you are there.', body: 'A saloon for the city, an estate for the mountains, or something rarer for the coast road. Delivered to the aircraft, the hotel or the house, and collected when you leave.' },
+  { id: 'hotels', stage: 'Stay', title: 'Hotels', img: 'resort', alt: 'An infinity pool and terrace above a lake and mountains', lead: 'A short collection, approached directly.', body: 'Hotels at the places we fly to most, held as relationships rather than booked through an engine. That is what turns a late arrival or a held suite into a conversation.' },
+  { id: 'villas', stage: 'Stay', title: 'Villas and residences', img: 'terrace', alt: 'A woman in linen on a villa terrace above a misty coast', lead: 'Whole properties, taken privately.', body: 'Villas, chalets and residences staffed and stocked through partners who know them: Mediterranean escapes, Alpine retreats, private islands, beachfront villas and city residences.' },
+  { id: 'experiences', stage: 'Experience', title: 'Private experiences', img: 'chalet', alt: 'A chalet terrace at dusk with snow on the mountains', lead: 'The reason the trip existed.', body: 'The table that is never available, the guide who knows the mountain, the berth, the paddock pass. Arranged through destination partners, and we say so when we are making an introduction.' },
+];
+---
+<Base title="The whole journey · Lipad Aviation" description="Chauffeurs, cars, hotels, villas and private experiences, arranged by the same broker who arranged the aircraft." current="/journey/">
+  <section class="page-hero t-deep">
+    <div class="wrap split split--end">
+      <div class="stack" style="gap:24px">
+        <p class="crumbs"><a href="/">Home</a> / The journey</p>
+        <p class="eyebrow eyebrow--accent">The whole journey</p>
+        <h1 class="display-l">The aircraft is the way in, not the whole journey.</h1>
+      </div>
+      <p class="lead">Most trips need a car at both ends, somewhere worth staying and a reason for going. Those sit with the same person who arranged the flight, through destination partners we know well.</p>
+    </div>
+  </section>
+  {parts.map((p, i) => (
+    <section class={`section ${i % 2 ? 't-bone' : ''}`} id={p.id}>
+      <div class={`wrap split ${i % 2 ? 'split--wide-right' : 'split--wide-left'}`}>
+        <div class="stack" style={`order:${i % 2 ? 2 : 1}`}>
+          <p class="eyebrow eyebrow--accent">{p.stage}</p>
+          <h2 class="display-m">{p.title}</h2>
+          <p class="lead">{p.lead}</p>
+          <p class="body">{p.body}</p>
+          <a class="btn-text" href={`/enquire/?service=${encodeURIComponent(p.title)}`}>Arrange {p.title.toLowerCase()} <span class="arrow" aria-hidden="true">→</span></a>
+        </div>
+        <figure class="figure" style={`order:${i % 2 ? 1 : 2}`}><img src={`/images/${p.img}-900.webp`} alt={p.alt} style="aspect-ratio:4/3" loading="lazy" /></figure>
+      </div>
+    </section>
+  ))}
+  <Closing title="Start with the flight." line="Tell us the destination and the day. The car, the house and the reason can follow." />
+</Base>
