@@ -62,13 +62,11 @@ export const footerNav = [
 ];
 
 export const services = [
-  { stage: 'Fly', name: 'Private jets', href: '/private-jets/', line: 'Point to point from the London airports, sized to the group and the distance rather than a fleet we own.' },
-  { stage: 'Fly', name: 'Helicopters', href: '/helicopters/', line: 'Over the last hour of traffic: city to aircraft, aircraft to estate, or into a site with no runway.' },
-  { stage: 'Arrive', name: 'Chauffeur', href: '/journey/#chauffeur', line: 'A car at the steps at both ends, so a delay moves the car instead of stranding you.' },
-  { stage: 'Arrive', name: 'Cars to drive', href: '/journey/#cars', line: 'A saloon, an estate or something rarer, waiting for the days you are there.' },
-  { stage: 'Stay', name: 'Hotels', href: '/journey/#hotels', line: 'A short collection at the places we fly to most, approached directly, not through a booking engine.' },
-  { stage: 'Stay', name: 'Villas and residences', href: '/journey/#villas', line: 'Whole properties taken privately, staffed and stocked through partners who know them.' },
-  { stage: 'Experience', name: 'Private experiences', href: '/journey/#experiences', line: 'The table, the mountain, the berth, the paddock. The reason you went.' },
+  { stage: 'Fly', name: 'Private jets', href: '/private-jets/', line: 'Sized to the group and the distance, not to a fleet we own.' },
+  { stage: 'Fly', name: 'Helicopters', href: '/helicopters/', line: 'Over the last hour of traffic, or into a site with no runway.' },
+  { stage: 'Arrive', name: 'Chauffeur', href: '/journey/#chauffeur', line: 'A car at the steps at both ends, briefed on the flight.' },
+  { stage: 'Stay', name: 'Hotels and villas', href: '/journey/#hotels', line: 'A short collection at the places we fly to most.' },
+  { stage: 'Experience', name: 'Experiences', href: '/journey/#experiences', line: 'The table, the mountain, the berth, the paddock.' },
 ];
 
 export type Airport = { code: string; city: string; airport: string };
@@ -111,8 +109,8 @@ export const tiers = [
     name: 'Access',
     price: '£500',
     terms: 'per year',
-    who: 'Open to anyone',
-    summary: 'For clients who fly a few times a year and want to hear about the right empty legs first.',
+    who: 'For occasional flyers',
+    summary: 'Empty-leg alerts on the routes you choose.',
     benefits: [
       'Curated empty-leg alerts on the routes you choose',
       'Member-only offers from operators and partners',
@@ -124,8 +122,8 @@ export const tiers = [
     name: 'Priority',
     price: '£1,500',
     terms: 'per year',
-    who: 'Open to anyone',
-    summary: 'For regular flyers who want earlier sight of availability and a booking line that knows them.',
+    who: 'For regular flyers',
+    summary: 'Earlier alerts, preferences on file and a named broker.',
     benefits: [
       'Everything in Access',
       'Alerts before they reach Access members',
@@ -137,9 +135,9 @@ export const tiers = [
     id: 'patron',
     name: 'Patron',
     price: '£5,000',
-    terms: 'per year, by invitation',
-    who: 'Earned through flying with us',
-    summary: 'Offered to clients who already fly with us often. Patron is earned, not bought.',
+    terms: 'per year',
+    who: 'By invitation',
+    summary: 'Earned by flying with us. Off-market sourcing and first refusal.',
     benefits: [
       'Everything in Priority',
       'Personal sourcing, including aircraft not on the open market',

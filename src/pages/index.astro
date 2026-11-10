@@ -16,81 +16,70 @@ const featured = routes.filter((r) => r.featured);
     </picture>
     <div class="hero__scrim" aria-hidden="true"></div>
     <div class="wrap hero__copy">
-      <p class="eyebrow" style="color:var(--vellum)">Private aviation house · London</p>
       <h1 class="display-xl" style="max-width:11em">Tell us where you want to be.</h1>
-      <p class="lead" style="max-width:30em">Lipad arranges the aircraft, and everything on either side of it. One relationship holds the flight, the car, the house and the reason you went.</p>
+      <p class="lead" style="max-width:30em">Lipad arranges the aircraft, and everything on either side of it.</p>
     </div>
   </section>
 
   <div class="wrap overlap">
     <EnquiryBar />
-    <p class="small" style="margin-top:14px">No account and no commitment. A broker replies with options and their trade-offs, not a hard sell. Or speak to one now on WhatsApp or WeChat.</p>
   </div>
 
   <section class="section">
-    <div class="wrap stack" style="gap:40px">
-      <div class="split split--end">
-        <div class="stack" style="gap:20px">
-          <p class="eyebrow">Three ways to fly</p>
-          <h2 class="display-l">Charter it, catch it, or keep it close.</h2>
+    <div class="wrap split split--wide-left">
+      <div class="stack" style="gap:28px">
+        <h2 class="display-l">One relationship, the whole journey.</h2>
+        <p class="lead">The person who plans your journey answers on the morning of departure, and moves the car when the slot shifts.</p>
+        <div class="broker">
+          <div class="portrait" role="img" aria-label="Broker portrait to follow"><span class="cap">PORTRAIT</span></div>
+          <div class="stack" style="gap:6px">
+            <p class="eyebrow">Your broker</p>
+            <p class="headline" style="font-size:24px">[Broker name]</p>
+            <p class="small">Private aviation broker, London. Speaks [languages].</p>
+          </div>
         </div>
-        <p class="body">However you fly with us, the service is the same: one broker, a search of the whole market, and the journey arranged end to end. What changes is how you find the flight.</p>
+      </div>
+      <figure class="figure">
+        <img src="/images/tea-900.webp" alt="A celadon tea service on a walnut table beside an aircraft window above the clouds" style="aspect-ratio:4/5" loading="lazy" />
+      </figure>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0">
+    <div class="wrap stack" style="gap:40px">
+      <div class="stack" style="gap:20px">
+        <p class="eyebrow">Three ways to fly</p>
+        <h2 class="display-l">Charter it, catch it, or keep it close.</h2>
       </div>
       <div class="ways">
         <a class="way" href="/private-jets/">
           <p class="eyebrow eyebrow--accent">On demand</p>
           <h3 class="headline">Private charter</h3>
-          <p class="body">Your aircraft, your time, your airport. Sized to the group and the distance, sourced from licensed operators.</p>
+          <p class="body">Your aircraft, your time, your airport.</p>
           <span class="btn-text">Private jets <span class="arrow" aria-hidden="true">→</span></span>
         </a>
         <a class="way" href="/empty-legs/">
           <p class="eyebrow eyebrow--accent">At a lower rate</p>
           <h3 class="headline">Empty legs</h3>
-          <p class="body">Aircraft already flying a route without passengers. Fixed times, less flexibility, and a price that reflects it.</p>
+          <p class="body">An aircraft already flying the route. Fixed times.</p>
           <span class="btn-text">Empty legs <span class="arrow" aria-hidden="true">→</span></span>
         </a>
         <a class="way" href="/membership/">
           <p class="eyebrow eyebrow--accent">For regular flyers</p>
           <h3 class="headline">Membership</h3>
-          <p class="body">First sight of empty legs, preferences on file and a booking line that knows you. From {tiers[0].price} a year.</p>
+          <p class="body">Empty legs first, preferences on file. From {tiers[0].price} a year.</p>
           <span class="btn-text">Membership <span class="arrow" aria-hidden="true">→</span></span>
         </a>
       </div>
     </div>
   </section>
 
-  <section class="section" style="padding-top:0">
-    <div class="wrap split split--wide-left">
-      <div class="stack" style="gap:28px">
-        <p class="eyebrow">Why people fly this way</p>
-        <h2 class="display-l">One relationship, the whole journey.</h2>
-        <p class="lead">Nobody charters an aircraft because they want an aircraft. They want the day back.</p>
-        <p class="body">The person who plans your journey is the person who answers on the morning of departure, and the one who moves the car when the slot shifts. Aircraft, helicopters, chauffeur, hotels and the experience at the other end reach you through one number, rather than eight separate arrangements.</p>
-        <div class="broker">
-          <div class="portrait" role="img" aria-label="Broker portrait to follow"><span class="cap">PORTRAIT</span></div>
-          <div class="stack" style="gap:6px">
-            <p class="eyebrow">Your broker</p>
-            <p class="headline" style="font-size:24px">[Broker name]</p>
-            <p class="small">Private aviation broker, London. Speaks [languages]. Reachable on WhatsApp and WeChat.</p>
-          </div>
-        </div>
-      </div>
-      <figure class="figure">
-        <img src="/images/tea-900.webp" alt="A celadon tea service on a walnut table beside an aircraft window above the clouds" style="aspect-ratio:4/5" loading="lazy" />
-        <figcaption class="cap">The cabin, as you asked for it.</figcaption>
-      </figure>
-    </div>
-  </section>
-
   <section style="padding-bottom:var(--space-section)">
     <img class="band-img" src="/images/family.webp" alt="A family walking from the airstair of a private jet to a waiting car at dusk" loading="lazy" />
     <div class="wrap stack" style="gap:40px;padding-top:72px">
-      <div class="split split--end">
-        <div class="stack" style="gap:22px">
-          <p class="eyebrow">One journey</p>
-          <h2 class="display-l">From your door to the reason you travelled, without a handover.</h2>
-        </div>
-        <p class="body">Most trips lose their time in the gaps between suppliers: the car that does not know the flight, the house that expects you at three. We hold the whole line instead.</p>
+      <div class="stack" style="gap:20px">
+        <p class="eyebrow">One journey</p>
+        <h2 class="display-l">From your door to the reason you travelled.</h2>
       </div>
       <div class="plan">
         <div class="leg"><span class="t">T−20 MIN</span><span class="n">Private terminal</span><span class="d">Arrive minutes before, not hours.</span></div>
@@ -108,8 +97,7 @@ const featured = routes.filter((r) => r.featured);
       <div class="stack">
         <p class="eyebrow">Where it starts</p>
         <h2 class="display-l">Aviation is the way in.</h2>
-        <p class="body">We hold no aircraft, so we have no fleet to defend and no reason to steer you toward one. We search the market for the flight in front of us and present the options with their trade-offs written down.</p>
-        <p class="body">That is also why the rest of the journey sits with us. The people who chose the airport are the people who brief the car.</p>
+        <p class="body">We own no aircraft, so there is no fleet steering the advice.</p>
         <a class="btn-text" href="/journey/">Explore the whole journey <span class="arrow" aria-hidden="true">→</span></a>
       </div>
       <ServiceList />
@@ -128,7 +116,7 @@ const featured = routes.filter((r) => r.featured);
     <div class="wrap" style="padding-top:16px">
       {featured.map((r) => <RouteLine r={r} />)}
       <div class="actions" style="justify-content:space-between;padding-top:28px">
-        <p class="small">Typical block times, rounded. Your broker confirms the aircraft, routing and any technical stop for your date.</p>
+        <p class="small">Typical block times. Your broker confirms routing for your date.</p>
         <a class="btn-text" href="/routes/">All routes from London <span class="arrow" aria-hidden="true">→</span></a>
       </div>
     </div>
@@ -139,10 +127,10 @@ const featured = routes.filter((r) => r.featured);
       <div class="split split--end">
         <div class="stack" style="gap:20px">
           <p class="eyebrow">Membership</p>
-          <h2 class="display-l">Membership buys time and access. Never better care.</h2>
+          <h2 class="display-l">Time and access. Never better care.</h2>
         </div>
         <div class="stack" style="gap:20px">
-          <p class="body">Every client gets one broker and the whole journey arranged. Members also see empty legs first, keep their preferences on file and reach us on a dedicated line. Patron is offered to those who already fly with us often.</p>
+          <p class="body">Every client gets the full service. Members see empty legs first and reach a line that knows them.</p>
           <a class="btn-text" href="/membership/">Compare memberships <span class="arrow" aria-hidden="true">→</span></a>
         </div>
       </div>
@@ -161,12 +149,9 @@ const featured = routes.filter((r) => r.featured);
 
   <section class="section t-bone">
     <div class="wrap stack" style="gap:48px">
-      <div class="split split--end">
-        <div class="stack" style="gap:22px">
-          <p class="eyebrow">Where you stay</p>
-          <h2 class="display-l">A collection, not a catalogue.</h2>
-        </div>
-        <p class="body">A short list of houses, chalets and hotels at the places we fly to most, held as relationships. That is what makes a late arrival or a held suite a conversation instead of a form.</p>
+      <div class="stack" style="gap:20px">
+        <p class="eyebrow">Where you stay</p>
+        <h2 class="display-l">A collection, not a catalogue.</h2>
       </div>
       <div class="tiles">
         <a class="tile" href="/journey/#villas"><img src="/images/terrace-900.webp" alt="A woman in linen on a villa terrace above a misty coast" loading="lazy" /><span class="headline">Mediterranean escapes</span><span class="small">The coast from the Balearics to the Aegean.</span></a>
@@ -178,16 +163,15 @@ const featured = routes.filter((r) => r.featured);
 
   <section class="section">
     <div class="wrap stack" style="gap:48px">
-      <div class="stack" style="gap:22px;max-width:760px">
+      <div class="stack" style="gap:20px">
         <p class="eyebrow">Journeys</p>
-        <h2 class="display-l">What it looks like when the pieces connect.</h2>
-        <p class="body">Shapes we arrange often. Illustrative rather than packaged: yours is built around your dates.</p>
+        <h2 class="display-l">When the pieces connect.</h2>
       </div>
       <div class="journeys">
-        <article><p class="eyebrow eyebrow--accent">A summer weekend</p><h3 class="headline">London to a villa above the sea</h3><p class="data ink">EGLF → LEIB · midsize jet → chauffeur → private villa</p><p class="body">Leave west London after lunch on Friday and be on a terrace before the light goes. The car knows the aircraft, and the villa knows the car.</p></article>
-        <article><p class="eyebrow eyebrow--accent">A winter week</p><h3 class="headline">London to the Alps before the lifts open</h3><p class="data ink">EGLF → LSGG · light jet → helicopter → Courchevel</p><p class="body">The road from Geneva is the part that undoes the time the jet saved. A short helicopter leg removes it, and the skis travel with you.</p></article>
-        <article><p class="eyebrow eyebrow--accent">The start of term</p><h3 class="headline">Hong Kong to Oxford, the day before college opens</h3><p class="data ink">VHHH → EGLF · ultra-long-range jet → helicopter → Oxford</p><p class="body">Fly overnight with the luggage for a year, clear a private terminal in minutes and be at the college gate by lunch.</p></article>
-        <article><p class="eyebrow eyebrow--accent">A working day</p><h3 class="headline">Three cities, home for dinner</h3><p class="data ink">EGLF → LSZH → LIML → EGLF · super-midsize jet</p><p class="body">Two meetings and a site visit placed where they are useful, with the aircraft waiting between them and one person holding the whole day.</p></article>
+        <article><p class="eyebrow eyebrow--accent">A summer weekend</p><h3 class="headline">London to a villa above the sea</h3><p class="data ink">EGLF → LEIB · midsize jet → chauffeur → private villa</p></article>
+        <article><p class="eyebrow eyebrow--accent">A winter week</p><h3 class="headline">London to the Alps before the lifts open</h3><p class="data ink">EGLF → LSGG · light jet → helicopter → Courchevel</p></article>
+        <article><p class="eyebrow eyebrow--accent">The start of term</p><h3 class="headline">Hong Kong to Oxford, the day before college opens</h3><p class="data ink">VHHH → EGLF · ultra-long-range jet → helicopter → Oxford</p></article>
+        <article><p class="eyebrow eyebrow--accent">A working day</p><h3 class="headline">Three cities, home for dinner</h3><p class="data ink">EGLF → LSZH → LIML → EGLF · super-midsize jet</p></article>
       </div>
     </div>
   </section>
@@ -201,10 +185,10 @@ const featured = routes.filter((r) => r.featured);
       </div>
       <div class="stack" style="gap:40px">
         <div class="points">
-          <div class="point"><h3 class="headline">One relationship</h3><p class="body">The person who plans the journey answers on the morning of departure, and moves the car when the slot shifts.</p></div>
-          <div class="point"><h3 class="headline">Licensed operators only</h3><p class="body">Every aircraft comes from a licensed operator, checked for your specific flight before it reaches you.</p></div>
-          <div class="point"><h3 class="headline">Discreet by default</h3><p class="body">Your movements, your household and your preferences stay with us. Nothing is shared beyond what a booking requires.</p></div>
-          <div class="point"><h3 class="headline">Nothing invented</h3><p class="body">Where we hold a direct relationship we say so. Where we are making an introduction, we say that instead.</p></div>
+          <div class="point"><h3 class="headline">Licensed operators only</h3><p class="body">Every aircraft is checked for your flight before it reaches you.</p></div>
+          <div class="point"><h3 class="headline">The operator named</h3><p class="body">You know who flies you before you pay.</p></div>
+          <div class="point"><h3 class="headline">Discreet by default</h3><p class="body">Your movements and your household stay with us.</p></div>
+          <div class="point"><h3 class="headline">Nothing invented</h3><p class="body">A direct relationship or an introduction: we say which.</p></div>
         </div>
         <div class="actions">
           <a class="btn btn--line" href="/standards/">How we vet operators <span class="arrow" aria-hidden="true">→</span></a>
