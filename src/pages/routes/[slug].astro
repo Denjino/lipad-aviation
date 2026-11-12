@@ -38,8 +38,7 @@ const faqs = [
     <div class="wrap split split--top">
       <div class="stack" style="gap:26px">
         <p class="crumbs"><a href="/">Home</a> / <a href="/routes/">Routes</a> / {r.from.city} to {r.to.city}</p>
-        <p class="eyebrow eyebrow--accent">{r.from.code} → {r.to.code}</p>
-        <h1 class="display-l">{r.title}</h1>
+        <h1 class="display-h1">{r.title}</h1>
         <p class="lead">{r.lead}</p>
         <dl class="specs">
           <div class="spec"><dt>Distance</dt><dd>{r.km.toLocaleString('en-GB')} km great circle</dd></div>
@@ -50,7 +49,7 @@ const faqs = [
           <div class="spec"><dt>Guide price</dt><dd>[Range on request]</dd></div>
         </dl>
       </div>
-      <figure class="figure"><img src={`/images/${r.image ?? 'hero'}-900.webp`} alt="" style="aspect-ratio:4/5" /><figcaption class="cap">{r.to.code} · {r.to.city} · {r.to.airport}</figcaption></figure>
+      <figure class="figure"><img src={`/images/${r.image ?? 'hero'}-900.webp`} alt="" style="aspect-ratio:4/5" /><figcaption class="cap">{r.to.code} · {r.to.airport}</figcaption></figure>
     </div>
   </section>
   <div class="wrap" style="padding-bottom:var(--space-section)">
@@ -58,7 +57,7 @@ const faqs = [
   </div>
   <section class="section t-bone">
     <div class="wrap split split--top split--wide-right">
-      <div class="stack"><p class="eyebrow">How the day runs</p><h2 class="display-m">A sample departure, door to door.</h2><p class="body">Your broker sets the real times around your diary and the airport slots.</p></div>
+      <div class="stack"><h2 class="display-l">A sample departure, door to door.</h2><p class="body">Your broker sets the real times around your diary and the airport slots.</p></div>
       <ol class="timeline">
         {timeline.map(([tm, h, d]) => (<li class="step"><span class="tm">{tm}</span><span class="dot"></span><div class="tx"><span class="headline" style="font-size:22px">{h}</span><span class="small">{d}</span></div></li>))}
       </ol>
@@ -66,12 +65,12 @@ const faqs = [
   </section>
   <section class="section t-deep">
     <div class="wrap split split--top">
-      <div class="stack"><p class="eyebrow">Before you book</p><h2 class="display-m">What people ask about this route.</h2></div>
+      <div class="stack"><h2 class="display-l">What people ask about this route.</h2></div>
       <Faq items={faqs} />
     </div>
   </section>
   <section class="section">
-    <div class="wrap stack" style="gap:0"><p class="eyebrow" style="padding-bottom:8px">Also from London</p>{related.map((x) => <RouteLine r={x} />)}</div>
+    <div class="wrap stack" style="gap:0"><h2 class="display-m" style="padding-bottom:12px">Also from London</h2>{related.map((x) => <RouteLine r={x} />)}</div>
   </section>
   <Closing />
 </Base>

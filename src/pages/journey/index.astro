@@ -8,31 +8,60 @@ const parts = [
   { id: 'villas', stage: 'Stay', title: 'Villas and residences', img: 'terrace', alt: 'A woman in linen on a villa terrace above a misty coast', lead: 'Whole properties, taken privately.', body: 'Villas, chalets and residences staffed and stocked through partners who know them: Mediterranean escapes, Alpine retreats, private islands, beachfront villas and city residences.' },
   { id: 'experiences', stage: 'Experience', title: 'Private experiences', img: 'chalet', alt: 'A chalet terrace at dusk with snow on the mountains', lead: 'The reason the trip existed.', body: 'The table that is never available, the guide who knows the mountain, the berth, the paddock pass. Arranged through destination partners, and we say so when we are making an introduction.' },
 ];
+const P = Object.fromEntries(parts.map((p) => [p.id, p]));
 ---
 <Base title="The whole journey · Lipad Aviation" description="Chauffeurs, cars, hotels, villas and private experiences, arranged by the same broker who arranged the aircraft." current="/journey/">
   <section class="page-hero t-deep">
-    <div class="wrap split split--end">
+    <div class="wrap statement">
       <div class="stack" style="gap:24px">
         <p class="crumbs"><a href="/">Home</a> / The journey</p>
-        <p class="eyebrow eyebrow--accent">The whole journey</p>
-        <h1 class="display-l">The aircraft is the way in, not the whole journey.</h1>
+        <h1 class="display-h1">The aircraft is the way in, not the whole journey.</h1>
       </div>
       <p class="lead">Most trips need a car at both ends, somewhere worth staying and a reason for going. Those sit with the same person who arranged the flight, through destination partners we know well.</p>
     </div>
   </section>
-  {parts.map((p, i) => (
-    <section class={`section ${i % 2 ? 't-bone' : ''}`} id={p.id}>
-      <div class={`wrap split ${i % 2 ? 'split--wide-right' : 'split--wide-left'}`}>
-        <div class="stack" style={`order:${i % 2 ? 2 : 1}`}>
-          <p class="eyebrow eyebrow--accent">{p.stage}</p>
-          <h2 class="display-m">{p.title}</h2>
-          <p class="lead">{p.lead}</p>
-          <p class="body">{p.body}</p>
-          <a class="btn-text" href={`/enquire/?service=${encodeURIComponent(p.title)}`}>Arrange {p.title.toLowerCase()} <span class="arrow" aria-hidden="true">→</span></a>
-        </div>
-        <figure class="figure" style={`order:${i % 2 ? 1 : 2}`}><img src={`/images/${p.img}-900.webp`} alt={p.alt} style="aspect-ratio:4/3" loading="lazy" /></figure>
+  <section class="section">
+    <div class="pair">
+      {[P.chauffeur, P.cars].map((p, i) => (
+        <figure id={p.id}>
+          <img src={`/images/${i ? 'family-900' : 'chauffeur'}.webp`} alt={i ? 'A family walking from a private jet to a waiting car at dusk' : p.alt} loading={i ? 'lazy' : 'eager'} />
+          <figcaption>
+            <h2 class="headline">{p.title}</h2>
+            <p class="small ink">{p.lead}</p>
+            <p class="small">{p.body}</p>
+            <a class="btn-text" href={`/enquire/?service=${encodeURIComponent(p.title)}`}>Arrange {p.title.toLowerCase()}</a>
+          </figcaption>
+        </figure>
+      ))}
+    </div>
+  </section>
+  <section class="section t-bone">
+    <div class="pair pair--flip">
+      {[P.hotels, P.villas].map((p, i) => (
+        <figure id={p.id}>
+          <img src={`/images/${p.img}${i ? '' : '-900'}.webp`} alt={p.alt} loading="lazy" />
+          <figcaption>
+            <h2 class="headline">{p.title}</h2>
+            <p class="small ink">{p.lead}</p>
+            <p class="small">{p.body}</p>
+            <a class="btn-text" href={`/enquire/?service=${encodeURIComponent(p.title)}`}>Arrange {p.title.toLowerCase()}</a>
+          </figcaption>
+        </figure>
+      ))}
+    </div>
+  </section>
+  <section id="experiences" style="padding-bottom:var(--space-section)">
+    <div class="plate">
+      <img src="/images/chalet.webp" alt={P.experiences.alt} loading="lazy" />
+      <div class="wrap plate__line"><h2 class="display-l">{P.experiences.lead}</h2></div>
+    </div>
+    <div class="wrap statement" style="padding-top:56px">
+      <h3 class="display-m">{P.experiences.title}</h3>
+      <div class="stack" style="gap:14px">
+        <p class="body">{P.experiences.body}</p>
+        <a class="btn-text" href="/enquire/?service=Private%20experiences">Arrange private experiences</a>
       </div>
-    </section>
-  ))}
+    </div>
+  </section>
   <Closing title="Start with the flight." line="Tell us the destination and the day. The car, the house and the reason can follow." />
 </Base>

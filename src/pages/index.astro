@@ -2,7 +2,6 @@
 import Base from '../layouts/Base.astro';
 import EnquiryBar from '../components/EnquiryBar.astro';
 import RouteLine from '../components/RouteLine.astro';
-import ServiceList from '../components/ServiceList.astro';
 import Closing from '../components/Closing.astro';
 import { routes, tiers } from '../data/site';
 const featured = routes.filter((r) => r.featured);
@@ -25,121 +24,102 @@ const featured = routes.filter((r) => r.featured);
     <EnquiryBar />
   </div>
 
-  <section class="section">
-    <div class="wrap split split--wide-left">
-      <div class="stack" style="gap:28px">
-        <h2 class="display-l">One relationship, the whole journey.</h2>
+  <section style="padding-top:clamp(88px,10.4vw,150px);padding-bottom:clamp(56px,6.7vw,96px)">
+    <div class="wrap statement">
+      <h2 class="display-l">One relationship,<br />the whole journey.</h2>
+      <div class="stack" style="gap:36px">
         <p class="lead">The person who plans your journey answers on the morning of departure, and moves the car when the slot shifts.</p>
         <div class="broker">
-          <div class="portrait" role="img" aria-label="Broker portrait to follow"><span class="cap">PORTRAIT</span></div>
-          <div class="stack" style="gap:6px">
-            <p class="eyebrow">Your broker</p>
-            <p class="headline" style="font-size:24px">[Broker name]</p>
-            <p class="small">Private aviation broker, London. Speaks [languages].</p>
+          <div class="portrait" role="img" aria-label="Broker portrait to follow"></div>
+          <div class="stack" style="gap:4px">
+            <p class="headline" style="font-size:20px;line-height:26px">[Broker name]</p>
+            <p class="small">Your broker in London. Speaks [languages].</p>
           </div>
         </div>
       </div>
-      <figure class="figure">
-        <img src="/images/tea-900.webp" alt="A celadon tea service on a walnut table beside an aircraft window above the clouds" style="aspect-ratio:4/5" loading="lazy" />
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="pair">
+      <figure>
+        <img src="/images/family.webp" alt="A family walking from the airstair of a private jet to a waiting car at dusk" loading="lazy" />
+        <figcaption>
+          <h3 class="headline">Met at the steps.</h3>
+          <p class="small">Car, terminal, aircraft and house, arranged as one journey.</p>
+          <a class="btn-text" href="/journey/">The whole journey</a>
+        </figcaption>
+      </figure>
+      <figure>
+        <img src="/images/tea-900.webp" alt="A celadon tea service on a walnut table beside an aircraft window above the clouds" loading="lazy" />
+        <figcaption>
+          <h3 class="headline">The cabin, as you asked for it.</h3>
+          <p class="small">Catering and cabin set to your brief.</p>
+          <a class="btn-text" href="/private-jets/">Private jets</a>
+        </figcaption>
       </figure>
     </div>
   </section>
 
-  <section class="section" style="padding-top:0">
+  <section style="padding-top:72px;padding-bottom:var(--space-section)">
     <div class="wrap stack" style="gap:40px">
-      <div class="stack" style="gap:20px">
-        <p class="eyebrow">Three ways to fly</p>
-        <h2 class="display-l">Charter it, catch it, or keep it close.</h2>
-      </div>
-      <div class="ways">
-        <a class="way" href="/private-jets/">
-          <p class="eyebrow eyebrow--accent">On demand</p>
-          <h3 class="headline">Private charter</h3>
-          <p class="body">Your aircraft, your time, your airport.</p>
-          <span class="btn-text">Private jets <span class="arrow" aria-hidden="true">→</span></span>
-        </a>
-        <a class="way" href="/empty-legs/">
-          <p class="eyebrow eyebrow--accent">At a lower rate</p>
-          <h3 class="headline">Empty legs</h3>
-          <p class="body">An aircraft already flying the route. Fixed times.</p>
-          <span class="btn-text">Empty legs <span class="arrow" aria-hidden="true">→</span></span>
-        </a>
-        <a class="way" href="/membership/">
-          <p class="eyebrow eyebrow--accent">For regular flyers</p>
-          <h3 class="headline">Membership</h3>
-          <p class="body">Empty legs first, preferences on file. From {tiers[0].price} a year.</p>
-          <span class="btn-text">Membership <span class="arrow" aria-hidden="true">→</span></span>
-        </a>
-      </div>
-    </div>
-  </section>
-
-  <section style="padding-bottom:var(--space-section)">
-    <img class="band-img" src="/images/family.webp" alt="A family walking from the airstair of a private jet to a waiting car at dusk" loading="lazy" />
-    <div class="wrap stack" style="gap:40px;padding-top:72px">
-      <div class="stack" style="gap:20px">
-        <p class="eyebrow">One journey</p>
-        <h2 class="display-l">From your door to the reason you travelled.</h2>
-      </div>
+      <h2 class="display-l" style="line-height:1.28;max-width:15.2em">From your door to the reason you travelled.</h2>
       <div class="plan">
-        <div class="leg"><span class="t">T−20 MIN</span><span class="n">Private terminal</span><span class="d">Arrive minutes before, not hours.</span></div>
-        <div class="leg"><span class="t">WHEELS UP</span><span class="n">Private jet</span><span class="d">Your aircraft, your departure time.</span></div>
-        <div class="leg"><span class="t">LANDING</span><span class="n">Destination</span><span class="d">The closest field, not the biggest.</span></div>
-        <div class="leg"><span class="t">AT THE STEPS</span><span class="n">Chauffeur</span><span class="d">Briefed on the flight, not a pickup time.</span></div>
-        <div class="leg"><span class="t">KEYS HELD</span><span class="n">The house</span><span class="d">Arrival expected, whatever the hour.</span></div>
-        <div class="leg"><span class="t">THE POINT</span><span class="n">Experience</span><span class="d">The reason the trip existed.</span></div>
+        <a class="leg" href="/private-jets/#airports"><span class="t">T−20 MIN</span><span class="n">Private terminal</span><span class="d">Arrive minutes before, not hours.</span></a>
+        <a class="leg" href="/private-jets/"><span class="t">WHEELS UP</span><span class="n">Private jet</span><span class="d">Your aircraft, your departure time.</span></a>
+        <a class="leg" href="/routes/"><span class="t">LANDING</span><span class="n">Destination</span><span class="d">The closest field, not the biggest.</span></a>
+        <a class="leg" href="/journey/#chauffeur"><span class="t">AT THE STEPS</span><span class="n">Chauffeur</span><span class="d">Briefed on the flight, not a pickup time.</span></a>
+        <a class="leg" href="/journey/#hotels"><span class="t">KEYS HELD</span><span class="n">The house</span><span class="d">Arrival expected, whatever the hour.</span></a>
+        <a class="leg" href="/journey/#experiences"><span class="t">THE POINT</span><span class="n">Experience</span><span class="d">The reason the trip existed.</span></a>
       </div>
     </div>
   </section>
 
-  <section class="section t-bone">
-    <div class="wrap split split--top split--wide-right">
-      <div class="stack">
-        <p class="eyebrow">Where it starts</p>
-        <h2 class="display-l">Aviation is the way in.</h2>
-        <p class="body">We own no aircraft, so there is no fleet steering the advice.</p>
-        <a class="btn-text" href="/journey/">Explore the whole journey <span class="arrow" aria-hidden="true">→</span></a>
+  <section class="t-bone" style="padding-block:clamp(80px,9vw,130px)">
+    <div class="wrap statement statement--list">
+      <div class="stack" style="gap:22px">
+        <h2 class="display-l">Charter it, catch it,<br />or keep it close.</h2>
+        <p class="body" style="max-width:24em">We own no aircraft, so there is no fleet steering the advice.</p>
       </div>
-      <ServiceList />
+      <div class="services">
+        <a class="service" href="/private-jets/"><span class="name">Private charter</span><span class="line">Your aircraft, your time, your airport.</span></a>
+        <a class="service" href="/empty-legs/"><span class="name">Empty legs</span><span class="line">An aircraft already flying the route, at a lower rate. Fixed times.</span></a>
+        <a class="service" href="/membership/"><span class="name">Membership</span><span class="line">Empty legs first, preferences on file. From {tiers[0].price} a year.</span></a>
+      </div>
     </div>
   </section>
 
-  <section style="padding-bottom:var(--space-section)">
-    <div style="position:relative">
-      <img class="band-img" src="/images/harbour.webp" alt="A harbour city at dawn seen from a terrace above the water" loading="lazy" />
-      <div aria-hidden="true" style="position:absolute;inset:0;background:linear-gradient(0deg,var(--hangar) 0%,rgba(58,61,43,0) 50%)"></div>
-      <div class="wrap stack" style="position:absolute;left:0;right:0;bottom:48px;gap:18px">
-        <p class="eyebrow" style="color:var(--vellum)">Where we fly</p>
-        <h2 class="display-l" style="max-width:14em">From London to wherever the week takes you.</h2>
-      </div>
+  <section style="padding-bottom:clamp(88px,10.4vw,150px)">
+    <div class="plate">
+      <img src="/images/harbour.webp" alt="A harbour city at dawn seen from a terrace above the water" loading="lazy" />
+      <div class="wrap plate__line"><h2 class="display-l">From London to wherever<br />the week takes you.</h2></div>
     </div>
     <div class="wrap" style="padding-top:16px">
       {featured.map((r) => <RouteLine r={r} />)}
       <div class="actions" style="justify-content:space-between;padding-top:28px">
         <p class="small">Typical block times. Your broker confirms routing for your date.</p>
-        <a class="btn-text" href="/routes/">All routes from London <span class="arrow" aria-hidden="true">→</span></a>
+        <div class="actions" style="gap:32px">
+          <a class="btn-text" style="padding-top:0" href="/private-jets/#cost">What charter costs</a>
+          <a class="btn-text" style="padding-top:0" href="/routes/">All routes from London</a>
+        </div>
       </div>
     </div>
   </section>
 
-  <section class="section t-deep">
-    <div class="wrap stack" style="gap:48px">
-      <div class="split split--end">
-        <div class="stack" style="gap:20px">
-          <p class="eyebrow">Membership</p>
-          <h2 class="display-l">Time and access. Never better care.</h2>
-        </div>
-        <div class="stack" style="gap:20px">
-          <p class="body">Every client gets the full service. Members see empty legs first and reach a line that knows them.</p>
-          <a class="btn-text" href="/membership/">Compare memberships <span class="arrow" aria-hidden="true">→</span></a>
+  <section class="t-bone" style="padding-block:clamp(80px,9vw,130px)">
+    <div class="wrap stack" style="gap:64px">
+      <div class="statement">
+        <h2 class="display-l">Time and access.<br />Never better care.</h2>
+        <div class="stack" style="gap:14px">
+          <p class="lead" style="font-size:18px;line-height:30px;color:var(--ink-muted)">Every client gets the full service. Members see empty legs first and reach a line that knows them.</p>
+          <a class="btn-text" style="padding-top:6px" href="/membership/">Compare memberships</a>
         </div>
       </div>
-      <div class="points points--3">
+      <div class="tiers">
         {tiers.map((t) => (
-          <a class="point" href={`/membership/#${t.id}`} style="text-decoration:none">
-            <p class="eyebrow eyebrow--accent">{t.who}</p>
-            <h3 class="headline">{t.name}</h3>
-            <p class="data ink">{t.price} {t.terms}</p>
+          <a class="tier" href={`/membership/#${t.id}`} style="text-decoration:none">
+            <h3 class="tier__name">{t.name}</h3>
+            <p class="tier__price">{t.price} {t.terms}{t.id === 'patron' ? ', by invitation' : ''}</p>
             <p class="body">{t.summary}</p>
           </a>
         ))}
@@ -147,52 +127,40 @@ const featured = routes.filter((r) => r.featured);
     </div>
   </section>
 
-  <section class="section t-bone">
-    <div class="wrap stack" style="gap:48px">
-      <div class="stack" style="gap:20px">
-        <p class="eyebrow">Where you stay</p>
-        <h2 class="display-l">A collection, not a catalogue.</h2>
-      </div>
-      <div class="tiles">
-        <a class="tile" href="/journey/#villas"><img src="/images/terrace-900.webp" alt="A woman in linen on a villa terrace above a misty coast" loading="lazy" /><span class="headline">Mediterranean escapes</span><span class="small">The coast from the Balearics to the Aegean.</span></a>
-        <a class="tile" href="/journey/#villas"><img src="/images/chalet-900.webp" alt="A chalet terrace at dusk with snow on the mountains" loading="lazy" /><span class="headline">Alpine retreats</span><span class="small">Chalets with the mountain on the doorstep.</span></a>
-        <a class="tile" href="/journey/#hotels"><img src="/images/resort-900.webp" alt="An infinity pool and terrace above a lake and mountains" loading="lazy" /><span class="headline">Lakes and wellness</span><span class="small">Somewhere designed around recovering.</span></a>
-      </div>
+  <section style="padding-block:clamp(80px,9vw,130px)">
+    <div class="pair pair--flip">
+      <figure>
+        <img src="/images/chalet-900.webp" alt="A chalet terrace at dusk with snow on the mountains" loading="lazy" />
+        <figcaption>
+          <h3 class="headline">Helicopters for the last hour.</h3>
+          <p class="small">Over the traffic, or onto a mountain with no runway.</p>
+          <a class="btn-text" href="/helicopters/">Helicopters</a>
+        </figcaption>
+      </figure>
+      <figure>
+        <img src="/images/terrace.webp" alt="A woman in linen on a villa terrace above a misty coast" loading="lazy" />
+        <figcaption>
+          <h3 class="headline">Somewhere to arrive.</h3>
+          <p class="small">Hotels, villas and the experience at the other end, at the places we fly to most.</p>
+          <a class="btn-text" href="/journey/#hotels">Hotels and villas</a>
+        </figcaption>
+      </figure>
     </div>
   </section>
 
-  <section class="section">
-    <div class="wrap stack" style="gap:48px">
-      <div class="stack" style="gap:20px">
-        <p class="eyebrow">Journeys</p>
-        <h2 class="display-l">When the pieces connect.</h2>
-      </div>
-      <div class="journeys">
-        <article><p class="eyebrow eyebrow--accent">A summer weekend</p><h3 class="headline">London to a villa above the sea</h3><p class="data ink">EGLF → LEIB · midsize jet → chauffeur → private villa</p></article>
-        <article><p class="eyebrow eyebrow--accent">A winter week</p><h3 class="headline">London to the Alps before the lifts open</h3><p class="data ink">EGLF → LSGG · light jet → helicopter → Courchevel</p></article>
-        <article><p class="eyebrow eyebrow--accent">The start of term</p><h3 class="headline">Hong Kong to Oxford, the day before college opens</h3><p class="data ink">VHHH → EGLF · ultra-long-range jet → helicopter → Oxford</p></article>
-        <article><p class="eyebrow eyebrow--accent">A working day</p><h3 class="headline">Three cities, home for dinner</h3><p class="data ink">EGLF → LSZH → LIML → EGLF · super-midsize jet</p></article>
-      </div>
-    </div>
-  </section>
-
-  <section class="section t-deep">
-    <div class="wrap split split--top">
-      <div class="stack">
-        <p class="eyebrow">The Lipad standard</p>
-        <h2 class="display-l">What every enquiry is built on.</h2>
-        <img src="/images/hangar-900.webp" alt="Two business jets in a hangar" style="aspect-ratio:4/3;object-fit:cover;margin-top:12px" loading="lazy" />
-      </div>
-      <div class="stack" style="gap:40px">
+  <section class="t-deep" style="padding-top:clamp(88px,10.4vw,150px);padding-bottom:clamp(80px,9vw,130px)">
+    <div class="wrap statement statement--list">
+      <h2 class="display-l">What every enquiry<br />is built on.</h2>
+      <div class="stack" style="gap:48px">
         <div class="points">
           <div class="point"><h3 class="headline">Licensed operators only</h3><p class="body">Every aircraft is checked for your flight before it reaches you.</p></div>
           <div class="point"><h3 class="headline">The operator named</h3><p class="body">You know who flies you before you pay.</p></div>
           <div class="point"><h3 class="headline">Discreet by default</h3><p class="body">Your movements and your household stay with us.</p></div>
           <div class="point"><h3 class="headline">Nothing invented</h3><p class="body">A direct relationship or an introduction: we say which.</p></div>
         </div>
-        <div class="actions">
-          <a class="btn btn--line" href="/standards/">How we vet operators <span class="arrow" aria-hidden="true">→</span></a>
-          <span class="small">Lipad acts as agent for the charterer. Every flight is operated by a licensed air carrier.</span>
+        <div class="stack" style="gap:14px;padding-top:28px;border-top:1px solid var(--hairline)">
+          <p class="small">Lipad acts as agent for the charterer. Every flight is operated by a licensed air carrier.</p>
+          <a class="btn-text" style="padding-top:0" href="/standards/">How we vet operators</a>
         </div>
       </div>
     </div>

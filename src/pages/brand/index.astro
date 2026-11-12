@@ -30,12 +30,13 @@ const pairs = [
 ].map(([n, f, b]) => { const r = ratio(f, b); return { n, f, b, r: r.toFixed(1), grade: r >= 7 ? 'AAA' : r >= 4.5 ? 'AA' : r >= 3 ? 'Large only' : 'Fail' }; });
 const scale = [
   ['Display XL', 'Bodoni Moda · 400 · 92px · 0.98', 'display-xl', 'Tell us where you want to be.'],
-  ['Display L', 'Bodoni Moda · 400 · 62px · 1.04', 'display-l', 'One relationship, the whole journey.'],
-  ['Display M', 'Bodoni Moda · 400 · 44px · 1.1', 'display-m', 'Time and access, not better care.'],
-  ['Headline', 'Bodoni Moda · 500 · 28px · 1.2', 'headline', 'Private jets'],
+  ['Page title', 'Bodoni Moda · 400 · 66px · 1.0', 'display-h1', 'A flight arranged for you alone.'],
+  ['Display L', 'Bodoni Moda · 400 · 50px · 0.96', 'display-l', 'One relationship, the whole journey.'],
+  ['Display M', 'Bodoni Moda · 400 · 30px · 1.2', 'display-m', 'Time and access, not better care.'],
+  ['Headline', 'Bodoni Moda · 400 · 22px · 28px', 'headline', 'The cabin, as you asked for it.'],
   ['Lead', 'Hanken Grotesk · 400 · 20px · 1.6', 'lead', 'We hold no aircraft, so we have no fleet to defend.'],
   ['Body', 'Hanken Grotesk · 400 · 16px · 27px', 'body', 'Every aircraft comes from a licensed operator, checked for your specific flight.'],
-  ['Eyebrow', 'Hanken Grotesk · 600 · 11px · +0.24em · caps', 'eyebrow', 'Private aviation house · London'],
+  ['Label and link', 'Hanken Grotesk · 500 · 14px · sentence case', 'eyebrow', 'Compare memberships'],
   ['Data', 'IBM Plex Mono · 400 · 13px · +0.04em', 'data', 'EGLF → VHHH · 9,660 km · c. 11h 30m'],
 ];
 const sayAvoid = [
@@ -166,7 +167,7 @@ const sections = [['foundation', 'Foundation'], ['marks', 'Marks'], ['color', 'C
         <div class="bg-specimen"><p class="bg-spec-display">Bodoni Moda: Tell us where you want to be.</p><a href="https://fonts.google.com/specimen/Bodoni+Moda" target="_blank" rel="noopener">Explore Bodoni Moda ↗</a></div>
         <p class="bg-note">Bodoni Moda is the voice of the house: headlines, route cities, service names and client words in italic. Sentence case, generous space, never tracked out.</p>
         <div class="bg-specimen"><p class="bg-spec-text">Hanken Grotesk: We hold no aircraft, so we have no fleet to defend.</p><a href="https://fonts.google.com/specimen/Hanken+Grotesk" target="_blank" rel="noopener">Explore Hanken Grotesk ↗</a></div>
-        <p class="bg-note">Hanken Grotesk does the explaining: leads, body copy, labels and buttons. Eyebrows and buttons are set in capitals with open tracking.</p>
+        <p class="bg-note">Hanken Grotesk does the explaining: leads, body copy, labels, links and buttons, always in sentence case. No tracked capitals, no eyebrow labels above titles and no arrows on links: a link is a plain underline. IBM Plex Mono is reserved for flight data such as airport codes, distances, times and prices. Each page has one large title; section titles stay at 50px.</p>
         <div class="bg-specimen"><p class="bg-spec-data">IBM Plex Mono: EGLF → VHHH · 9,660 km · c. 11h 30m</p><a href="https://fonts.google.com/specimen/IBM+Plex+Mono" target="_blank" rel="noopener">Explore IBM Plex Mono ↗</a></div>
         <p class="bg-note">IBM Plex Mono sets the flight data: ICAO codes, distances, block times and seat counts. Show the real numbers, set like a flight plan. Chinese pages use Noto Serif and Noto Sans in Traditional or Simplified, never the Latin faces.</p>
       </section>
@@ -318,12 +319,13 @@ const sections = [['foundation', 'Foundation'], ['marks', 'Marks'], ['color', 'C
     .bg-ts-meta span:last-child{font-family:var(--font-data);font-weight:400;letter-spacing:.02em;text-transform:none}
     .bg-typescale p{margin:0}
     .bg-ts-display-xl{font-family:var(--font-display);font-size:clamp(40px,6vw,72px);line-height:1}
-    .bg-ts-display-l{font-family:var(--font-display);font-size:clamp(32px,4.4vw,56px);line-height:1.05}
-    .bg-ts-display-m{font-family:var(--font-display);font-size:clamp(28px,3.2vw,42px);line-height:1.1}
-    .bg-ts-headline{font-family:var(--font-display);font-weight:500;font-size:28px;line-height:1.2}
+    .bg-ts-display-h1{font-family:var(--font-display);font-size:clamp(36px,4.8vw,66px);line-height:1}
+    .bg-ts-display-l{font-family:var(--font-display);font-size:clamp(30px,3.6vw,50px);line-height:.96}
+    .bg-ts-display-m{font-family:var(--font-display);font-size:30px;line-height:1.2}
+    .bg-ts-headline{font-family:var(--font-display);font-weight:400;font-size:22px;line-height:28px}
     .bg-ts-lead{font-size:20px;line-height:1.6}
     .bg-ts-body{font-size:16px;line-height:27px;color:var(--c-mute)}
-    .bg-ts-eyebrow{font-size:11px;font-weight:600;letter-spacing:.24em;text-transform:uppercase;color:var(--c-mute)}
+    .bg-ts-eyebrow{font-size:14px;font-weight:500;color:var(--c-ink);border-bottom:1px solid var(--c-mute);padding-bottom:3px;display:inline-block}
     .bg-ts-data{font-family:var(--font-data);font-size:13px;letter-spacing:.04em;color:var(--c-mute)}
     .bg-examples{margin:0;border-top:1px solid var(--c-line)}
     .bg-examples div{display:grid;grid-template-columns:160px minmax(0,1fr);gap:16px;padding:16px 0;border-bottom:1px solid var(--c-line)}

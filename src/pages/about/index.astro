@@ -10,11 +10,10 @@ const options = [
 ---
 <Base title="About Lipad Aviation · Independent private jet broker, London" description="Lipad Aviation is an independent private jet and helicopter charter broker in London. Lipad is Filipino for flight." current="">
   <section class="page-hero t-deep">
-    <div class="wrap split split--end">
+    <div class="wrap statement">
       <div class="stack" style="gap:24px">
         <p class="crumbs"><a href="/">Home</a> / About</p>
-        <p class="eyebrow eyebrow--accent">The house</p>
-        <h1 class="display-l">An independent broker, not an operator.</h1>
+        <h1 class="display-h1">An independent broker, not an operator.</h1>
       </div>
       <div class="stack" style="gap:20px">
         <p class="lead">Lipad arranges private jet and helicopter charter from London through licensed operators. We own no aircraft, so there is no fleet steering the advice you get: only the route, the group and the day.</p>
@@ -24,7 +23,7 @@ const options = [
   </section>
   <section class="section">
     <div class="wrap stack" style="gap:40px">
-      <div class="stack" style="gap:20px"><p class="eyebrow">Who you will be speaking to</p><h2 class="display-m">The people behind each flight.</h2></div>
+      <div class="stack" style="gap:20px"><h2 class="display-l">The people behind each flight.</h2></div>
       <div class="points points--3">
         {team.map(([n, r]) => (<div class="stack" style="gap:14px"><div class="portrait" style="width:100%;height:auto;aspect-ratio:4/5" role="img" aria-label="Portrait to follow"><span class="cap">PORTRAIT</span></div><h3 class="headline">{n}</h3><p class="small">{r}</p></div>))}
       </div>
@@ -32,9 +31,9 @@ const options = [
   </section>
   <section class="section t-bone">
     <div class="wrap stack" style="gap:40px">
-      <div class="split split--end"><div class="stack" style="gap:20px"><p class="eyebrow">The alternatives, honestly</p><h2 class="display-m">Three ways to charter an aircraft.</h2></div><p class="body">Each of them works for somebody. It is worth knowing which one you are using, and what it costs you when the plan changes.</p></div>
+      <div class="statement"><div class="stack" style="gap:20px"><h2 class="display-l">Three ways to charter an aircraft.</h2></div><p class="body">Each of them works for somebody. It is worth knowing which one you are using, and what it costs you when the plan changes.</p></div>
       <div class="points points--3">
-        {options.map(([e, h, b]) => (<div class="point"><p class="eyebrow eyebrow--accent">{e}</p><h3 class="headline">{h}</h3><p class="body">{b}</p></div>))}
+        {options.map(([e, h, b]) => (<div class="point"><h3 class="headline">{e}</h3><p class="small ink">{h}</p><p class="body">{b}</p></div>))}
       </div>
       <p class="small">Company registration and regulatory details will be published here once confirmed.</p>
     </div>

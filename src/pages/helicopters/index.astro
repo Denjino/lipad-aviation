@@ -10,8 +10,8 @@ const uses = [
 ];
 const sites = [
   ['London Heliport, Battersea', 'EGLW', 'The central licensed heliport and the usual starting point for city departures.'],
-  ['Airfields around the M25', 'VARIOUS', 'Used for jet connections and for departures that suit a start outside the city.'],
-  ['Private and event sites', 'CASE BY CASE', 'Subject to landowner permission and the operator’s own assessment.'],
+  ['Airfields around the M25', 'Various', 'Used for jet connections and for departures that suit a start outside the city.'],
+  ['Private and event sites', 'Case by case', 'Subject to landowner permission and the operator’s own assessment.'],
 ];
 const faqs = [
   ['Can a helicopter land at a private address?', 'Sometimes. It depends on the site, the surrounding area, landowner permission and the operator’s assessment. We check before promising anything.'],
@@ -21,33 +21,32 @@ const faqs = [
 ---
 <Base title="Helicopter charter in London · Lipad Aviation" description="Helicopter charter in and around London: airport transfers, events, estates and jet connections, arranged through licensed operators." current="/helicopters/">
   <section class="page-hero t-deep">
-    <div class="wrap split split--end">
+    <div class="wrap statement">
       <div class="stack" style="gap:24px">
         <p class="crumbs"><a href="/">Home</a> / Helicopters</p>
-        <p class="eyebrow eyebrow--accent">Helicopter charter</p>
-        <h1 class="display-l">The part of the journey a jet cannot do.</h1>
+        <h1 class="display-h1">The part of the journey a jet cannot do.</h1>
       </div>
       <div class="stack" style="gap:20px">
         <p class="lead">Short sectors, private landing sites and connections onto a waiting aircraft, arranged through licensed operators and timed to the rest of the trip.</p>
-        <div class="actions"><a class="btn" href="/enquire/?service=Helicopter%20transfer">Request a helicopter <span class="arrow" aria-hidden="true">→</span></a></div>
+        <div class="actions"><a class="btn" href="/enquire/?service=Helicopter%20transfer">Request a helicopter</a></div>
       </div>
     </div>
   </section>
   <section class="section">
     <div class="wrap stack" style="gap:40px">
-      <div class="stack" style="gap:20px;max-width:760px"><p class="eyebrow">What a helicopter is for</p><h2 class="display-m">Over the last hour of traffic.</h2></div>
+      <div class="stack" style="gap:20px;max-width:760px"><h2 class="display-l">Over the last hour of traffic.</h2></div>
       <div class="points points--4">{uses.map(([h, b]) => (<div class="point"><h3 class="headline">{h}</h3><p class="body">{b}</p></div>))}</div>
     </div>
   </section>
   <section class="section t-bone">
     <div class="wrap split split--top">
-      <div class="stack"><p class="eyebrow">Departure and landing sites</p><h2 class="display-m">Confirmed before we quote.</h2><p class="body">Helicopter movements around London are tightly governed. Every departure point, route and landing site is confirmed with the operator first.</p></div>
+      <div class="stack"><h2 class="display-l">Confirmed before we quote.</h2><p class="body">Helicopter movements around London are tightly governed. Every departure point, route and landing site is confirmed with the operator first.</p></div>
       <div class="services">{sites.map(([n, c, l]) => (<div class="service service--2"><span class="stack" style="gap:4px"><span class="data" style="color:var(--accent)">{c}</span><span class="name">{n}</span></span><span class="line">{l}</span></div>))}</div>
     </div>
   </section>
   <section class="section">
     <div class="wrap split split--top">
-      <div class="stack"><p class="eyebrow">Common questions</p><h2 class="display-m">Before you fly.</h2></div>
+      <div class="stack"><h2 class="display-l">Before you fly.</h2></div>
       <Faq items={faqs} />
     </div>
   </section>

@@ -48,6 +48,16 @@ Paper has no GitHub sync. The bridge is the Paper MCP server:
 
 Rule of thumb: change a **token** (colour, font, spacing) in `global.css` once and the whole site follows; change **layout** per page.
 
+## Design rules (v2)
+
+- One large title per page: `display-xl` on the home hero, `display-h1` on inner pages. Section titles are `display-l` (50px).
+- No eyebrow labels above titles, no tracked capitals, no arrows. Links are a plain underline (`btn-text`); buttons are sentence case.
+- IBM Plex Mono only for flight data: airport codes, distances, times, prices.
+- Section headers use `.statement` (title left, one sentence right). Photographs use `.pair` (large and small at the 25px page edge, with captions) or `.plate` (full bleed with one line).
+- Grounds: olive by default, `t-bone` and `t-deep` for contrast.
+
+The Paper artboard to edit is **Home · Desktop v2**.
+
 ## Still to supply (search the code for `[`)
 
 - Phone, WhatsApp, WeChat ID and QR, broker email, company name and number

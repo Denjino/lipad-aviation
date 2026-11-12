@@ -10,8 +10,8 @@ const rows = [
 ---
 <Base title="Contact · Lipad Aviation" description="Speak to a Lipad broker by WhatsApp, WeChat, phone or email." current="">
   <section class="page-hero t-deep">
-    <div class="wrap split split--end">
-      <div class="stack" style="gap:24px"><p class="crumbs"><a href="/">Home</a> / Contact</p><p class="eyebrow eyebrow--accent">Contact</p><h1 class="display-l">Speak to a broker.</h1></div>
+    <div class="wrap statement">
+      <div class="stack" style="gap:24px"><p class="crumbs"><a href="/">Home</a> / Contact</p><h1 class="display-h1">Speak to a broker.</h1></div>
       <p class="lead">Call, message or send a written enquiry. Whichever you choose, the person who replies is the person who will arrange the trip.</p>
     </div>
   </section>
@@ -21,9 +21,9 @@ const rows = [
         {rows.map(([id, n, v, l]) => (<div class="service service--label" id={id}><span class="stage">{n}</span><span class="stack" style="gap:6px"><span class="name" style="user-select:all">{v}</span><span class="line">{l}</span></span></div>))}
       </div>
       <div class="panel stack" style="gap:20px;align-items:flex-start">
-        <div class="qr" role="img" aria-label="WeChat QR code to follow"><span class="cap" style="color:var(--lacquer)">WECHAT QR</span></div>
-        <p class="eyebrow">Or start with the route and the day</p>
-        <a class="btn" href="/enquire/">Request a charter <span class="arrow" aria-hidden="true">→</span></a>
+        <div class="qr" role="img" aria-label="WeChat QR code to follow"><span class="cap" style="color:var(--lacquer)">WeChat QR</span></div>
+        <p class="small ink">Or start with the route and the day</p>
+        <a class="btn" href="/enquire/">Request a charter</a>
       </div>
     </div>
   </section>

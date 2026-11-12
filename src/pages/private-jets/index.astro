@@ -33,21 +33,41 @@ const faqs = [
 ---
 <Base title="Private jet charter from London · Lipad Aviation" description="Private jet charter from Farnborough, Biggin Hill, Luton, London City, Stansted and Northolt. Aircraft categories, airports, cost and how charter works." current="/private-jets/">
   <section class="page-hero t-deep" style="border-bottom:0;padding-bottom:140px">
-    <div class="wrap split split--end">
+    <div class="wrap statement">
       <div class="stack" style="gap:24px">
         <p class="crumbs"><a href="/">Home</a> / Private jets</p>
-        <p class="eyebrow eyebrow--accent">Private jet charter</p>
-        <h1 class="display-l">A flight arranged for you alone.</h1>
+        <h1 class="display-h1">A flight arranged for you alone.</h1>
       </div>
       <p class="lead">Your departure time, your passengers, your airport. We source the aircraft from licensed operators and manage the arrangement end to end, from the first enquiry to the car at the other end.</p>
     </div>
   </section>
   <div class="wrap overlap"><EnquiryBar /></div>
 
+  <section class="section" style="padding-bottom:0">
+    <div class="pair">
+      <figure>
+        <img src="/images/hangar.webp" alt="Two business jets in a hangar" />
+        <figcaption>
+          <h2 class="headline">Any aircraft on the market, none of them ours.</h2>
+          <p class="small">We search licensed operators for the one that fits the flight.</p>
+          <a class="btn-text" href="/standards/">How we vet operators</a>
+        </figcaption>
+      </figure>
+      <figure>
+        <img src="/images/window-900.webp" alt="The view from an aircraft window over a sea of cloud" />
+        <figcaption>
+          <h2 class="headline">By the aircraft, never by the seat.</h2>
+          <p class="small">The price covers the aeroplane and crew for your flight.</p>
+          <a class="btn-text" href="#cost">What charter costs</a>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
   <section class="section" id="categories">
     <div class="wrap stack" style="gap:40px">
-      <div class="split split--end">
-        <div class="stack" style="gap:20px"><p class="eyebrow">Which aircraft</p><h2 class="display-m">Category decides more than the destination does.</h2></div>
+      <div class="statement">
+        <div class="stack" style="gap:20px"><h2 class="display-l">Category decides more than the destination does.</h2></div>
         <p class="body">Range, cabin size and luggage follow from the category. The right answer depends on the sector, the group and how much of the day you want back. We own none of these, so we recommend whichever fits.</p>
       </div>
       <div class="services">
@@ -59,8 +79,8 @@ const faqs = [
 
   <section class="section t-bone">
     <div class="wrap stack" style="gap:40px">
-      <div class="split split--end">
-        <div class="stack" style="gap:20px"><p class="eyebrow">Departure airports</p><h2 class="display-m">The airport is part of the flight.</h2></div>
+      <div class="statement">
+        <div class="stack" style="gap:20px"><h2 class="display-l">The airport is part of the flight.</h2></div>
         <p class="body">Where you leave from changes the ground journey, the handling and sometimes the aircraft available on the day. We weigh all three rather than defaulting to one field.</p>
       </div>
       <div class="points points--3">
@@ -72,8 +92,7 @@ const faqs = [
   <section class="section" id="cost">
     <div class="wrap split split--top">
       <div class="stack">
-        <p class="eyebrow">What it costs</p>
-        <h2 class="display-m">Priced per flight, never per seat.</h2>
+        <h2 class="display-l">Priced per flight, never per seat.</h2>
         <p class="body">There is no rate card: the same city pair can differ substantially with the aircraft, the timing and where that aircraft has to come from. We will not invent a price before quoting, but we will tell you what the market charges per flying hour.</p>
         <p class="small">What moves the number, roughly in order: aircraft category, flight time, where the aircraft starts, the airports at each end, the season, and one way or return.</p>
       </div>
@@ -86,14 +105,14 @@ const faqs = [
 
   <section class="section t-deep">
     <div class="wrap stack" style="gap:16px">
-      <div class="actions" style="justify-content:space-between;padding-bottom:16px"><h2 class="display-m">Routes we are asked for most.</h2><a class="btn-text" href="/routes/">All routes <span class="arrow" aria-hidden="true">→</span></a></div>
+      <div class="actions" style="justify-content:space-between;align-items:flex-end;padding-bottom:16px"><h2 class="display-l">Routes we are asked for most.</h2><a class="btn-text" href="/routes/">All routes</a></div>
       {routes.slice(0, 6).map((r) => <RouteLine r={r} />)}
     </div>
   </section>
 
   <section class="section">
     <div class="wrap split split--top">
-      <div class="stack"><p class="eyebrow">Common questions</p><h2 class="display-m">Before you charter.</h2></div>
+      <div class="stack"><h2 class="display-l">Before you charter.</h2></div>
       <Faq items={faqs} />
     </div>
   </section>

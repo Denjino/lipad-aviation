@@ -48,24 +48,23 @@ const zhBar = { from: c('出發地'), to: c('目的地'), date: c('日期'), pax
 <section class="section t-bone">
   <div class="wrap split split--top split--wide-right">
     <div class="stack">
-      <p class="eyebrow">{c('由航空開始')}</p>
       <h2 class="zh-headline">{c('航空，')}<br />{c('只是旅程的起點。')}</h2>
       <p class="zh-body">{c('我們不擁有任何飛機，因此毋須偏袒任何機隊。我們會為您的航班搜尋整個市場，並以書面列明每個方案的取捨。')}</p>
     </div>
     <ul class="services">
-      {services.map(([s, n, l, h]) => <li><a class="service" href={h}><span class="stage">{c(s)}</span><span class="name">{c(n)}</span><span class="line">{c(l)}</span><span class="go" aria-hidden="true">→</span></a></li>)}
+      {services.map(([s, n, l, h]) => <li><a class="service" href={h}><span class="name">{c(n)}</span><span class="line">{c(l)}</span></a></li>)}
     </ul>
   </div>
 </section>
 
 <section class="section t-deep">
   <div class="wrap stack" style="gap:44px">
-    <div class="split split--end">
-      <div class="stack" style="gap:20px"><p class="eyebrow">{c('會籍')}</p><h2 class="zh-headline">{c('會籍換來的是時間與優先，而非更好的服務。')}</h2></div>
+    <div class="statement">
+      <div class="stack" style="gap:20px"><h2 class="zh-headline">{c('會籍換來的是時間與優先，而非更好的服務。')}</h2></div>
       <p class="zh-body">{c('每一位客戶都有專屬顧問，旅程全程安排。會員更可率先獲知空載航班、保存個人偏好，並使用專屬熱線。')}</p>
     </div>
     <div class="points points--3">
-      {tiers.map((t) => (<a class="point" href={`/membership/#${t.id}`} style="text-decoration:none"><p class="eyebrow eyebrow--accent">{c(tierZh[t.id][0])}</p><h3 class="headline">{t.name}</h3><p class="data ink">{t.price} {c('每年')}</p><p class="zh-body">{c(tierZh[t.id][1])}</p></a>))}
+      {tiers.map((t) => (<a class="point" href={`/membership/#${t.id}`} style="text-decoration:none"><h3 class="headline">{t.name}</h3><p class="data ink">{t.price} {c('每年')}</p><p class="zh-body">{c(tierZh[t.id][1])}</p></a>))}
     </div>
   </div>
 </section>
@@ -74,7 +73,7 @@ const zhBar = { from: c('出發地'), to: c('目的地'), date: c('日期'), pax
   <div style="position:relative">
     <img class="band-img" src="/images/harbour.webp" alt="" loading="lazy" />
     <div aria-hidden="true" style="position:absolute;inset:0;background:linear-gradient(0deg,var(--hangar) 0%,rgba(58,61,43,0) 50%)"></div>
-    <div class="wrap stack" style="position:absolute;left:0;right:0;bottom:48px;gap:18px"><p class="eyebrow" style="color:var(--vellum)">{c('航線')}</p><h2 class="zh-headline">{c('由倫敦出發，飛往世界各地。')}</h2></div>
+    <div class="wrap stack" style="position:absolute;left:0;right:0;bottom:48px;gap:18px"><h2 class="zh-headline">{c('由倫敦出發，飛往世界各地。')}</h2></div>
   </div>
   <div class="wrap" style="padding-top:16px">
     {featured.map((r) => (
@@ -90,7 +89,7 @@ const zhBar = { from: c('出發地'), to: c('目的地'), date: c('日期'), pax
 
 <section class="section t-deep">
   <div class="wrap stack" style="gap:48px">
-    <div class="stack" style="gap:20px"><p class="eyebrow">{c('Lipad 準則')}</p><h2 class="zh-headline">{c('每一次查詢的基礎。')}</h2></div>
+    <div class="stack" style="gap:20px"><h2 class="zh-headline">{c('每一次查詢的基礎。')}</h2></div>
     <div class="points points--4">
       <div class="point"><h3 class="headline">{c('一位專屬顧問')}</h3><p class="zh-body">{c('規劃行程的顧問，亦是出發當天早上接聽電話、在時段變動時調整座駕的人。')}</p></div>
       <div class="point"><h3 class="headline">{c('只選持牌營運商')}</h3><p class="zh-body">{c('每一架飛機均由持牌營運商執飛，並按您的航班逐一審核。')}</p></div>
@@ -105,6 +104,6 @@ const zhBar = { from: c('出發地'), to: c('目的地'), date: c('日期'), pax
     <img src="/brand/logo/lipad-crest-vellum.svg" alt="" width="132" height="132" style="width:132px;opacity:.9" />
     <h2 class="zh-display" style="font-size:clamp(34px,4vw,52px)">{c('您想去哪裡？')}</h2>
     <p class="zh-lead">{c('告訴我們目的地與日期，其餘一切交給我們。')}</p>
-    <div class="actions"><a class="btn" href="/enquire/">{c('包機查詢')} <span class="arrow" aria-hidden="true">→</span></a><a class="btn btn--line" href="/contact/">{c('聯絡顧問')}</a></div>
+    <div class="actions"><a class="btn" href="/enquire/">{c('包機查詢')}</a><a class="btn btn--line" href="/contact/">{c('聯絡顧問')}</a></div>
   </div>
 </section>

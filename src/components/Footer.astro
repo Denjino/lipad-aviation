@@ -15,7 +15,7 @@ const s = t[lang];
       </div>
       {footerNav.map((col) => (
         <nav aria-label={col.title}>
-          <p class="eyebrow">{col.title}</p>
+          <p class="small ink" style="font-weight:600">{col.title}</p>
           {col.links.map(([href, label]) => <a class="small" href={href}>{label}</a>)}
         </nav>
       ))}

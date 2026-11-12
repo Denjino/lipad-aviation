@@ -26,11 +26,10 @@ const faqs = [
 ---
 <Base title="Membership · Lipad Aviation" description="Lipad membership: Access, Priority and Patron. Earlier empty legs, preferences on file and a dedicated line. The full service on every booking, member or not." current="/membership/">
   <section class="page-hero t-deep">
-    <div class="wrap split split--end">
+    <div class="wrap statement">
       <div class="stack" style="gap:24px">
         <p class="crumbs"><a href="/">Home</a> / Membership</p>
-        <p class="eyebrow eyebrow--accent">Membership</p>
-        <h1 class="display-l">Time and access, not better care.</h1>
+        <h1 class="display-h1">Time and access, not better care.</h1>
       </div>
       <div class="stack" style="gap:20px">
         <p class="lead">Every client of Lipad gets one broker, a search of the whole market and the journey arranged end to end. Membership adds first sight of empty legs, preferences kept on file and priority when aircraft are scarce.</p>
@@ -43,15 +42,14 @@ const faqs = [
     <div class="wrap stack" style="gap:28px">
       <div class="tiers">
         {tiers.map((t) => (
-          <article class={`tier ${t.id === 'patron' ? 'tier--patron' : ''}`} id={t.id}>
-            <p class="eyebrow eyebrow--accent">{t.who}</p>
-            <h2 class="display-m">{t.name}</h2>
-            <div class="tier__price"><b>{t.price}</b><span class="data">{t.terms}</span></div>
+          <article class="tier" id={t.id}>
+            <h2 class="tier__name">{t.name}</h2>
+            <p class="tier__price">{t.price} {t.terms}{t.id === 'patron' ? ', by invitation' : ''}</p>
             <p class="body">{t.summary}</p>
             <ul>{t.benefits.map((b) => <li>{b}</li>)}</ul>
             {t.id === 'patron'
-              ? <a class="btn btn--line btn--block" href="#patron-earned">How Patron is earned <span class="arrow" aria-hidden="true">→</span></a>
-              : <a class="btn btn--block" href={`#request`} data-tier={t.name}>Request {t.name} <span class="arrow" aria-hidden="true">→</span></a>}
+              ? <a class="btn-text" href="#patron-earned">How Patron is earned</a>
+              : <a class="btn" href="#request" data-tier={t.name}>Request {t.name}</a>}
           </article>
         ))}
       </div>
@@ -61,10 +59,9 @@ const faqs = [
 
   <section class="section t-bone" style="padding-top:var(--space-section)">
     <div class="wrap stack" style="gap:36px">
-      <div class="split split--end">
+      <div class="statement">
         <div class="stack" style="gap:20px">
-          <p class="eyebrow">Side by side</p>
-          <h2 class="display-m">What changes, and what never does.</h2>
+          <h2 class="display-l">What changes, and what never does.</h2>
         </div>
         <p class="body">The first three rows are the service itself. They are the same for every client, member or not.</p>
       </div>
@@ -79,7 +76,7 @@ const faqs = [
               </tr>
             ))}
           </tbody>
-          <tfoot><tr><th scope="row" class="data">Per year</th><td>Free</td><td>£500</td><td>£1,500</td><td>£5,000, by invitation</td></tr></tfoot>
+          <tfoot><tr><th scope="row">Per year</th><td>Free</td><td>£500</td><td>£1,500</td><td>£5,000, by invitation</td></tr></tfoot>
         </table>
       </div>
     </div>
@@ -89,13 +86,12 @@ const faqs = [
     <div class="wrap split">
       <figure class="figure"><img src="/images/window-900.webp" alt="The view from an aircraft window over a sea of cloud" style="aspect-ratio:4/5" loading="lazy" /></figure>
       <div class="stack" style="gap:24px">
-        <p class="eyebrow eyebrow--accent">Patron</p>
         <h2 class="display-l">Offered, not sold.</h2>
         <p class="lead">Patron is for clients who already fly with us often. It cannot be bought outright.</p>
         <ol class="timeline">
-          <li class="step"><span class="tm">FLY</span><span class="dot"></span><div class="tx"><span class="headline" style="font-size:22px">Charter with Lipad</span><span class="small">As a client or as an Access or Priority member.</span></div></li>
-          <li class="step"><span class="tm">QUALIFY</span><span class="dot"></span><div class="tx"><span class="headline" style="font-size:22px">[Three] charters in twelve months</span><span class="small">Or an equivalent level of flying. [Threshold to confirm.]</span></div></li>
-          <li class="step"><span class="tm">INVITED</span><span class="dot"></span><div class="tx"><span class="headline" style="font-size:22px">We write to you</span><span class="small">Your Patron year starts when you accept the invitation.</span></div></li>
+          <li class="step"><span class="tm">Fly</span><span class="dot"></span><div class="tx"><span class="headline" style="font-size:22px">Charter with Lipad</span><span class="small">As a client or as an Access or Priority member.</span></div></li>
+          <li class="step"><span class="tm">Qualify</span><span class="dot"></span><div class="tx"><span class="headline" style="font-size:22px">[Three] charters in twelve months</span><span class="small">Or an equivalent level of flying. [Threshold to confirm.]</span></div></li>
+          <li class="step"><span class="tm">Invited</span><span class="dot"></span><div class="tx"><span class="headline" style="font-size:22px">We write to you</span><span class="small">Your Patron year starts when you accept the invitation.</span></div></li>
         </ol>
       </div>
     </div>
@@ -104,7 +100,6 @@ const faqs = [
   <section class="section t-deep" id="request">
     <div class="wrap split split--top">
       <div class="stack">
-        <p class="eyebrow">Founding membership</p>
         <h2 class="display-l">Request a place.</h2>
         <p class="body">Tell us how you fly and which membership interests you. A broker will reply personally before founding memberships are released. Nothing is charged at this stage.</p>
       </div>
@@ -112,7 +107,7 @@ const faqs = [
         <input type="hidden" name="form-name" value="membership" />
         <p class="sr-only"><label>Leave this empty <input name="company-url" tabindex="-1" autocomplete="off" /></label></p>
         <fieldset>
-          <legend class="eyebrow">Membership</legend>
+          <legend class="small ink" style="font-weight:600">Membership</legend>
           <div class="options options--3">
             <label class="option"><input type="radio" name="tier" value="Access" checked /><span><b>Access</b><small>£500 a year</small></span></label>
             <label class="option"><input type="radio" name="tier" value="Priority" /><span><b>Priority</b><small>£1,500 a year</small></span></label>
@@ -125,14 +120,14 @@ const faqs = [
           <div class="field"><label for="m-routes">Routes you fly most</label><input id="m-routes" name="routes" placeholder="London to Geneva, Nice" /></div>
           <div class="field"><label for="m-freq">Flights a year</label><select id="m-freq" name="frequency"><option>1 to 3</option><option>4 to 10</option><option>More than 10</option></select></div>
         </div>
-        <div class="actions"><button class="btn" type="submit">Request a place <span class="arrow" aria-hidden="true">→</span></button><span class="small">We use these details only to reply about membership.</span></div>
+        <div class="actions"><button class="btn" type="submit">Request a place</button><span class="small">We use these details only to reply about membership.</span></div>
       </form>
     </div>
   </section>
 
   <section class="section">
     <div class="wrap split split--top">
-      <div class="stack"><p class="eyebrow">Before you ask</p><h2 class="display-m">Membership questions.</h2></div>
+      <div class="stack"><h2 class="display-l">Membership questions.</h2></div>
       <Faq items={faqs} />
     </div>
   </section>

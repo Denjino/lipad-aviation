@@ -17,26 +17,25 @@ const sent = [
 ---
 <Base title="How we vet operators · Lipad Aviation" description="We own no aircraft, so checking who does is the most important thing we do. The six checks every operator passes before it reaches you." current="">
   <section class="page-hero t-deep">
-    <div class="wrap split split--end">
+    <div class="wrap statement">
       <div class="stack" style="gap:24px">
         <p class="crumbs"><a href="/">Home</a> / How we vet operators</p>
-        <p class="eyebrow eyebrow--accent">Safety and vetting</p>
-        <h1 class="display-l">We check who flies the aircraft before you meet them.</h1>
+        <h1 class="display-h1">We check who flies the aircraft before you meet them.</h1>
       </div>
       <p class="lead">We do not own the aircraft, which makes checking who does the most important thing we do. Every operator behind an option we send has been through the same checks first.</p>
     </div>
   </section>
   <section class="section">
     <div class="wrap stack" style="gap:40px">
-      <div class="stack" style="gap:20px;max-width:760px"><p class="eyebrow">Before an operator is ever offered</p><h2 class="display-m">The six checks.</h2></div>
+      <div class="stack" style="gap:20px;max-width:760px"><h2 class="display-l">The six checks.</h2></div>
       <div class="points points--3">
-        {checks.map(([h, b], i) => (<div class="point"><p class="data" style="color:var(--accent)">{String(i + 1).padStart(2, '0')}</p><h3 class="headline">{h}</h3><p class="body">{b}</p></div>))}
+        {checks.map(([h, b], i) => (<div class="point"><h3 class="headline">{h}</h3><p class="body">{b}</p></div>))}
       </div>
     </div>
   </section>
   <section class="section t-bone">
     <div class="wrap split split--top">
-      <div class="stack"><p class="eyebrow">Before you pay</p><h2 class="display-m">What arrives with every quote, unasked.</h2><p class="body">We are a broker, not a regulator. Responsibility for the aircraft and the flight sits with the operator and its licensing authority. Our role is to check before we recommend, and to tell you plainly if something does not check out.</p></div>
+      <div class="stack"><h2 class="display-l">What arrives with every quote, unasked.</h2><p class="body">We are a broker, not a regulator. Responsibility for the aircraft and the flight sits with the operator and its licensing authority. Our role is to check before we recommend, and to tell you plainly if something does not check out.</p></div>
       <div class="services">{sent.map(([h, b]) => (<div class="service service--2"><span class="name">{h}</span><span class="line">{b}</span></div>))}</div>
     </div>
   </section>
