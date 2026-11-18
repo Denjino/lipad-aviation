@@ -1,6 +1,7 @@
 ---
-import Base from '../../layouts/Base.astro';
+import Site from '../../layouts/Site.astro';
 import Closing from '../../components/Closing.astro';
+import { ticks } from '../../lib/geo';
 const team = [['[Name]', 'Managing Director'], ['[Name]', 'Private aviation broker'], ['[Name]', 'Private aviation broker']];
 const options = [
   ['Book direct with an operator', 'Their fleet, their answer', 'An operator will always recommend an aircraft it owns. If the right one for your sector is parked with somebody else, you will not hear about it.'],
@@ -8,35 +9,48 @@ const options = [
   ['Lipad Aviation', 'A broker with no fleet to defend', 'We search the market for your specific flight, present the options with their drawbacks stated, and stay on the line when the plan changes.'],
 ];
 ---
-<Base title="About Lipad Aviation · Independent private jet broker, London" description="Lipad Aviation is an independent private jet and helicopter charter broker in London. Lipad is Filipino for flight." current="">
-  <section class="page-hero t-deep">
-    <div class="wrap statement">
-      <div class="stack" style="gap:24px">
-        <p class="crumbs"><a href="/">Home</a> / About</p>
-        <h1 class="display-h1">An independent broker, not an operator.</h1>
-      </div>
-      <div class="stack" style="gap:20px">
-        <p class="lead">Lipad arranges private jet and helicopter charter from London through licensed operators. We own no aircraft, so there is no fleet steering the advice you get: only the route, the group and the day.</p>
-        <p class="small"><i>Lipád</i> is Filipino for flight. We chose it for the moment of leaving, which is what we are really arranging.</p>
+<Site title="About Lipad Aviation · Independent private jet broker, London" description="Lipad Aviation is an independent private jet and helicopter charter broker in London. Lipad is Filipino for flight." image="/images/n/desk.webp">
+  <section class="ph ab">
+    <svg class="ab__ring bezel" viewBox="0 0 1000 1000" aria-hidden="true"><g class="ring__turn"><circle cx="500" cy="500" r="480" pathLength="1" /><circle cx="500" cy="500" r="466" pathLength="1" /><path d={ticks} /></g></svg>
+    <div class="wrap ab__in">
+      <p class="ab__word rvx" aria-hidden="true">lipád</p>
+      <p class="ab__def rvx"><span class="mono">noun · Filipino</span> Flight. The moment of leaving the ground.</p>
+      <h1 class="h-l" style="max-width:15em">An independent broker,<br /><em>not an operator.</em></h1>
+      <p class="lede">Lipad arranges private jet and helicopter charter from London through licensed operators. We own no aircraft, so there is no fleet steering the advice you get: only the route, the group and the day.</p>
+    </div>
+  </section>
+  <section class="sec">
+    <div class="wrap two two--flip two--top">
+      <div class="fig" style="aspect-ratio:5/4"><img src="/images/n/desk.webp" alt="A broker’s desk by a tall window, notebook open" loading="lazy" /></div>
+      <div class="stack"><h2 class="h-l">One person,<br /><em>the whole way.</em></h2><p class="body">The broker who takes your first message is the one who answers on the morning you fly, and the one who moves the car when the slot shifts. Software does the searching and the checking; a person makes the call.</p><a class="link" href="/standards/">How we vet operators</a></div>
+    </div>
+  </section>
+  <section class="sec" style="padding-top:0">
+    <div class="wrap">
+      <h2 class="h-l">The people behind<br /><em>each flight.</em></h2>
+      <div class="points points--3 gap-l">
+        {team.map(([n, r]) => (<div class="stack" style="gap:12px;align-items:stretch"><div class="portrait" role="img" aria-label="Portrait to follow">Portrait to follow</div><h3 class="h-s">{n}</h3><p class="small" style="margin-top:-8px">{r}</p></div>))}
       </div>
     </div>
   </section>
-  <section class="section">
-    <div class="wrap stack" style="gap:40px">
-      <div class="stack" style="gap:20px"><h2 class="display-l">The people behind each flight.</h2></div>
-      <div class="points points--3">
-        {team.map(([n, r]) => (<div class="stack" style="gap:14px"><div class="portrait" style="width:100%;height:auto;aspect-ratio:4/5" role="img" aria-label="Portrait to follow"><span class="cap">PORTRAIT</span></div><h3 class="headline">{n}</h3><p class="small">{r}</p></div>))}
-      </div>
-    </div>
-  </section>
-  <section class="section t-bone">
-    <div class="wrap stack" style="gap:40px">
-      <div class="statement"><div class="stack" style="gap:20px"><h2 class="display-l">Three ways to charter an aircraft.</h2></div><p class="body">Each of them works for somebody. It is worth knowing which one you are using, and what it costs you when the plan changes.</p></div>
-      <div class="points points--3">
-        {options.map(([e, h, b]) => (<div class="point"><h3 class="headline">{e}</h3><p class="small ink">{h}</p><p class="body">{b}</p></div>))}
-      </div>
-      <p class="small">Company registration and regulatory details will be published here once confirmed.</p>
+  <section class="sec bone">
+    <div class="wrap">
+      <div class="two"><h2 class="h-l">Three ways<br /><em>to charter an aircraft.</em></h2><p class="lede">Each of them works for somebody. It is worth knowing which one you are using, and what it costs you when the plan changes.</p></div>
+      <div class="points points--3 gap-l">{options.map(([e, h, b]) => (<div class="point"><span class="mono">{h}</span><h3>{e}</h3><p>{b}</p></div>))}</div>
+      <p class="note" style="margin-top:48px">Company registration and regulatory details will be published here once confirmed.</p>
     </div>
   </section>
   <Closing />
-</Base>
+</Site>
+<style is:global>
+.ab__in{position:relative;display:flex;flex-direction:column;gap:22px;align-items:flex-start}
+.ab__word{font:300 italic clamp(120px,24vw,400px)/.8 var(--serif);letter-spacing:-.04em;margin:0 0 clamp(4px,1vw,14px) -.04em;color:var(--on)}
+.ab__def{font:300 clamp(20px,1.9vw,27px)/1.3 var(--serif);display:flex;gap:18px;align-items:baseline;flex-wrap:wrap;margin-bottom:clamp(20px,4vh,44px)}
+.ab__def .mono{color:var(--live)}
+.ab__ring{position:absolute;right:-12vw;top:50%;width:min(78vw,900px);transform:translateY(-50%);opacity:.5;pointer-events:none}
+.ab__ring circle{stroke-dasharray:1;stroke-dashoffset:1;animation:draw 2.6s var(--ease) .3s forwards}
+.ab__ring path{opacity:0;animation:fadein 1.6s 1.4s forwards}
+@keyframes draw{to{stroke-dashoffset:0}}@keyframes fadein{to{opacity:1}}
+.ring__turn{transform-origin:500px 500px;animation:turn 240s linear infinite}
+@keyframes turn{to{transform:rotate(360deg)}}
+</style>

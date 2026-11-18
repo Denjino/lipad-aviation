@@ -1,67 +1,70 @@
 ---
-import Base from '../../layouts/Base.astro';
+import Site from '../../layouts/Site.astro';
 import Closing from '../../components/Closing.astro';
+import { journey } from '../../data/site';
+const img = ['apron', 'heli', 'door', 'cars', 'hotel', 'villa', 'launch'];
 const parts = [
-  { id: 'chauffeur', stage: 'Arrive', title: 'Chauffeur', img: 'chauffeur', alt: 'A chauffeur holding the rear door of a dark green saloon beside a private jet', lead: 'Timed to the aircraft, not to a pickup slot.', body: 'A car at the steps at both ends, briefed on the flight so a delay moves the car instead of stranding you. Airport runs, days at someone’s disposal, and security-trained drivers where the trip needs one.' },
-  { id: 'cars', stage: 'Arrive', title: 'Cars to drive', img: 'hero', alt: 'A private jet on a misty apron at blue hour', lead: 'Waiting where you land, for the days you are there.', body: 'A saloon for the city, an estate for the mountains, or something rarer for the coast road. Delivered to the aircraft, the hotel or the house, and collected when you leave.' },
-  { id: 'hotels', stage: 'Stay', title: 'Hotels', img: 'resort', alt: 'An infinity pool and terrace above a lake and mountains', lead: 'A short collection, approached directly.', body: 'Hotels at the places we fly to most, held as relationships rather than booked through an engine. That is what turns a late arrival or a held suite into a conversation.' },
-  { id: 'villas', stage: 'Stay', title: 'Villas and residences', img: 'terrace', alt: 'A woman in linen on a villa terrace above a misty coast', lead: 'Whole properties, taken privately.', body: 'Villas, chalets and residences staffed and stocked through partners who know them: Mediterranean escapes, Alpine retreats, private islands, beachfront villas and city residences.' },
-  { id: 'experiences', stage: 'Experience', title: 'Private experiences', img: 'chalet', alt: 'A chalet terrace at dusk with snow on the mountains', lead: 'The reason the trip existed.', body: 'The table that is never available, the guide who knows the mountain, the berth, the paddock pass. Arranged through destination partners, and we say so when we are making an introduction.' },
+  { href: '/transfers/', title: 'Chauffeur', img: 'door', alt: 'A chauffeur beside a dark green car outside a London townhouse', lead: 'Timed to the aircraft, not to a pickup slot.', body: 'A car at the steps at both ends, briefed on the flight so a delay moves the car instead of stranding you.' },
+  { href: '/vehicles/', title: 'Cars to drive', img: 'cars', alt: 'Two dark green cars on a gravel forecourt', lead: 'Waiting where you land, for the days you are there.', body: 'A saloon for the city, an estate for the mountains, or something rarer for the coast road.' },
+  { href: '/hotels/', title: 'Hotels', img: 'hotel', alt: 'A grand lakefront hotel seen from its jetty', lead: 'A short collection, approached directly.', body: 'Held as relationships rather than booked through an engine. That is what turns a late arrival into a conversation.' },
+  { href: '/resorts/', title: 'Villas and resorts', img: 'villa', alt: 'A villa terrace and pool above the sea', lead: 'Whole properties, taken privately.', body: 'Villas, chalets and residences staffed and stocked through partners who know them.' },
 ];
-const P = Object.fromEntries(parts.map((p) => [p.id, p]));
 ---
-<Base title="The whole journey · Lipad Aviation" description="Chauffeurs, cars, hotels, villas and private experiences, arranged by the same broker who arranged the aircraft." current="/journey/">
-  <section class="page-hero t-deep">
-    <div class="wrap statement">
-      <div class="stack" style="gap:24px">
-        <p class="crumbs"><a href="/">Home</a> / The journey</p>
-        <h1 class="display-h1">The aircraft is the way in, not the whole journey.</h1>
+<Site title="The whole journey · Lipad Aviation" description="Chauffeurs, cars, hotels, villas and private experiences, arranged by the same broker who arranged the aircraft." current="/journey/" image="/images/n/arrival.webp">
+  <section class="ph">
+    <div class="wrap ph__grid">
+      <div class="ph__copy">
+        <h1 class="h-p" style="font-size:clamp(38px,4.3vw,70px)">The aircraft is the way in,<br /><em>not the whole journey.</em></h1>
+        <p class="lede">A car at both ends, somewhere worth staying and a reason for going, held by the person who arranged the flight.</p>
+        <ol class="idx" data-norv>
+          {journey.map((j, i) => (<li><a href={j.href} data-i={i} class={i === 0 ? 'is-on' : ''}><span class="mono">0{i + 1}</span><span class="idx__n">{j.label}</span><span class="idx__l">{j.line}</span></a></li>))}
+        </ol>
       </div>
-      <p class="lead">Most trips need a car at both ends, somewhere worth staying and a reason for going. Those sit with the same person who arranged the flight, through destination partners we know well.</p>
+      <div class="idx__frame rvx" data-norv aria-hidden="true">
+        {img.map((n, i) => <img class={i === 0 ? 'is-on' : ''} src={`/images/n/${n}-900.webp`} alt="" loading={i === 0 ? 'eager' : 'lazy'} />)}
+      </div>
     </div>
   </section>
-  <section class="section">
-    <div class="pair">
-      {[P.chauffeur, P.cars].map((p, i) => (
-        <figure id={p.id}>
-          <img src={`/images/${i ? 'family-900' : 'chauffeur'}.webp`} alt={i ? 'A family walking from a private jet to a waiting car at dusk' : p.alt} loading={i ? 'lazy' : 'eager'} />
-          <figcaption>
-            <h2 class="headline">{p.title}</h2>
-            <p class="small ink">{p.lead}</p>
-            <p class="small">{p.body}</p>
-            <a class="btn-text" href={`/enquire/?service=${encodeURIComponent(p.title)}`}>Arrange {p.title.toLowerCase()}</a>
-          </figcaption>
-        </figure>
-      ))}
+
+  <section class="sec">
+    <div class="wrap two"><h2 class="h-l">One arrangement,<br /><em>not four.</em></h2><p class="lede">When the flight, the car and the booking are arranged by three companies, nobody owns the chain. Here, one person does.</p></div>
+    <div class="pair gap-l">
+      {parts.slice(0, 2).map((p, i) => (<a class="cap" href={p.href}><div class="fig"><img src={`/images/n/${p.img}${i ? '-900' : ''}.webp`} alt={p.alt} loading="lazy" /></div><div class="cap__t"><h3>{p.title}</h3><p style="color:var(--ink)">{p.lead}</p><p>{p.body}</p><span class="link">{p.title}</span></div></a>))}
     </div>
   </section>
-  <section class="section t-bone">
+  <section class="sec bone">
     <div class="pair pair--flip">
-      {[P.hotels, P.villas].map((p, i) => (
-        <figure id={p.id}>
-          <img src={`/images/${p.img}${i ? '' : '-900'}.webp`} alt={p.alt} loading="lazy" />
-          <figcaption>
-            <h2 class="headline">{p.title}</h2>
-            <p class="small ink">{p.lead}</p>
-            <p class="small">{p.body}</p>
-            <a class="btn-text" href={`/enquire/?service=${encodeURIComponent(p.title)}`}>Arrange {p.title.toLowerCase()}</a>
-          </figcaption>
-        </figure>
-      ))}
+      {parts.slice(2).map((p, i) => (<a class="cap" href={p.href}><div class="fig"><img src={`/images/n/${p.img}${i ? '' : '-900'}.webp`} alt={p.alt} loading="lazy" /></div><div class="cap__t"><h3>{p.title}</h3><p style="color:var(--ink)">{p.lead}</p><p>{p.body}</p><span class="link">{p.title}</span></div></a>))}
     </div>
   </section>
-  <section id="experiences" style="padding-bottom:var(--space-section)">
-    <div class="plate">
-      <img src="/images/chalet.webp" alt={P.experiences.alt} loading="lazy" />
-      <div class="wrap plate__line"><h2 class="display-l">{P.experiences.lead}</h2></div>
-    </div>
-    <div class="wrap statement" style="padding-top:56px">
-      <h3 class="display-m">{P.experiences.title}</h3>
-      <div class="stack" style="gap:14px">
-        <p class="body">{P.experiences.body}</p>
-        <a class="btn-text" href="/enquire/?service=Private%20experiences">Arrange private experiences</a>
-      </div>
-    </div>
+  <section>
+    <a class="plate plate--line" href="/experiences/" style="display:block"><img src="/images/n/launch.webp" alt="A wooden launch leaving a small Riviera harbour" loading="lazy" /><div class="wrap plate__line"><h2 class="h-l">The reason<br /><em>the trip existed.</em></h2></div></a>
+    <div class="wrap two sec--tight"><h3 class="h-m">Private experiences</h3><div><p class="body">The table that is never available, the guide who knows the mountain, the berth, the paddock pass. Arranged through destination partners, and we say so when we are making an introduction.</p><a class="link" href="/experiences/">Experiences</a></div></div>
   </section>
-  <Closing title="Start with the flight." line="Tell us the destination and the day. The car, the house and the reason can follow." />
-</Base>
+  <Closing title="Start with <em>the flight.</em>" />
+</Site>
+
+<style is:global>
+.idx{width:100%;border-top:1px solid var(--on-hair);margin-top:8px}
+.idx a{display:grid;grid-template-columns:44px auto 1fr;align-items:baseline;gap:0 14px;padding:11px 0;border-bottom:1px solid var(--on-hair);text-decoration:none;color:var(--on-m);transition:color .3s,padding .45s var(--ease)}
+.idx__n{font:300 clamp(22px,2vw,28px)/1.2 var(--serif);color:var(--on);opacity:.6;transition:opacity .3s}
+.idx__l{font-size:14.5px;text-align:right;opacity:0;transform:translateX(-8px);transition:opacity .35s,transform .45s var(--ease)}
+.idx a.is-on{padding-left:10px}.idx a.is-on .idx__n{opacity:1}.idx a.is-on .mono{color:var(--live)}
+.idx a.is-on .idx__l{opacity:1;transform:none}
+.idx__frame{position:relative;aspect-ratio:4/5;max-height:74vh;width:100%;overflow:hidden;border-radius:2px;justify-self:end}
+.idx__frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;clip-path:inset(100% 0 0 0);transform:scale(1.1);transition:clip-path 1s var(--ease),transform 1.6s var(--ease);z-index:0}
+.idx__frame img.is-on{clip-path:inset(0);transform:none;z-index:2}
+.idx__frame img.was-on{clip-path:inset(0);z-index:1}
+@media (max-width:900px){.idx__l{display:none}.idx a{grid-template-columns:40px 1fr}.idx__frame{max-height:none;aspect-ratio:4/3}}
+</style>
+<script>
+  const links = [...document.querySelectorAll<HTMLElement>('.idx a')], shots = [...document.querySelectorAll<HTMLElement>('.idx__frame img')];
+  let cur = 0, auto = true;
+  function show(i: number) {
+    if (i === cur) return;
+    shots.forEach((s) => s.classList.remove('was-on')); shots[cur].classList.add('was-on'); shots[cur].classList.remove('is-on'); shots[i].classList.add('is-on');
+    links.forEach((l, n) => l.classList.toggle('is-on', n === i)); cur = i;
+  }
+  links.forEach((l, i) => { l.addEventListener('mouseenter', () => { auto = false; show(i); }); l.addEventListener('focus', () => { auto = false; show(i); }); });
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) setInterval(() => { if (auto && !document.hidden) show((cur + 1) % links.length); }, 3000);
+</script>

@@ -1,0 +1,16 @@
+---
+import type { Route } from '../data/site';
+import { tidy } from '../lib/geo';
+const { items } = Astro.props as { items: Route[] };
+---
+<div class="rows">
+  {items.map((r) => (
+    <a class="row" href={`/routes/${r.slug}/`} data-slug={r.slug}>
+      <span class="row__city">{r.to.city}</span>
+      <span class="row__code mono">{r.from.code} to {r.to.code}</span>
+      <span class="row__block mono">{tidy(r.block)}</span>
+      <span class="row__cat">{r.category}</span>
+      <span class="row__now mono">{r.km.toLocaleString('en-GB')} km</span>
+    </a>
+  ))}
+</div>

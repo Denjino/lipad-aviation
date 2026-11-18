@@ -1,12 +1,16 @@
 ---
-import Base from '../../layouts/Base.astro';
+import Site from '../../layouts/Site.astro';
 import Faq from '../../components/Faq.astro';
 // Sample rows show the format only. Live legs are shared with members and on request.
-const sample = [
-  ['London', 'EGLF', 'Geneva', 'LSGG', 'Within 3 days', 'Light jet', '7'],
-  ['Nice', 'LFMN', 'London', 'EGLF', 'Weekend window', 'Midsize jet', '8'],
-  ['London', 'EGLF', 'Dubai', 'OMDB', 'Next week', 'Heavy jet', '12'],
-  ['Palma', 'LEPA', 'London', 'EGLF', 'Within 5 days', 'Midsize jet', '9'],
+const pool = [
+  ['EGLF', 'LSGG', 'London to Geneva', 'Within 3 days', 'Light jet', '7'],
+  ['LFMN', 'EGLF', 'Nice to London', 'Weekend window', 'Midsize jet', '8'],
+  ['EGLF', 'OMDB', 'London to Dubai', 'Next week', 'Heavy jet', '12'],
+  ['LEPA', 'EGLF', 'Palma to London', 'Within 5 days', 'Midsize jet', '9'],
+  ['LSGG', 'EGKB', 'Geneva to London', 'Tomorrow', 'Light jet', '6'],
+  ['LEIB', 'EGLF', 'Ibiza to London', 'Within 4 days', 'Midsize jet', '8'],
+  ['EGLF', 'LFPB', 'London to Paris', 'Within 2 days', 'Very light jet', '4'],
+  ['LIML', 'EGGW', 'Milan to London', 'This weekend', 'Light jet', '7'],
 ];
 const faqs = [
   ['How much cheaper is an empty leg?', 'It varies by route and operator. We do not publish a fixed discount because there is not one: each leg is priced on its own terms, and we tell you the full-charter alternative alongside it.'],
@@ -15,82 +19,88 @@ const faqs = [
   ['How do members hear about them?', 'Access members receive curated alerts on the routes they choose, Priority members see them earlier, and Patrons are offered short-notice legs first. Anyone can register dates below.'],
 ];
 ---
-<Base title="Empty leg flights · Lipad Aviation" description="Empty leg flights from London: aircraft already flying a route, offered at a reduced rate, with the trade-offs stated plainly." current="/empty-legs/">
-  <section class="page-hero t-deep">
-    <div class="wrap statement">
-      <div class="stack" style="gap:24px">
-        <p class="crumbs"><a href="/">Home</a> / Empty legs</p>
-        <h1 class="display-h1">An aircraft already flying your way.</h1>
+<Site title="Empty leg flights · Lipad Aviation" description="Empty leg flights from London: aircraft already flying a route, offered at a reduced rate, with the trade-offs stated plainly." current="/empty-legs/" image="/images/n/taxi.webp">
+  <section class="ph">
+    <div class="wrap ph__grid">
+      <div class="ph__copy">
+        <h1 class="h-p">An aircraft already<br /><em>flying your way.</em></h1>
+        <p class="lede">An empty leg is a flight an aircraft is making without passengers, repositioning after a charter or returning to base. It costs less, and bends less, than a charter built around you.</p>
+        <div class="acts"><a class="btn" href="#register">Register your dates</a><a class="link" href="/membership/">Members hear first</a></div>
       </div>
-      <div class="stack" style="gap:20px">
-        <p class="lead">An empty leg is a flight an aircraft is making without passengers, repositioning after a charter or returning to base. It is offered at a reduced rate, with less flexibility than a charter built around you.</p>
-        <div class="actions"><a class="btn" href="#register">Register your dates</a><a class="btn-text" href="/membership/">Members hear first</a></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="section">
-    <div class="wrap stack" style="gap:28px">
-      <div class="actions" style="justify-content:space-between">
-        <div class="stack" style="gap:12px"><h2 class="display-l">The format members receive.</h2></div>
-        <span class="tag">Illustrative, not live availability</span>
-      </div>
-      <div class="legs" role="table" aria-label="Example empty-leg listings">
-        <div class="leg-row leg-row--head" role="row"><span role="columnheader">Route</span><span role="columnheader">Window</span><span role="columnheader">Aircraft</span><span role="columnheader">Seats</span><span role="columnheader"><span class="sr-only">Action</span></span></div>
-        {sample.map(([f, fc, t, tc, w, a, s]) => (
-          <div class="leg-row" role="row">
-            <span class="r" role="cell"><small>{fc} → {tc}</small>{f} to {t}</span>
-            <span class="data ink" role="cell">{w}</span>
-            <span class="data ink" role="cell">{a}</span>
-            <span class="data ink" role="cell">Up to {s}</span>
-            <span role="cell"><a class="btn-text" href="#register">Price on request</a></span>
-          </div>
+      <div class="board rvx" data-norv aria-label="Example empty-leg listings">
+        <div class="board__top"><span class="tag"><i class="live-dot"></i>The format members receive</span><span class="mono">Example, not live availability</span></div>
+        {pool.slice(0, 5).map((r) => (
+          <div class="board__row"><span class="mono c">{r[0]} to {r[1]}</span><span class="r">{r[2]}</span><span class="mono w">{r[3]}</span><span class="mono a">{r[4]} · up to {r[5]}</span></div>
         ))}
       </div>
-      <p class="small">Live legs change by the day and are never published on a fixed schedule. Members receive them as operators release them; anyone can register dates below.</p>
     </div>
   </section>
 
-  <section class="section t-bone">
-    <div class="wrap stack" style="gap:44px">
-      <div class="statement">
-        <div class="stack" style="gap:20px"><h2 class="display-l">Stated plainly, before you decide.</h2></div>
-        <p class="body">Empty legs suit flexible plans. When the date or the airport cannot move, a standard charter is the better answer, and we will say so.</p>
-      </div>
-      <div class="points points--4">
-        <div class="point"><h3 class="headline">Why it costs less</h3><p class="body">The aircraft is flying that route regardless. Filling the cabin offsets a cost the operator would otherwise absorb.</p></div>
-        <div class="point"><h3 class="headline">Fixed route and time</h3><p class="body">You take the airports and the departure window the aircraft is already flying.</p></div>
-        <div class="point"><h3 class="headline">It can be cancelled</h3><p class="body">If the charter that created the leg changes, the leg usually changes with it.</p></div>
-        <div class="point"><h3 class="headline">Short notice</h3><p class="body">Legs are confirmed a few days out at most, sometimes less.</p></div>
+  <section class="sec bone">
+    <div class="wrap">
+      <div class="two"><h2 class="h-l">Stated plainly,<br /><em>before you decide.</em></h2><p class="lede">Empty legs suit flexible plans. When the date or the airport cannot move, a standard charter is the better answer, and we will say so.</p></div>
+      <div class="points points--4 gap-l">
+        <div class="point"><h3>Why it costs less</h3><p>The aircraft is flying that route regardless. Filling the cabin offsets a cost the operator would otherwise absorb.</p></div>
+        <div class="point"><h3>Fixed route and time</h3><p>You take the airports and the departure window the aircraft is already flying.</p></div>
+        <div class="point"><h3>It can be cancelled</h3><p>If the charter that created the leg changes, the leg usually changes with it.</p></div>
+        <div class="point"><h3>Short notice</h3><p>Legs are confirmed a few days out at most, sometimes less.</p></div>
       </div>
     </div>
   </section>
 
-  <section class="section t-deep" id="register">
-    <div class="wrap split split--top">
-      <div class="stack">
-        <h2 class="display-l">Tell us where you could go.</h2>
-        <p class="body">Give us rough dates and the routes you would consider. We flag suitable legs as operators release them, with the full-charter price beside each one.</p>
-      </div>
-      <form class="stack" style="gap:32px" name="empty-legs" method="POST" action="/thanks/" data-netlify="true" netlify-honeypot="company-url">
+  <section class="plate"><img src="/images/n/taxi.webp" alt="A private jet taxiing alone in early morning light" loading="lazy" /></section>
+
+  <section class="sec pine" id="register">
+    <div class="wrap two two--top">
+      <div class="stack stick"><h2 class="h-l">Tell us where<br /><em>you could go.</em></h2><p class="body">Give us rough dates and the routes you would consider. We flag suitable legs as operators release them, with the full-charter price beside each one.</p></div>
+      <form class="form" name="empty-legs" method="POST" action="/thanks/" data-netlify="true" netlify-honeypot="company-url">
         <input type="hidden" name="form-name" value="empty-legs" />
-        <p class="sr-only"><label>Leave this empty <input name="company-url" tabindex="-1" autocomplete="off" /></label></p>
-        <div class="form-grid">
+        <p class="sr"><label>Leave this empty <input name="company-url" tabindex="-1" autocomplete="off" /></label></p>
+        <div class="fields">
           <div class="field full"><label for="l-routes">Routes you would consider</label><input id="l-routes" name="routes" placeholder="London to anywhere in the Alps" required /></div>
           <div class="field"><label for="l-dates">Dates</label><input id="l-dates" name="dates" placeholder="Any weekend in March" /></div>
           <div class="field"><label for="l-pax">Guests</label><input id="l-pax" name="guests" inputmode="numeric" placeholder="How many" /></div>
           <div class="field"><label for="l-name">Name</label><input id="l-name" name="name" required autocomplete="name" /></div>
           <div class="field"><label for="l-contact">WhatsApp, WeChat or email</label><input id="l-contact" name="contact" required /></div>
         </div>
-        <div class="actions"><button class="btn" type="submit">Register dates</button><span class="small">No commitment. We only contact you about matching legs.</span></div>
+        <div class="acts"><button class="btn" type="submit">Register dates</button><span class="small">No commitment. We only contact you about matching legs.</span></div>
       </form>
     </div>
   </section>
 
-  <section class="section">
-    <div class="wrap split split--top">
-      <div class="stack"><h2 class="display-l">About empty legs.</h2></div>
-      <Faq items={faqs} />
-    </div>
+  <section class="sec">
+    <div class="wrap two two--top"><h2 class="h-l stick">About empty legs.</h2><Faq items={faqs} /></div>
   </section>
-</Base>
+</Site>
+
+<style is:global>
+.board{border:1px solid var(--on-hair);border-radius:3px;padding:22px clamp(18px,2.2vw,30px) 8px;background:rgba(255,255,255,.025)}
+.board__top{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;color:var(--on-m);padding-bottom:18px;border-bottom:1px solid var(--on-hair)}
+.board__top .mono{font-size:12px}
+.board__row{display:grid;grid-template-columns:118px 1fr;gap:2px 18px;padding:15px 0;border-bottom:1px solid var(--on-hair)}
+.board__row:last-child{border-bottom:0}
+.board__row .c{color:var(--live);padding-top:7px}
+.board__row .r{font:300 25px/1.25 var(--serif)}
+.board__row .w{grid-column:2;color:var(--on)}
+.board__row .a{grid-column:2;color:var(--on-m)}
+@media (max-width:900px){.board__row{grid-template-columns:1fr}.board__row .w,.board__row .a{grid-column:1}.board__row .c{padding:0}}
+</style>
+<script define:vars={{ pool }}>
+  // Rows turn over one at a time, letters settling like a departures board.
+  const rows = [...document.querySelectorAll('.board__row')], G = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
+  const fill = (r) => [`${r[0]} to ${r[1]}`, r[2], r[3], `${r[4]} · up to ${r[5]}`];
+  function settle(el, to) {
+    let f = 0; const n = 14;
+    const t = setInterval(() => {
+      f++; el.textContent = to.split('').map((ch, i) => (i < (f / n) * to.length || ch === ' ' ? ch : G[(Math.random() * G.length) | 0])).join('');
+      if (f >= n) { clearInterval(t); el.textContent = to; }
+    }, 38);
+  }
+  let next = rows.length, at = 0;
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) setInterval(() => {
+    if (document.hidden) return;
+    const row = rows[at % rows.length], vals = fill(pool[next % pool.length]);
+    [...row.children].forEach((c, i) => setTimeout(() => settle(c, vals[i]), i * 90));
+    at += 2; next++;
+  }, 2600);
+</script>

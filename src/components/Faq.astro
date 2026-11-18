@@ -2,7 +2,5 @@
 const { items } = Astro.props;
 ---
 <div class="faq">
-  {items.map(([q, a], i) => (
-    <details open={i === 0}><summary>{q}</summary><p class="body">{a}</p></details>
-  ))}
+  {items.map(([q, a]: string[], i: number) => (<details open={i === 0}><summary>{q}</summary><p>{a}</p></details>))}
 </div>

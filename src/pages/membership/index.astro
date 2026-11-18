@@ -1,8 +1,7 @@
 ---
-import Base from '../../layouts/Base.astro';
+import Site from '../../layouts/Site.astro';
 import Faq from '../../components/Faq.astro';
 import { tiers } from '../../data/site';
-
 const rows: [string, string[]][] = [
   ['One broker from enquiry to arrival', ['y', 'y', 'y', 'y']],
   ['A search of the whole market, operator named before you pay', ['y', 'y', 'y', 'y']],
@@ -24,57 +23,61 @@ const faqs = [
   ['Can I change or cancel a membership?', 'Memberships run for a year. Terms for upgrades, renewal and cancellation will be published with the first memberships. [To confirm before launch.]'],
 ];
 ---
-<Base title="Membership · Lipad Aviation" description="Lipad membership: Access, Priority and Patron. Earlier empty legs, preferences on file and a dedicated line. The full service on every booking, member or not." current="/membership/">
-  <section class="page-hero t-deep">
-    <div class="wrap statement">
-      <div class="stack" style="gap:24px">
-        <p class="crumbs"><a href="/">Home</a> / Membership</p>
-        <h1 class="display-h1">Time and access, not better care.</h1>
+<Site title="Membership · Lipad Aviation" description="Lipad membership: Access, Priority and Patron. Earlier empty legs, preferences on file and a dedicated line. The full service on every booking, member or not." current="/membership/">
+  <section class="ph">
+    <div class="wrap ph__grid">
+      <div class="ph__copy">
+        <h1 class="h-p">Time and access,<br /><em>not better care.</em></h1>
+        <p class="lede">Every client gets one broker, a search of the whole market and the journey arranged end to end. Membership adds first sight of empty legs, preferences on file and priority when aircraft are scarce.</p>
+        <div class="cats rvx" role="tablist" aria-label="Membership" data-norv>
+          {tiers.map((t, i) => <button role="tab" aria-selected={i === 0} data-i={i}>{t.name}</button>)}
+        </div>
+        <div class="strip mrd" aria-live="polite">
+          <div class="cell"><span class="cell__l">Per year</span><span class="cell__v" id="mP">{tiers[0].price}</span></div>
+          <div class="cell"><span class="cell__l">For</span><span class="cell__v" id="mW">{tiers[0].who.replace('For ', '')}</span></div>
+          <div class="cell"><span class="cell__l">Adds</span><span class="cell__v" id="mS">{tiers[0].summary}</span></div>
+        </div>
       </div>
-      <div class="stack" style="gap:20px">
-        <p class="lead">Every client of Lipad gets one broker, a search of the whole market and the journey arranged end to end. Membership adds first sight of empty legs, preferences kept on file and priority when aircraft are scarce.</p>
-        <p class="small">Founding memberships open soon. <a href="#request">Request a place</a> and we will be in touch before they are released.</p>
+      <div class="deck rvx" data-norv>
+        {tiers.map((t, i) => (
+          <div class={`card card--${t.id}`} data-i={i} style={`--i:${i}`}>
+            <div class="card__in">
+              <img src={`/brand/logo/lipad-crest-${t.id === 'access' ? 'lacquer' : 'vellum'}.svg`} alt="" width="54" height="54" />
+              <span class="card__name">{t.name}</span>
+              <span class="mono card__a">Lipad Aviation</span>
+              <span class="mono card__b">{t.id === 'patron' ? 'By invitation' : 'Member'}</span>
+            </div>
+          </div>
+        ))}
       </div>
     </div>
   </section>
 
-  <section class="section">
-    <div class="wrap stack" style="gap:28px">
+  <section class="sec">
+    <div class="wrap">
       <div class="tiers">
         {tiers.map((t) => (
           <article class="tier" id={t.id}>
-            <h2 class="tier__name">{t.name}</h2>
-            <p class="tier__price">{t.price} {t.terms}{t.id === 'patron' ? ', by invitation' : ''}</p>
-            <p class="body">{t.summary}</p>
+            <h2>{t.name}</h2>
+            <p class="mono">{t.price} {t.terms}{t.id === 'patron' ? ', by invitation' : ''}</p>
+            <p>{t.summary}</p>
             <ul>{t.benefits.map((b) => <li>{b}</li>)}</ul>
-            {t.id === 'patron'
-              ? <a class="btn-text" href="#patron-earned">How Patron is earned</a>
-              : <a class="btn" href="#request" data-tier={t.name}>Request {t.name}</a>}
+            {t.id === 'patron' ? <a class="link" href="#patron-earned">How Patron is earned</a> : <a class="btn" href="#request" data-tier={t.name}>Request {t.name}</a>}
           </article>
         ))}
       </div>
-      <p class="note">Prices exclude VAT. Membership covers access and service; each flight is quoted separately.</p>
+      <p class="note" style="margin-top:28px">Prices exclude VAT. Membership covers access and service; each flight is quoted separately. Founding memberships open soon.</p>
     </div>
   </section>
 
-  <section class="section t-bone" style="padding-top:var(--space-section)">
-    <div class="wrap stack" style="gap:36px">
-      <div class="statement">
-        <div class="stack" style="gap:20px">
-          <h2 class="display-l">What changes, and what never does.</h2>
-        </div>
-        <p class="body">The first three rows are the service itself. They are the same for every client, member or not.</p>
-      </div>
-      <div class="compare-wrap">
+  <section class="sec bone">
+    <div class="wrap">
+      <div class="two"><h2 class="h-l">What changes,<br /><em>and what never does.</em></h2><p class="lede">The first three rows are the service itself. They are the same for every client, member or not.</p></div>
+      <div class="compare-wrap gap-l rvx">
         <table class="compare">
-          <thead><tr><th scope="col"><span class="sr-only">Benefit</span></th><th scope="col">Every client</th><th scope="col">Access</th><th scope="col">Priority</th><th scope="col">Patron</th></tr></thead>
+          <thead><tr><th scope="col"><span class="sr">Benefit</span></th><th scope="col">Every client</th><th scope="col">Access</th><th scope="col">Priority</th><th scope="col">Patron</th></tr></thead>
           <tbody>
-            {rows.map(([label, cells]) => (
-              <tr>
-                <th scope="row">{label}</th>
-                {cells.map((c) => <td>{c === 'y' ? <span class="yes" role="img" aria-label="Included"></span> : c === 'n' ? <span class="no" aria-label="Not included">·</span> : <span class="small ink">{c}</span>}</td>)}
-              </tr>
-            ))}
+            {rows.map(([label, cells]) => (<tr><th scope="row">{label}</th>{cells.map((c) => <td>{c === 'y' ? <span class="y" role="img" aria-label="Included"></span> : c === 'n' ? <span class="n" aria-label="Not included">·</span> : c}</td>)}</tr>))}
           </tbody>
           <tfoot><tr><th scope="row">Per year</th><td>Free</td><td>£500</td><td>£1,500</td><td>£5,000, by invitation</td></tr></tfoot>
         </table>
@@ -82,60 +85,87 @@ const faqs = [
     </div>
   </section>
 
-  <section class="section" id="patron-earned">
-    <div class="wrap split">
-      <figure class="figure"><img src="/images/window-900.webp" alt="The view from an aircraft window over a sea of cloud" style="aspect-ratio:4/5" loading="lazy" /></figure>
-      <div class="stack" style="gap:24px">
-        <h2 class="display-l">Offered, not sold.</h2>
-        <p class="lead">Patron is for clients who already fly with us often. It cannot be bought outright.</p>
-        <ol class="timeline">
-          <li class="step"><span class="tm">Fly</span><span class="dot"></span><div class="tx"><span class="headline" style="font-size:22px">Charter with Lipad</span><span class="small">As a client or as an Access or Priority member.</span></div></li>
-          <li class="step"><span class="tm">Qualify</span><span class="dot"></span><div class="tx"><span class="headline" style="font-size:22px">[Three] charters in twelve months</span><span class="small">Or an equivalent level of flying. [Threshold to confirm.]</span></div></li>
-          <li class="step"><span class="tm">Invited</span><span class="dot"></span><div class="tx"><span class="headline" style="font-size:22px">We write to you</span><span class="small">Your Patron year starts when you accept the invitation.</span></div></li>
+  <section class="sec" id="patron-earned">
+    <div class="wrap two two--flip two--top">
+      <div class="fig" style="aspect-ratio:5/4"><img src="/images/n/sky.webp" alt="A sea of cloud from cruising altitude" loading="lazy" /></div>
+      <div class="stack">
+        <h2 class="h-l">Offered,<br /><em>not sold.</em></h2>
+        <p class="lede">Patron is for clients who already fly with us often. It cannot be bought outright.</p>
+        <ol class="steps" style="width:100%">
+          <li><span class="mono">Fly</span><div><h3>Charter with Lipad</h3><p>As a client or as an Access or Priority member.</p></div></li>
+          <li><span class="mono">Qualify</span><div><h3>[Three] charters in twelve months</h3><p>Or an equivalent level of flying. [Threshold to confirm.]</p></div></li>
+          <li><span class="mono">Invited</span><div><h3>We write to you</h3><p>Your Patron year starts when you accept the invitation.</p></div></li>
         </ol>
       </div>
     </div>
   </section>
 
-  <section class="section t-deep" id="request">
-    <div class="wrap split split--top">
-      <div class="stack">
-        <h2 class="display-l">Request a place.</h2>
-        <p class="body">Tell us how you fly and which membership interests you. A broker will reply personally before founding memberships are released. Nothing is charged at this stage.</p>
-      </div>
-      <form class="stack" style="gap:32px" name="membership" method="POST" action="/thanks/" data-netlify="true" netlify-honeypot="company-url">
+  <section class="sec pine" id="request">
+    <div class="wrap two two--top">
+      <div class="stack stick"><h2 class="h-l">Request a place.</h2><p class="body">Tell us how you fly and which membership interests you. A broker will reply personally before founding memberships are released. Nothing is charged at this stage.</p></div>
+      <form class="form" name="membership" method="POST" action="/thanks/" data-netlify="true" netlify-honeypot="company-url">
         <input type="hidden" name="form-name" value="membership" />
-        <p class="sr-only"><label>Leave this empty <input name="company-url" tabindex="-1" autocomplete="off" /></label></p>
-        <fieldset>
-          <legend class="small ink" style="font-weight:600">Membership</legend>
-          <div class="options options--3">
-            <label class="option"><input type="radio" name="tier" value="Access" checked /><span><b>Access</b><small>£500 a year</small></span></label>
-            <label class="option"><input type="radio" name="tier" value="Priority" /><span><b>Priority</b><small>£1,500 a year</small></span></label>
-            <label class="option"><input type="radio" name="tier" value="Not sure yet" /><span><b>Not sure yet</b><small>Help me choose</small></span></label>
+        <p class="sr"><label>Leave this empty <input name="company-url" tabindex="-1" autocomplete="off" /></label></p>
+        <fieldset class="stack" style="gap:12px;align-items:stretch">
+          <legend class="legend" style="margin-bottom:12px">Membership</legend>
+          <div class="opts opts--3">
+            <label class="opt"><input type="radio" name="tier" value="Access" checked /><span><b>Access</b><small>£500 a year</small></span></label>
+            <label class="opt"><input type="radio" name="tier" value="Priority" /><span><b>Priority</b><small>£1,500 a year</small></span></label>
+            <label class="opt"><input type="radio" name="tier" value="Not sure yet" /><span><b>Not sure yet</b><small>Help me choose</small></span></label>
           </div>
         </fieldset>
-        <div class="form-grid">
+        <div class="fields">
           <div class="field"><label for="m-name">Name</label><input id="m-name" name="name" required autocomplete="name" placeholder="As you would like to be addressed" /></div>
           <div class="field"><label for="m-contact">Email or phone</label><input id="m-contact" name="contact" required placeholder="Where to reach you" /></div>
           <div class="field"><label for="m-routes">Routes you fly most</label><input id="m-routes" name="routes" placeholder="London to Geneva, Nice" /></div>
           <div class="field"><label for="m-freq">Flights a year</label><select id="m-freq" name="frequency"><option>1 to 3</option><option>4 to 10</option><option>More than 10</option></select></div>
         </div>
-        <div class="actions"><button class="btn" type="submit">Request a place</button><span class="small">We use these details only to reply about membership.</span></div>
+        <div class="acts"><button class="btn" type="submit">Request a place</button><span class="small">We use these details only to reply about membership.</span></div>
       </form>
     </div>
   </section>
 
-  <section class="section">
-    <div class="wrap split split--top">
-      <div class="stack"><h2 class="display-l">Membership questions.</h2></div>
-      <Faq items={faqs} />
-    </div>
+  <section class="sec">
+    <div class="wrap two two--top"><h2 class="h-l stick">Membership questions.</h2><Faq items={faqs} /></div>
   </section>
-  <script>
-    document.querySelectorAll('[data-tier]').forEach((a) => a.addEventListener('click', () => {
-      const v = (a as HTMLElement).dataset.tier;
-      const r = document.querySelector(`input[name="tier"][value="${v}"]`) as HTMLInputElement | null;
-      if (r) r.checked = true;
-    }));
-  </script>
-</Base>
+</Site>
+
+<style is:global>
+.cats{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.cats button{background:none;border:0;box-shadow:inset 0 0 0 1px var(--on-hair);border-radius:2px;padding:9px 16px;font-size:14.5px;color:var(--on-m);cursor:pointer;transition:background .3s,color .3s}
+.cats button:hover{color:var(--on)}
+.cats button[aria-selected="true"]{background:var(--on);color:var(--pine)}
+.mrd{width:100%;grid-auto-flow:row;grid-template-columns:.7fr 1fr 2.2fr;border-top:1px solid var(--on-hair);padding-top:18px}
+.deck{position:relative;width:min(100%,460px);aspect-ratio:1.42;margin:40px auto;perspective:1400px}
+.card{position:absolute;inset:0;transition:transform 1s var(--ease),opacity .6s;transform:translate(calc(var(--o) * 34px),calc(var(--o) * -34px)) scale(calc(1 - var(--o) * .06));opacity:calc(1 - var(--o) * .28);z-index:calc(3 - var(--o));cursor:pointer;--o:var(--i)}
+.card__in{position:absolute;inset:0;border-radius:14px;padding:26px 28px;display:grid;grid-template-columns:1fr auto;grid-template-rows:auto 1fr auto;transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .5s var(--ease);box-shadow:0 30px 60px -30px rgba(0,0,0,.55);overflow:hidden}
+.card__in::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at var(--gx,30%) var(--gy,20%),rgba(255,255,255,.16),transparent 55%);pointer-events:none}
+.card__in img{width:54px;height:54px}
+.card__name{grid-column:1/-1;align-self:end;font:300 italic clamp(34px,3.4vw,46px)/1 var(--serif);padding-bottom:10px}
+.card__a{grid-row:1;grid-column:2;opacity:.75}
+.card__b{grid-column:1/-1;opacity:.75}
+.card--access .card__in{background:#F3F1E8;color:#0E2A21}
+.card--priority .card__in{background:#2A6F55;color:#F3F1E8}
+.card--patron .card__in{background:#071E17;color:#F3F1E8;box-shadow:inset 0 0 0 1px rgba(111,211,160,.35),0 30px 60px -30px rgba(0,0,0,.6)}
+@media (max-width:900px){.mrd{grid-template-columns:1fr 1fr}.mrd .cell:last-child{grid-column:1/-1;padding-left:0;border-left:0}.deck{margin:30px 0 20px;width:86%}}
+</style>
+<script define:vars={{ tiers }}>
+  const tabs = [...document.querySelectorAll('.cats button')], cards = [...document.querySelectorAll('.card')], deck = document.querySelector('.deck');
+  const set = (id, v) => { const el = document.getElementById(id); if (el.textContent === v) return; el.classList.add('is-flip'); setTimeout(() => { el.textContent = v; el.classList.remove('is-flip'); }, 180); };
+  let cur = 0, auto = true;
+  function pick(i) {
+    cur = i; const t = tiers[i];
+    tabs.forEach((b, n) => b.setAttribute('aria-selected', String(n === i)));
+    cards.forEach((c, n) => c.style.setProperty('--o', String((n - i + cards.length) % cards.length)));
+    set('mP', t.price); set('mW', t.who.replace('For ', '')); set('mS', t.summary);
+  }
+  tabs.forEach((b, i) => b.addEventListener('click', () => { auto = false; pick(i); }));
+  cards.forEach((c, i) => c.addEventListener('click', () => { auto = false; pick(i); }));
+  deck.addEventListener('pointermove', (e) => {
+    const b = deck.getBoundingClientRect(), x = (e.clientX - b.left) / b.width, y = (e.clientY - b.top) / b.height, top = cards[cur].firstElementChild;
+    top.style.setProperty('--ry', (x - 0.5) * 14 + 'deg'); top.style.setProperty('--rx', (0.5 - y) * 12 + 'deg'); top.style.setProperty('--gx', x * 100 + '%'); top.style.setProperty('--gy', y * 100 + '%');
+  });
+  deck.addEventListener('pointerleave', () => cards.forEach((c) => { c.firstElementChild.style.setProperty('--rx', '0deg'); c.firstElementChild.style.setProperty('--ry', '0deg'); }));
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) setInterval(() => { if (auto && !document.hidden) pick((cur + 1) % tiers.length); }, 3800);
+  document.querySelectorAll('[data-tier]').forEach((a) => a.addEventListener('click', () => { const r = document.querySelector(`input[name="tier"][value="${a.dataset.tier}"]`); if (r) r.checked = true; }));
+</script>

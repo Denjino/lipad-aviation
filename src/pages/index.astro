@@ -1,170 +1,389 @@
 ---
-import Base from '../layouts/Base.astro';
-import EnquiryBar from '../components/EnquiryBar.astro';
-import RouteLine from '../components/RouteLine.astro';
+import Site from '../layouts/Site.astro';
+import Ask from '../components/Ask.astro';
 import Closing from '../components/Closing.astro';
 import { routes, tiers } from '../data/site';
-const featured = routes.filter((r) => r.featured);
+import { EGLF, GEO, chart, mins, tidy, ticks } from '../lib/geo';
+
+const W = 1200, H = 440;
+const C = chart({ lon0: -86, lon1: 124, lat0: -4, lat1: 74 }, W, H);
+const shown = ['london-to-geneva', 'london-to-nice', 'london-to-dubai', 'london-to-new-york', 'london-to-hong-kong', 'london-to-singapore'];
+const all = routes.filter((r) => GEO[r.slug]).map((r) => ({
+  slug: r.slug, city: r.to.city, code: r.to.code, block: tidy(r.block), mins: mins(r.block), category: r.category, tz: GEO[r.slug].tz,
+  x: C.x(GEO[r.slug].lon), y: C.y(GEO[r.slug].lat), d: C.track(EGLF, GEO[r.slug]),
+}));
+const listed = shown.map((s) => all.find((c) => c.slug === s)!);
+const ox = C.x(EGLF.lon), oy = C.y(EGLF.lat);
+
+const day = [
+  { t: '08:10', n: 'Your door', d: 'The car is outside, and the driver knows the flight, not just a pickup time.', img: 'door', alt: 'A chauffeur waiting beside a dark green car outside a London townhouse' },
+  { t: '09:05', n: 'Private terminal', d: 'Arrive minutes before, not hours. No queue, no hall, no announcement.', img: 'terminal', alt: 'A quiet private terminal lounge looking onto the apron' },
+  { t: '09:25', n: 'Wheels up', d: 'Your aircraft, your departure time. If you run late, it waits.', img: 'apron', alt: 'A private jet on the apron in morning light with the airstair down' },
+  { t: '10:10', n: 'In the cabin', d: 'Set to your brief before you board, down to the tea.', img: 'cabin', alt: 'A tea service on a walnut table beside an aircraft window above the clouds' },
+  { t: '11:55', n: 'At the steps', d: 'The closest field, not the biggest, with the car at the aircraft.', img: 'arrival', alt: 'A couple walking from a private jet to a waiting car' },
+  { t: '13:00', n: 'The reason you came', d: 'Lunch on the terrace, keys already held. This was the point.', img: 'lunch', alt: 'A lunch table on a terrace above Lake Geneva' },
+];
+const examples = ['London to Geneva, Friday morning, four of us', 'Nice next Thursday for two, back Sunday', 'Hong Kong on 12 December, six guests', 'Farnborough to Ibiza tomorrow evening, eight of us'];
 ---
-<Base title="Lipad Aviation · Private jet charter and travel, London" description="Lipad arranges the aircraft, and everything on either side of it. Independent private jet and helicopter charter from London, with membership and empty legs." overHero>
+<Site title="Lipad Aviation · Private jet charter and travel, London" description="Lipad arranges the aircraft, and everything on either side of it. Independent private jet and helicopter charter from London, with membership and empty legs.">
 
-  <section class="hero t-olive">
-    <picture>
-      <source srcset="/images/hero-900.webp 900w, /images/hero.webp 2000w" sizes="100vw" type="image/webp" />
-      <img class="hero__img" src="/images/hero.jpg" alt="A long-range private jet waiting on a misty apron at blue hour, cabin lights on and airstair down" fetchpriority="high" />
-    </picture>
-    <div class="hero__scrim" aria-hidden="true"></div>
-    <div class="wrap hero__copy">
-      <h1 class="display-xl" style="max-width:11em">Tell us where you want to be.</h1>
-      <p class="lead" style="max-width:30em">Lipad arranges the aircraft, and everything on either side of it.</p>
+  <!-- 1. The request, and the crest that opens onto the sky -->
+  <section class="hero" id="hero">
+    <div class="hero__stage is-side" id="stage">
+      <div class="hero__copy" id="heroCopy">
+        <h1 class="h-xl">Tell us where<br />you want to <em>be.</em></h1>
+        <Ask examples={examples} demo />
+      </div>
+      <div class="hero__sky" id="sky" aria-hidden="true"><img src="/images/n/sky.webp" alt="" fetchpriority="high" /></div>
+      <svg class="hero__ring" id="ring" viewBox="0 0 1000 1000" aria-hidden="true">
+        <g class="ring__turn"><circle cx="500" cy="500" r="480" /><circle cx="500" cy="500" r="466" /><path d={ticks} /></g>
+      </svg>
+      <p class="hero__over h-l" id="over" data-rv="off">The aircraft, and everything<br />on either side of it.</p>
     </div>
   </section>
 
-  <div class="wrap overlap">
-    <EnquiryBar />
-  </div>
-
-  <section style="padding-top:clamp(88px,10.4vw,150px);padding-bottom:clamp(56px,6.7vw,96px)">
-    <div class="wrap statement">
-      <h2 class="display-l">One relationship,<br />the whole journey.</h2>
-      <div class="stack" style="gap:36px">
-        <p class="lead">The person who plans your journey answers on the morning of departure, and moves the car when the slot shifts.</p>
-        <div class="broker">
-          <div class="portrait" role="img" aria-label="Broker portrait to follow"></div>
-          <div class="stack" style="gap:4px">
-            <p class="headline" style="font-size:20px;line-height:26px">[Broker name]</p>
-            <p class="small">Your broker in London. Speaks [languages].</p>
-          </div>
-        </div>
+  <!-- 2. One day, door to door -->
+  <section class="story" id="story" style={`--n:${day.length}`}>
+    <div class="story__stage">
+      <div class="story__head">
+        <h2 class="h-l">A Friday in Geneva,<br /><em>door to door.</em></h2>
+        <p class="lede">One person plans all of it, and answers on the morning you fly.</p>
+      </div>
+      <ol class="stages" id="stages" data-norv>
+        {day.map((s, i) => (
+          <li class={`stage${i === 0 ? ' is-on' : ''}`}>
+            <span class="stage__t mono">{s.t}</span>
+            <div class="stage__b"><h3>{s.n}</h3><p>{s.d}</p><img class="stage__img" src={`/images/n/${s.img}-900.webp`} alt={s.alt} loading="lazy" /></div>
+          </li>
+        ))}
+      </ol>
+      <div class="frame" id="frame" aria-hidden="true" data-norv>
+        {day.map((s, i) => <img class={i === 0 ? 'is-on' : ''} src={`/images/n/${s.img}.webp`} alt="" loading={i === 0 ? 'eager' : 'lazy'} />)}
+        <span class="frame__n mono" id="frameN">1 / {day.length}</span>
+      </div>
+      <div class="profile" aria-hidden="true" data-norv>
+        <svg viewBox="0 0 1200 140" preserveAspectRatio="none">
+          <defs><clipPath id="pc"><rect id="pcr" x="0" y="0" width="0" height="140" /></clipPath></defs>
+          <path class="profile__base" d="M0,120 L1200,120" />
+          <path class="profile__p" id="prof" d="M0,120 L400,120 C480,120 520,24 600,24 L690,24 C740,24 760,120 810,120 L1200,120" />
+          <path class="profile__done" clip-path="url(#pc)" d="M0,120 L400,120 C480,120 520,24 600,24 L690,24 C740,24 760,120 810,120 L1200,120" />
+        </svg>
+        <span class="profile__dot" id="profDot"><i></i><b class="mono" id="profAlt">On the ground</b></span>
       </div>
     </div>
   </section>
 
-  <section class="section">
-    <div class="pair">
-      <figure>
-        <img src="/images/family.webp" alt="A family walking from the airstair of a private jet to a waiting car at dusk" loading="lazy" />
-        <figcaption>
-          <h3 class="headline">Met at the steps.</h3>
-          <p class="small">Car, terminal, aircraft and house, arranged as one journey.</p>
-          <a class="btn-text" href="/journey/">The whole journey</a>
-        </figcaption>
-      </figure>
-      <figure>
-        <img src="/images/tea-900.webp" alt="A celadon tea service on a walnut table beside an aircraft window above the clouds" loading="lazy" />
-        <figcaption>
-          <h3 class="headline">The cabin, as you asked for it.</h3>
-          <p class="small">Catering and cabin set to your brief.</p>
-          <a class="btn-text" href="/private-jets/">Private jets</a>
-        </figcaption>
-      </figure>
-    </div>
-  </section>
-
-  <section style="padding-top:72px;padding-bottom:var(--space-section)">
-    <div class="wrap stack" style="gap:40px">
-      <h2 class="display-l" style="line-height:1.28;max-width:15.2em">From your door to the reason you travelled.</h2>
-      <div class="plan">
-        <a class="leg" href="/private-jets/#airports"><span class="t">T−20 MIN</span><span class="n">Private terminal</span><span class="d">Arrive minutes before, not hours.</span></a>
-        <a class="leg" href="/private-jets/"><span class="t">WHEELS UP</span><span class="n">Private jet</span><span class="d">Your aircraft, your departure time.</span></a>
-        <a class="leg" href="/routes/"><span class="t">LANDING</span><span class="n">Destination</span><span class="d">The closest field, not the biggest.</span></a>
-        <a class="leg" href="/journey/#chauffeur"><span class="t">AT THE STEPS</span><span class="n">Chauffeur</span><span class="d">Briefed on the flight, not a pickup time.</span></a>
-        <a class="leg" href="/journey/#hotels"><span class="t">KEYS HELD</span><span class="n">The house</span><span class="d">Arrival expected, whatever the hour.</span></a>
-        <a class="leg" href="/journey/#experiences"><span class="t">THE POINT</span><span class="n">Experience</span><span class="d">The reason the trip existed.</span></a>
+  <!-- 3. The desk -->
+  <section class="sec pine" id="desk">
+    <div class="wrap two two--top">
+      <div class="stack stick" style="gap:26px">
+        <h2 class="h-l">Software does the searching.<br /><em>A broker makes the call.</em></h2>
+        <p class="lede">The tedious part of a charter is checking. We have automated the checking, so the person who knows you spends their time on the decision.</p>
+      </div>
+      <div class="log rvx" data-norv>
+        <div class="log__top"><span class="live"><i></i>Charter desk, London</span><span class="mono" id="deskClock">09:02</span></div>
+        <div class="market" id="market">{Array.from({ length: 84 }, () => <i></i>)}</div>
+        <ol class="steps" id="steps">
+          <li><span class="mono">09:02</span><div><h3>Request received</h3><p>Your sentence, read as a flight plan.</p></div></li>
+          <li><span class="mono">09:03</span><div><h3>The market, searched</h3><p>Availability, positioning and empty legs across licensed operators.</p></div></li>
+          <li><span class="mono">09:06</span><div><h3>Every candidate, checked</h3><p>Operator certificate, insurance, crew duty and slots for your date.</p></div></li>
+          <li><span class="mono">09:20</span><div><h3>Your broker calls</h3><p>A short list, the operator named, and a view on which to take.</p></div></li>
+        </ol>
+        <p class="note" style="margin-top:10px">Shown for illustration. Timings vary by request.</p>
       </div>
     </div>
   </section>
 
-  <section class="t-bone" style="padding-block:clamp(80px,9vw,130px)">
-    <div class="wrap statement statement--list">
-      <div class="stack" style="gap:22px">
-        <h2 class="display-l">Charter it, catch it,<br />or keep it close.</h2>
-        <p class="body" style="max-width:24em">We own no aircraft, so there is no fleet steering the advice.</p>
+  <!-- 4. Routes, on a chart that knows the time -->
+  <section class="sec" id="routes">
+    <div class="wrap">
+      <div class="routes__head">
+        <h2 class="h-l">From London to wherever<br /><em>the week takes you.</em></h2>
+        <p class="readout rvx"><span class="mono" id="roNow"></span><span id="roLine"></span></p>
       </div>
-      <div class="services">
-        <a class="service" href="/private-jets/"><span class="name">Private charter</span><span class="line">Your aircraft, your time, your airport.</span></a>
-        <a class="service" href="/empty-legs/"><span class="name">Empty legs</span><span class="line">An aircraft already flying the route, at a lower rate. Fixed times.</span></a>
-        <a class="service" href="/membership/"><span class="name">Membership</span><span class="line">Empty legs first, preferences on file. From {tiers[0].price} a year.</span></a>
-      </div>
-    </div>
-  </section>
-
-  <section style="padding-bottom:clamp(88px,10.4vw,150px)">
-    <div class="plate">
-      <img src="/images/harbour.webp" alt="A harbour city at dawn seen from a terrace above the water" loading="lazy" />
-      <div class="wrap plate__line"><h2 class="display-l">From London to wherever<br />the week takes you.</h2></div>
-    </div>
-    <div class="wrap" style="padding-top:16px">
-      {featured.map((r) => <RouteLine r={r} />)}
-      <div class="actions" style="justify-content:space-between;padding-top:28px">
-        <p class="small">Typical block times. Your broker confirms routing for your date.</p>
-        <div class="actions" style="gap:32px">
-          <a class="btn-text" style="padding-top:0" href="/private-jets/#cost">What charter costs</a>
-          <a class="btn-text" style="padding-top:0" href="/routes/">All routes from London</a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="t-bone" style="padding-block:clamp(80px,9vw,130px)">
-    <div class="wrap stack" style="gap:64px">
-      <div class="statement">
-        <h2 class="display-l">Time and access.<br />Never better care.</h2>
-        <div class="stack" style="gap:14px">
-          <p class="lead" style="font-size:18px;line-height:30px;color:var(--ink-muted)">Every client gets the full service. Members see empty legs first and reach a line that knows them.</p>
-          <a class="btn-text" style="padding-top:6px" href="/membership/">Compare memberships</a>
-        </div>
-      </div>
-      <div class="tiers">
-        {tiers.map((t) => (
-          <a class="tier" href={`/membership/#${t.id}`} style="text-decoration:none">
-            <h3 class="tier__name">{t.name}</h3>
-            <p class="tier__price">{t.price} {t.terms}{t.id === 'patron' ? ', by invitation' : ''}</p>
-            <p class="body">{t.summary}</p>
+      <svg class="chart" id="chart" viewBox={`0 0 ${W} ${H}`} role="img" aria-label="Routes from London to ten destinations">
+        <defs><clipPath id="cw"><rect width={W} height={H} /></clipPath></defs>
+        <path class="land" d={C.land} clip-path="url(#cw)" />
+        {all.map((c) => <path class="trk" data-slug={c.slug} d={c.d} pathLength="1" />)}
+        {all.map((c) => <circle class="dst" data-slug={c.slug} cx={c.x} cy={c.y} r="3.5" />)}
+        <circle class="org" cx={ox} cy={oy} r="5" /><circle class="org__p" cx={ox} cy={oy} r="5" />
+        <text class="lbl mono" x={ox - 12} y={oy - 12} text-anchor="end">EGLF London</text>
+        {all.map((c) => <text class="lbl lbl--d mono" data-slug={c.slug} x={c.x + (c.x > W - 160 ? -12 : 12)} y={c.y - 10} text-anchor={c.x > W - 160 ? 'end' : 'start'}>{c.code} {c.city}</text>)}
+      </svg>
+      <div class="rows" id="rows">
+        {listed.map((c) => (
+          <a class="row" href={`/routes/${c.slug}/`} data-slug={c.slug} data-tz={c.tz} data-mins={c.mins} data-city={c.city}>
+            <span class="row__city">{c.city}</span>
+            <span class="row__code mono">EGLF to {c.code}</span>
+            <span class="row__block mono">{c.block}</span>
+            <span class="row__cat">{c.category}</span>
+            <span class="row__now mono" data-now></span>
           </a>
         ))}
       </div>
+      <div class="routes__foot"><p class="small">Typical flight times. Your broker confirms routing for your date.</p><div class="acts"><a class="link" href="/private-jets/#cost">What charter costs</a><a class="link" href="/routes/">All routes from London</a></div></div>
     </div>
   </section>
 
-  <section style="padding-block:clamp(80px,9vw,130px)">
-    <div class="pair pair--flip">
-      <figure>
-        <img src="/images/chalet-900.webp" alt="A chalet terrace at dusk with snow on the mountains" loading="lazy" />
-        <figcaption>
-          <h3 class="headline">Helicopters for the last hour.</h3>
-          <p class="small">Over the traffic, or onto a mountain with no runway.</p>
-          <a class="btn-text" href="/helicopters/">Helicopters</a>
-        </figcaption>
-      </figure>
-      <figure>
-        <img src="/images/terrace.webp" alt="A woman in linen on a villa terrace above a misty coast" loading="lazy" />
-        <figcaption>
-          <h3 class="headline">Somewhere to arrive.</h3>
-          <p class="small">Hotels, villas and the experience at the other end, at the places we fly to most.</p>
-          <a class="btn-text" href="/journey/#hotels">Hotels and villas</a>
-        </figcaption>
-      </figure>
+  <!-- 5. Three ways to fly -->
+  <section class="sec bone">
+    <div class="wrap two two--top">
+      <div class="stack"><h2 class="h-l">Charter it, catch it,<br /><em>or keep it close.</em></h2><p class="lede" style="max-width:22em">We own no aircraft, so there is no fleet steering the advice.</p></div>
+      <div class="list">
+        <a class="item" href="/private-jets/"><span class="mono">01</span><h3>Private charter</h3><p>Your aircraft, your time, your airport.</p></a>
+        <a class="item" href="/empty-legs/"><span class="mono">02</span><h3>Empty legs</h3><p>An aircraft already flying the route, at a lower rate. Fixed times.</p></a>
+        <a class="item" href="/membership/"><span class="mono">03</span><h3>Membership</h3><p>Empty legs first, preferences on file. From {tiers[0].price} a year.</p></a>
+      </div>
     </div>
   </section>
 
-  <section class="t-deep" style="padding-top:clamp(88px,10.4vw,150px);padding-bottom:clamp(80px,9vw,130px)">
-    <div class="wrap statement statement--list">
-      <h2 class="display-l">What every enquiry<br />is built on.</h2>
-      <div class="stack" style="gap:48px">
+  <section class="sec" style="padding-bottom:0">
+    <div class="pair">
+      <a class="cap" href="/helicopters/"><div class="fig"><img src="/images/n/heli.webp" alt="A helicopter landing beside an alpine chalet" loading="lazy" /></div><div class="cap__t"><h3>Helicopters for the last hour.</h3><p>Over the traffic, or onto a mountain with no runway.</p><span class="link">Helicopters</span></div></a>
+      <a class="cap" href="/journey/"><div class="fig"><img src="/images/n/villa-900.webp" alt="A villa terrace and pool above the sea" loading="lazy" /></div><div class="cap__t"><h3>Somewhere to arrive.</h3><p>The car, the house and the reason, held by the same person.</p><span class="link">The whole journey</span></div></a>
+    </div>
+  </section>
+
+  <!-- 6. Membership -->
+  <section class="sec">
+    <div class="wrap">
+      <div class="two"><h2 class="h-l">Time and access.<br /><em>Never better care.</em></h2><div><p class="lede">Every client gets the full service. Members see empty legs first and reach a line that knows them.</p><a class="link" href="/membership/">Compare memberships</a></div></div>
+      <div class="tiers gap-l">
+        {tiers.map((t) => (<a class="tier" href={`/membership/#${t.id}`}><h3>{t.name}</h3><p class="mono">{t.price} {t.terms}{t.id === 'patron' ? ', by invitation' : ''}</p><p>{t.summary}</p></a>))}
+      </div>
+    </div>
+  </section>
+
+  <section class="plate"><img src="/images/n/arrival.webp" alt="A couple walking from a private jet to a waiting car in morning light" loading="lazy" /></section>
+
+  <!-- 7. The standard -->
+  <section class="sec pine">
+    <div class="wrap two two--top">
+      <h2 class="h-l stick">What every enquiry<br /><em>is built on.</em></h2>
+      <div>
         <div class="points">
-          <div class="point"><h3 class="headline">Licensed operators only</h3><p class="body">Every aircraft is checked for your flight before it reaches you.</p></div>
-          <div class="point"><h3 class="headline">The operator named</h3><p class="body">You know who flies you before you pay.</p></div>
-          <div class="point"><h3 class="headline">Discreet by default</h3><p class="body">Your movements and your household stay with us.</p></div>
-          <div class="point"><h3 class="headline">Nothing invented</h3><p class="body">A direct relationship or an introduction: we say which.</p></div>
+          <div class="point"><h3>Licensed operators only</h3><p>Every aircraft is checked for your flight before it reaches you.</p></div>
+          <div class="point"><h3>The operator named</h3><p>You know who flies you before you pay.</p></div>
+          <div class="point"><h3>Discreet by default</h3><p>Your movements and your household stay with us.</p></div>
+          <div class="point"><h3>Nothing invented</h3><p>A direct relationship or an introduction: we say which.</p></div>
         </div>
-        <div class="stack" style="gap:14px;padding-top:28px;border-top:1px solid var(--hairline)">
-          <p class="small">Lipad acts as agent for the charterer. Every flight is operated by a licensed air carrier.</p>
-          <a class="btn-text" style="padding-top:0" href="/standards/">How we vet operators</a>
-        </div>
+        <p class="small" style="margin-top:44px">Lipad acts as agent for the charterer. Every flight is operated by a licensed air carrier.</p>
+        <a class="link" href="/standards/">How we vet operators</a>
       </div>
     </div>
   </section>
 
   <Closing />
-</Base>
+</Site>
+
+<style is:global>
+/* hero */
+.hero{background:var(--pine);color:var(--on);height:230vh;position:relative;--hair:var(--on-hair);--muted:var(--on-m)}
+.hero__stage{position:sticky;top:0;height:100vh;height:100svh;min-height:600px;overflow:hidden}
+.hero__copy{position:absolute;z-index:3;top:var(--nav);bottom:0;left:var(--left,var(--edge));width:var(--cw,min(720px,44vw));display:flex;flex-direction:column;justify-content:center;gap:clamp(30px,5vh,56px);will-change:opacity,transform}
+.hero__copy h1{font-size:min(calc(var(--cw,640px) / 6.25),108px)}
+.is-stack .hero__copy{left:0;width:100%;padding:0 var(--edge) var(--semi,32vh);align-items:center;text-align:center}
+.is-stack .hero__copy h1{font-size:clamp(42px,8.4vw,92px)}
+.is-stack .ask{max-width:680px}
+.is-stack .ask .strip{text-align:left}
+.hero__sky{position:absolute;inset:0;z-index:2;clip-path:circle(0 at 76% 52%);will-change:clip-path}
+.hero__sky img{width:100%;height:100%;object-fit:cover;will-change:transform}
+.hero__ring{position:absolute;z-index:2;left:0;top:0;width:0;pointer-events:none;will-change:transform,opacity;max-width:none}
+.hero__ring circle,.hero__ring path{fill:none;stroke:var(--on);stroke-width:1.1px;vector-effect:non-scaling-stroke}
+.ring__turn{transform-origin:500px 500px;animation:turn 240s linear infinite}
+@keyframes turn{to{transform:rotate(360deg)}}
+.hero__over{position:absolute;z-index:4;left:0;right:0;top:27%;text-align:center;color:var(--ink);opacity:0;pointer-events:none;padding-inline:var(--edge)}
+
+/* story */
+.story{height:calc(100vh + var(--n) * 70vh);position:relative}
+.story__stage{position:sticky;top:0;height:100vh;min-height:660px;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);grid-template-rows:auto 1fr auto;column-gap:clamp(40px,6vw,110px);padding:clamp(100px,13vh,128px) var(--edge) 0;max-width:1552px;margin-inline:auto}
+.story__head{grid-column:1;display:flex;flex-direction:column;gap:18px}
+.stages{grid-column:1;grid-row:2;align-self:center;display:flex;flex-direction:column}
+.stage{display:grid;grid-template-columns:64px 1fr;align-items:baseline;padding:9px 0;opacity:.34;transition:opacity .5s}
+.stage h3{font:300 clamp(22px,2vw,30px)/1.2 var(--serif);letter-spacing:-.01em}
+.stage p{font-size:16px;color:var(--muted);max-width:25em;max-height:0;overflow:hidden;opacity:0;transition:max-height .6s var(--ease),opacity .4s,margin .6s var(--ease)}
+.stage.is-on{opacity:1}
+.stage.is-on p{max-height:5em;opacity:1;margin-top:6px}
+.stage.is-on .stage__t{color:var(--accent)}
+.stage__img{display:none}
+.frame{grid-column:2;grid-row:1/3;position:relative;overflow:hidden;border-radius:2px;background:var(--bone);margin-bottom:8px}
+.frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.06);transition:opacity .9s var(--ease),transform 1.6s var(--ease)}
+.frame img.is-on{opacity:1;transform:none}
+.frame__n{position:absolute;left:16px;bottom:14px;color:#fff;mix-blend-mode:difference}
+.profile{grid-column:1/-1;grid-row:3;position:relative;height:clamp(84px,13vh,128px);margin:10px 0 26px}
+.profile svg{width:100%;height:100%;overflow:visible}
+.profile path{fill:none;vector-effect:non-scaling-stroke}
+.profile__base{stroke:var(--hair);stroke-width:1}
+.profile__p{stroke:var(--hair);stroke-width:1.5;stroke-dasharray:2 6}
+.profile__done{stroke:var(--pine);stroke-width:1.5}
+.profile__dot{position:absolute;left:0;top:0;width:0;height:0}
+.profile__dot i{position:absolute;left:-6px;top:-6px;width:12px;height:12px;border-radius:50%;background:var(--pine);box-shadow:0 0 0 5px rgba(43,138,94,.18)}
+.profile__dot b{position:absolute;left:14px;top:-30px;font-weight:400;white-space:nowrap;color:var(--ink)}
+.profile__dot.is-r b{left:auto;right:14px}
+
+/* desk */
+.log{border:1px solid var(--on-hair);border-radius:3px;padding:26px clamp(20px,2.4vw,34px) 24px;background:rgba(255,255,255,.025)}
+.log__top{display:flex;justify-content:space-between;align-items:center;font-size:14px;color:var(--on-m)}
+.live{display:flex;align-items:center;gap:10px}
+.live i{width:8px;height:8px;border-radius:50%;background:var(--live);animation:pulse 2.4s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(111,211,160,.5)}70%{box-shadow:0 0 0 9px rgba(111,211,160,0)}100%{box-shadow:0 0 0 0 rgba(111,211,160,0)}}
+.market{display:grid;grid-template-columns:repeat(21,1fr);gap:13px 0;justify-items:center;padding:30px 0;border-bottom:1px solid var(--on-hair);margin-bottom:6px}
+.market i{width:8px;height:8px;border-radius:50%;background:var(--on);opacity:.16;transition:opacity .5s,background .5s,transform .5s var(--ease),box-shadow .5s}
+.market i.s{opacity:.7}.market i.out{opacity:.08;transform:scale(.6)}.market i.ok{opacity:.9}
+.market i.pick{opacity:1;background:var(--live);transform:scale(1.35);box-shadow:0 0 0 5px rgba(111,211,160,.18)}
+.log .steps li{grid-template-columns:64px 1fr;opacity:.28;transition:opacity .6s}
+.log .steps li.is-on{opacity:1}
+.log .steps .mono{color:var(--on-m)}.log .steps li.is-on .mono{color:var(--live)}
+
+/* routes */
+.routes__head{display:flex;justify-content:space-between;align-items:flex-end;gap:40px;flex-wrap:wrap}
+.readout{display:flex;flex-direction:column;gap:4px;text-align:right;font-size:16px;min-height:3.2em}
+.readout .mono{color:var(--muted)}
+.chart{width:100%;height:auto;margin:36px 0 28px;overflow:visible}
+.chart .land{fill:#E7E5DA}
+.trk{fill:none;stroke:var(--ink);stroke-width:1;opacity:.34;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.8s var(--ease),opacity .4s,stroke .4s,stroke-width .4s}
+.chart.is-in .trk{stroke-dashoffset:0}
+.trk.is-on{opacity:1;stroke:var(--accent);stroke-width:2}
+.dst{fill:var(--ground);stroke:var(--ink);stroke-width:1.2;transition:fill .3s,r .3s}
+.dst.is-on{fill:var(--accent);stroke:var(--accent);r:5.5px}
+.org{fill:var(--pine)}
+.org__p{fill:none;stroke:var(--accent);animation:ping 3s var(--ease) infinite;transform-box:fill-box;transform-origin:center}
+@keyframes ping{from{transform:scale(1);opacity:.8}to{transform:scale(5);opacity:0}}
+.lbl{font-size:13px;fill:var(--ink)}
+.lbl--d{opacity:0;transition:opacity .3s}.lbl--d.is-on{opacity:1}
+.rows{border-top:1px solid var(--hair)}
+.row{display:grid;grid-template-columns:1.5fr 1fr .8fr 1.5fr 1fr;align-items:baseline;gap:20px;padding:20px 0;border-bottom:1px solid var(--hair);text-decoration:none;transition:padding .4s var(--ease)}
+.row__city{font:300 clamp(26px,2.5vw,36px)/1.1 var(--serif);letter-spacing:-.012em;transition:color .3s}
+.row__cat{color:var(--muted);font-size:15.5px}
+.row__now{text-align:right;color:var(--muted)}
+.row.is-on{padding-left:14px}.row.is-on .row__city{color:var(--accent)}
+.routes__foot{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;padding-top:26px}
+
+@media (max-width:900px){
+  .story{height:auto}
+  .story__stage{position:static;height:auto;display:block;padding:88px var(--edge) 72px}
+  .frame,.profile{display:none}
+  .stages{margin-top:40px}
+  .stage{opacity:1;grid-template-columns:58px 1fr;padding:22px 0;border-top:1px solid var(--hair)}
+  .stage p{max-height:none;opacity:1;margin-top:6px}
+  .stage__img{display:block;margin-top:16px;aspect-ratio:4/3;width:100%;object-fit:cover;border-radius:2px}
+  .market{grid-template-columns:repeat(14,1fr)}
+  .routes__head{align-items:flex-start}.readout{text-align:left}
+  .row{grid-template-columns:1fr auto;gap:4px 16px;padding:18px 0}
+  .row__cat,.row__code{display:none}.row__block{text-align:right}.row__now{grid-column:1/-1;text-align:left}
+}
+</style>
+
+<script>
+  import { calm, $, $$, clamp, span, ease, hm } from '../scripts/site';
+  const wide = matchMedia('(min-width: 901px)');
+
+  /* ---------- The crest opens ---------- */
+  const hero = $<HTMLElement>('#hero'), stage = $<HTMLElement>('#stage'), sky = $<HTMLElement>('#sky'), skyImg = $<HTMLElement>('img', sky), ring = $<SVGElement>('#ring'),
+    copy = $<HTMLElement>('#heroCopy'), over = $<HTMLElement>('#over');
+  const RK = 500 / 432; // bezel diameter relative to the circle of sky inside it
+  let L = { r0: 0, cx0: 0, cy0: 0 }, intro = calm ? 1 : 0;
+  function layout() {
+    const vw = innerWidth, navH = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--nav')), edge = clamp(vw * 0.034, 20, 56);
+    stage.style.minHeight = '';
+    let vh = stage.clientHeight, r0 = Math.min(vw * 0.2, vh * 0.33, 400);
+    const D = r0 * 2 * RK, cw = clamp(vw * 0.42, 540, 720), gap = vw - 2 * edge - cw - D, side = gap >= 50;
+    stage.classList.toggle('is-side', side); stage.classList.toggle('is-stack', !side);
+    if (side) {
+      // The pair keeps a fixed distance and sits in the middle of the screen, however wide it gets.
+      const G = Math.min(gap, 390), left = (vw - (cw + G + D)) / 2;
+      stage.style.setProperty('--cw', cw + 'px'); stage.style.setProperty('--left', left + 'px');
+      L = { r0, cx0: left + cw + G + D / 2, cy0: navH + (vh - navH) / 2 };
+    } else {
+      // Copy to the centre; the crest becomes a half circle rising from the bottom edge.
+      stage.style.removeProperty('--cw'); stage.style.setProperty('--semi', '0px');
+      const kids = Array.from(copy.children) as HTMLElement[], first = kids[0], last = kids[kids.length - 1];
+      const need = last.offsetTop + last.offsetHeight - first.offsetTop;
+      if (vh - navH - need - 48 < 84 * RK) { stage.style.minHeight = navH + need + 48 + 84 * RK + 'px'; vh = stage.clientHeight; }
+      r0 = Math.max(84, Math.min(vw * 0.46, vh * 0.27, 420, (vh - navH - need - 48) / RK));
+      stage.style.setProperty('--semi', r0 * RK + 16 + 'px');
+      L = { r0, cx0: vw / 2, cy0: vh + r0 * 0.03 };
+    }
+  }
+
+  /* ---------- The day ---------- */
+  const story = $<HTMLElement>('#story'), stages = $$<HTMLElement>('.stage'), shots = $$<HTMLElement>('#frame img'), frameN = $('#frameN'),
+    prof = $<SVGPathElement>('#prof'), pcr = $<SVGRectElement>('#pcr'), dot = $<HTMLElement>('#profDot'), alt = $('#profAlt'), profBox = $<HTMLElement>('.profile');
+  const PL = prof.getTotalLength();
+  let cur = -1;
+
+  function frame() {
+    const vw = innerWidth, vh = innerHeight, sh = stage.clientHeight, y = scrollY;
+    const p = clamp((y - hero.offsetTop) / (hero.offsetHeight - sh)), e = calm ? 0 : ease(span(p, 0.04, 0.8)), k = 1 - Math.pow(1 - intro, 3);
+    const r = L.r0 * k + (Math.hypot(vw, sh) * 0.62 - L.r0) * e * e;
+    const cx = L.cx0 + (vw / 2 - L.cx0) * e, cy = L.cy0 + (sh / 2 - L.cy0) * e;
+    sky.style.clipPath = `circle(${r}px at ${cx}px ${cy}px)`;
+    skyImg.style.transform = `scale(${1.18 - 0.18 * e})`;
+    const size = r * 2 * RK;
+    ring.style.width = ring.style.height = size + 'px';
+    ring.style.transform = `translate(${cx - size / 2}px,${cy - size / 2}px) rotate(${p * 70 - (1 - k) * 40}deg)`;
+    ring.style.opacity = String(k * (1 - span(e, 0.25, 0.6)));
+    copy.style.opacity = String(1 - span(e, 0, 0.3)); copy.style.transform = `translateY(${-e * 60}px)`;
+    copy.style.pointerEvents = e > 0.2 ? 'none' : '';
+    over.style.opacity = String(span(p, 0.62, 0.82)); over.style.transform = `translateY(${(1 - span(p, 0.62, 0.9)) * 30}px)`;
+
+    if (wide.matches) {
+      const sp = clamp((y - story.offsetTop) / (story.offsetHeight - vh));
+      const i = Math.min(stages.length - 1, Math.floor(sp * stages.length));
+      if (i !== cur) { cur = i; stages.forEach((s, n) => s.classList.toggle('is-on', n === i)); shots.forEach((s, n) => s.classList.toggle('is-on', n === i)); frameN.textContent = `${i + 1} / ${stages.length}`; }
+      const tx = 1200 * (0.02 + sp * 0.96); let lo = 0, hi = PL;
+      for (let n = 0; n < 18; n++) { const mid = (lo + hi) / 2; prof.getPointAtLength(mid).x < tx ? (lo = mid) : (hi = mid); }
+      const pt = prof.getPointAtLength(lo), b = profBox.getBoundingClientRect();
+      dot.style.transform = `translate(${(pt.x / 1200) * b.width}px,${(pt.y / 140) * b.height}px)`;
+      dot.classList.toggle('is-r', pt.x > 1040);
+      pcr.setAttribute('width', String(pt.x));
+      const ft = Math.round((((120 - pt.y) / 96) * 41000) / 500) * 500;
+      alt.textContent = ft < 500 ? 'On the ground' : ft >= 40500 ? 'Cruising, 41,000 ft' : `${ft.toLocaleString('en-GB')} ft`;
+    }
+  }
+  let queued = false;
+  const ask = () => { if (!queued) { queued = true; requestAnimationFrame(() => { queued = false; frame(); }); } };
+  const relay = () => { layout(); frame(); };
+  addEventListener('scroll', ask, { passive: true }); addEventListener('resize', relay); wide.addEventListener('change', relay);
+  relay(); document.fonts?.ready.then(relay);
+  if (!calm) {
+    const t0 = performance.now() + 350;
+    const grow = (t: number) => { intro = clamp((t - t0) / 1700); frame(); if (intro < 1) requestAnimationFrame(grow); };
+    requestAnimationFrame(grow);
+  }
+
+  /* ---------- The desk plays when it comes into view ---------- */
+  const mk = $$<HTMLElement>('#market i'), steps = $$<HTMLElement>('#steps li'), clock = $('#deskClock');
+  const keep = [5, 11, 19, 26, 33, 40, 47, 52, 58, 66, 71, 79], pick = [19, 47, 66];
+  const stepAt = (n: number) => { steps.forEach((s, i) => s.classList.toggle('is-on', i <= n)); clock.textContent = ['09:02', '09:03', '09:06', '09:20'][n]; };
+  let deskIn = false;
+  function play() {
+    mk.forEach((d) => (d.className = '')); stepAt(0);
+    const T = (ms: number, f: () => void) => setTimeout(f, calm ? 0 : ms);
+    T(1300, () => { stepAt(1); mk.forEach((d, i) => T(i * 16, () => d.classList.add('s'))); });
+    T(3600, () => { stepAt(2); mk.forEach((d, i) => d.classList.add(keep.includes(i) ? 'ok' : 'out')); });
+    T(5600, () => { stepAt(3); pick.forEach((i) => mk[i].classList.add('pick')); });
+    if (!calm) T(11500, () => { if (deskIn) play(); });
+  }
+  new IntersectionObserver(([e]) => { const was = deskIn; deskIn = e.isIntersecting; if (deskIn && !was) play(); }, { threshold: 0.35 }).observe($('.log'));
+
+  /* ---------- Routes ---------- */
+  const chart = $('#chart'), rows = $$<HTMLAnchorElement>('.row'), roNow = $('#roNow'), roLine = $('#roLine');
+  new IntersectionObserver(([e], o) => { if (e.isIntersecting) { chart.classList.add('is-in'); o.disconnect(); } }, { threshold: 0.3 }).observe(chart);
+  let active = rows[0];
+  function times() {
+    const now = new Date();
+    rows.forEach((r) => ($('[data-now]', r).textContent = `${hm(now, r.dataset.tz!)} there now`));
+    roNow.textContent = `${hm(now, 'Europe/London')} in London`;
+    roLine.textContent = `Wheels up now, and you step out in ${active.dataset.city} at ${hm(new Date(now.getTime() + +active.dataset.mins! * 6e4), active.dataset.tz!)} local.`;
+  }
+  function select(row: HTMLAnchorElement) {
+    active = row;
+    rows.forEach((r) => r.classList.toggle('is-on', r === row));
+    $$<HTMLElement>('[data-slug]', chart).forEach((n) => n.classList.toggle('is-on', n.dataset.slug === row.dataset.slug));
+    times();
+  }
+  rows.forEach((r) => { r.addEventListener('mouseenter', () => select(r)); r.addEventListener('focus', () => select(r)); });
+  $$<HTMLElement>('.dst', chart).forEach((d) => d.addEventListener('mouseenter', () => { const r = rows.find((x) => x.dataset.slug === d.dataset.slug); if (r) select(r); }));
+  select(rows[0]); setInterval(times, 30000);
+</script>

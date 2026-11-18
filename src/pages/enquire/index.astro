@@ -1,65 +1,95 @@
 ---
-import Base from '../../layouts/Base.astro';
+import Site from '../../layouts/Site.astro';
 const extras = ['Chauffeur in London', 'Car on arrival', 'Helicopter transfer', 'Hotel', 'Villa or residence', 'A car to drive', 'An experience'];
 const channels = [['WhatsApp', 'Most clients in HK and SG'], ['WeChat', 'We add your WeChat ID'], ['Phone', 'A broker calls you'], ['Email', 'A written shortlist']];
 ---
-<Base title="Request a charter · Lipad Aviation" description="Tell us the route and the day. A broker replies with options and their trade-offs." current="">
-  <section class="section" style="padding-top:56px">
-    <form class="wrap split split--top split--wide-right" name="enquiry" method="POST" action="/thanks/" data-netlify="true" netlify-honeypot="company-url">
-      <input type="hidden" name="form-name" value="enquiry" />
-      <p class="sr-only"><label>Leave this empty <input name="company-url" tabindex="-1" autocomplete="off" /></label></p>
-      <aside class="stack" style="gap:24px;position:sticky;top:24px">
-        <p class="crumbs"><a href="/">Home</a> / Request a charter</p>
-        <h1 class="display-l">Tell us where you want to be.</h1>
-        <div class="panel stack" style="gap:22px">
+<Site title="Request a charter · Lipad Aviation" description="Tell us the route and the day. A broker replies with options and their trade-offs.">
+  <form name="enquiry" method="POST" action="/thanks/" data-netlify="true" netlify-honeypot="company-url">
+    <input type="hidden" name="form-name" value="enquiry" />
+    <p class="sr"><label>Leave this empty <input name="company-url" tabindex="-1" autocomplete="off" /></label></p>
+    <section class="ph" style="min-height:0">
+      <div class="wrap">
+        <h1 class="h-p" style="margin-bottom:clamp(36px,6vh,64px)">Tell us where<br />you want to <em>be.</em></h1>
+        <div class="fields eq__top">
           <div class="field"><label for="f-from">From</label><input id="f-from" name="from" value="London" required /></div>
           <div class="field"><label for="f-to">To</label><input id="f-to" name="to" placeholder="City or airport" required /></div>
-          <div class="form-grid" style="gap:22px">
-            <div class="field"><label for="f-date">Date</label><input id="f-date" name="date" placeholder="Outbound" /></div>
-            <div class="field"><label for="f-return">Return</label><input id="f-return" name="return" placeholder="Optional" /></div>
-          </div>
+          <div class="field"><label for="f-date">Date</label><input id="f-date" name="date" placeholder="Outbound" /></div>
+          <div class="field"><label for="f-return">Return</label><input id="f-return" name="return" placeholder="Optional" /></div>
           <div class="field"><label for="f-pax">Guests</label><input id="f-pax" name="guests" inputmode="numeric" placeholder="How many" /></div>
         </div>
-        <p class="small">A broker reads every enquiry and replies with options and their trade-offs, usually within the hour. Nothing is booked until you confirm in writing.</p>
-      </aside>
-      <div class="stack" style="gap:56px">
-        <fieldset>
-          <legend><span class="display-m" style="display:block">Anything beyond the flight?</span></legend>
-          <p class="body" style="margin-top:-8px">Choose any that help. We arrange them as part of the same journey, held by the same person.</p>
-          <div class="chips">{extras.map((e) => <label class="chip"><input type="checkbox" name="extras" value={e} /><span>{e}</span></label>)}</div>
-          <div class="field"><label for="f-notes">Anything we should know</label><textarea id="f-notes" name="notes" placeholder="Luggage for a long stay, a pet, a wheelchair, dietary needs, a surprise you would like kept quiet."></textarea></div>
-        </fieldset>
-        <fieldset>
-          <legend><span class="display-m" style="display:block">How should we reply?</span></legend>
-          <div class="options">{channels.map(([c, n], i) => <label class="option"><input type="radio" name="channel" value={c} checked={i === 0} /><span><b>{c}</b><small>{n}</small></span></label>)}</div>
-          <div class="form-grid">
-            <div class="field"><label for="f-lang">Reply in</label><select id="f-lang" name="language"><option>English</option><option>繁體中文</option><option>简体中文</option></select></div>
-            <div class="field"><label for="f-tz">Your time zone</label><input id="f-tz" name="timezone" placeholder="London (GMT)" /></div>
-          </div>
-        </fieldset>
-        <fieldset>
-          <legend><span class="display-m" style="display:block">Who are we speaking to?</span></legend>
-          <div class="form-grid">
-            <div class="field"><label for="f-name">Name</label><input id="f-name" name="name" required autocomplete="name" placeholder="As you would like to be addressed" /></div>
-            <div class="field"><label for="f-contact" id="f-contact-label">WhatsApp number</label><input id="f-contact" name="contact" required placeholder="+44 …" /></div>
-            <div class="field full"><label for="f-member">Membership</label><select id="f-member" name="membership"><option>Not a member</option><option>Access</option><option>Priority</option><option>Patron</option><option>Interested in membership</option></select></div>
-          </div>
-          <p class="small">We use these details only to reply about this journey. Nothing is shared beyond what a flight or booking requires.</p>
-        </fieldset>
-        <div class="actions" style="border-top:1px solid var(--hairline);padding-top:32px"><button class="btn" type="submit">Send to a broker</button><span class="small">No commitment.</span></div>
+        <div class="strip eq__strip rvx" aria-live="polite" data-norv>
+          <div class="cell"><span class="cell__l">Your request</span><span class="cell__v" id="sRoute">London to …</span></div>
+          <div class="cell"><span class="cell__l">When</span><span class="cell__v is-tbc" id="sDate">To confirm</span></div>
+          <div class="cell"><span class="cell__l">Guests</span><span class="cell__v is-tbc" id="sPax">To confirm</span></div>
+          <div class="cell"><span class="cell__l">Also arranging</span><span class="cell__v is-tbc" id="sExtra">The flight only</span></div>
+          <div class="cell"><span class="cell__l">Reply by</span><span class="cell__v" id="sCh">WhatsApp</span></div>
+        </div>
       </div>
-    </form>
-  </section>
-  <script>
-    const q = new URLSearchParams(location.search);
-    const set = (id: string, v: string | null) => { const el = document.getElementById(id) as HTMLInputElement | null; if (el && v) el.value = v; };
-    set('f-from', q.get('from')); set('f-to', q.get('to')); set('f-date', q.get('date')); set('f-pax', q.get('pax'));
-    const svc = q.get('service');
-    if (svc) document.querySelectorAll<HTMLInputElement>('input[name="extras"]').forEach((c) => { if (c.value.toLowerCase().includes(svc.toLowerCase().split(' ')[0])) c.checked = true; });
-    try { const tz = Intl.DateTimeFormat().resolvedOptions().timeZone; set('f-tz', tz.replace('_', ' ')); } catch {}
-    const labels: Record<string, [string, string]> = { WhatsApp: ['WhatsApp number', '+44 …'], WeChat: ['WeChat ID', 'Your WeChat ID'], Phone: ['Phone number', '+44 … or +852 …'], Email: ['Email', 'name@example.com'] };
-    document.querySelectorAll<HTMLInputElement>('input[name="channel"]').forEach((r) => r.addEventListener('change', () => {
-      const [l, p] = labels[r.value]; (document.getElementById('f-contact-label') as HTMLElement).textContent = l; (document.getElementById('f-contact') as HTMLInputElement).placeholder = p;
-    }));
-  </script>
-</Base>
+    </section>
+    <section class="sec">
+      <div class="wrap eq">
+        <fieldset class="two two--top">
+          <legend class="sr">Anything beyond the flight</legend>
+          <div class="stack stick"><h2 class="h-l">Anything beyond<br /><em>the flight?</em></h2><p class="body">Choose any that help. We arrange them as part of the same journey, held by the same person.</p></div>
+          <div class="form">
+            <div class="chips">{extras.map((e) => <label class="chip"><input type="checkbox" name="extras" value={e} /><span>{e}</span></label>)}</div>
+            <div class="field"><label for="f-notes">Anything we should know</label><textarea id="f-notes" name="notes" placeholder="Luggage for a long stay, a pet, a wheelchair, dietary needs, a surprise you would like kept quiet."></textarea></div>
+          </div>
+        </fieldset>
+        <fieldset class="two two--top">
+          <legend class="sr">How we should reply</legend>
+          <div class="stack stick"><h2 class="h-l">How should<br /><em>we reply?</em></h2></div>
+          <div class="form">
+            <div class="opts">{channels.map(([c, n], i) => <label class="opt"><input type="radio" name="channel" value={c} checked={i === 0} /><span><b>{c}</b><small>{n}</small></span></label>)}</div>
+            <div class="fields">
+              <div class="field"><label for="f-lang">Reply in</label><select id="f-lang" name="language"><option>English</option><option>繁體中文</option><option>简体中文</option></select></div>
+              <div class="field"><label for="f-tz">Your time zone</label><input id="f-tz" name="timezone" placeholder="London (GMT)" /></div>
+            </div>
+          </div>
+        </fieldset>
+        <fieldset class="two two--top">
+          <legend class="sr">Who we are speaking to</legend>
+          <div class="stack stick"><h2 class="h-l">Who are we<br /><em>speaking to?</em></h2></div>
+          <div class="form">
+            <div class="fields">
+              <div class="field"><label for="f-name">Name</label><input id="f-name" name="name" required autocomplete="name" placeholder="As you would like to be addressed" /></div>
+              <div class="field"><label for="f-contact" id="f-contact-label">WhatsApp number</label><input id="f-contact" name="contact" required placeholder="+44 …" /></div>
+              <div class="field full"><label for="f-member">Membership</label><select id="f-member" name="membership"><option>Not a member</option><option>Access</option><option>Priority</option><option>Patron</option><option>Interested in membership</option></select></div>
+            </div>
+            <div class="acts"><button class="btn" type="submit">Send to a broker</button><span class="small">No commitment. Nothing is booked until you confirm in writing.</span></div>
+            <p class="note">A broker reads every enquiry and replies with options and their trade-offs, usually within the hour. We use these details only to reply about this journey.</p>
+          </div>
+        </fieldset>
+      </div>
+    </section>
+  </form>
+</Site>
+<style is:global>
+.eq__top{grid-template-columns:1.2fr 1.4fr 1fr 1fr .8fr}
+.eq__top .field input{font-size:clamp(22px,2.2vw,30px)}
+.eq__strip{margin-top:34px}
+.eq{display:flex;flex-direction:column;gap:clamp(72px,9vw,128px)}
+@media (max-width:900px){.eq__top{grid-template-columns:1fr 1fr}.eq__top .field:nth-child(2){grid-column:auto}}
+</style>
+<script>
+  const q = new URLSearchParams(location.search), $ = (id: string) => document.getElementById(id) as HTMLInputElement;
+  const set = (id: string, v: string | null) => { if (v) $(id).value = v; };
+  set('f-from', q.get('from')); set('f-to', q.get('to')); set('f-date', q.get('date')); set('f-return', q.get('return')); set('f-pax', q.get('pax'));
+  const svc = q.get('service');
+  if (svc) document.querySelectorAll<HTMLInputElement>('input[name="extras"]').forEach((c) => { if (c.value.toLowerCase().includes(svc.toLowerCase().split(' ')[0])) c.checked = true; });
+  try { set('f-tz', Intl.DateTimeFormat().resolvedOptions().timeZone.replace('_', ' ')); } catch {}
+  const labels: Record<string, [string, string]> = { WhatsApp: ['WhatsApp number', '+44 …'], WeChat: ['WeChat ID', 'Your WeChat ID'], Phone: ['Phone number', '+44 … or +852 …'], Email: ['Email', 'name@example.com'] };
+  // the strip is the request as a broker will read it
+  const put = (id: string, v: string, tbc = false) => { const el = $(id); if (el.textContent === v) return; el.classList.add('is-flip'); setTimeout(() => { el.textContent = v; el.classList.toggle('is-tbc', tbc); el.classList.remove('is-flip'); }, 160); };
+  function paint() {
+    const ex = [...document.querySelectorAll<HTMLInputElement>('input[name="extras"]:checked')].map((c) => c.value);
+    const ch = document.querySelector<HTMLInputElement>('input[name="channel"]:checked')!.value;
+    put('sRoute', `${$('f-from').value || '…'} to ${$('f-to').value || '…'}`);
+    put('sDate', $('f-date').value ? $('f-date').value + ($('f-return').value ? `, back ${$('f-return').value}` : '') : 'To confirm', !$('f-date').value);
+    put('sPax', $('f-pax').value ? `${$('f-pax').value} ${$('f-pax').value === '1' ? 'guest' : 'guests'}` : 'To confirm', !$('f-pax').value);
+    put('sExtra', ex.length ? (ex.length > 2 ? `${ex.length} other parts of the trip` : ex.join(', ')) : 'The flight only', !ex.length);
+    put('sCh', ch);
+    const [l, p] = labels[ch]; $('f-contact-label').textContent = l; $('f-contact').placeholder = p;
+  }
+  document.querySelector('form')!.addEventListener('input', paint); paint();
+</script>

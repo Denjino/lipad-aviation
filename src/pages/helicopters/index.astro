@@ -1,7 +1,15 @@
 ---
-import Base from '../../layouts/Base.astro';
+import Site from '../../layouts/Site.astro';
 import Faq from '../../components/Faq.astro';
 import Closing from '../../components/Closing.astro';
+import JourneyLine from '../../components/JourneyLine.astro';
+// Typical times in good conditions, rounded. To be checked against the operators we use before launch.
+const legs = [
+  { n: 'London Heliport to Farnborough', air: 'c. 15 min', a: 15, road: 'c. 1h 15m', r: 75 },
+  { n: 'Nice to Monaco', air: 'c. 7 min', a: 7, road: 'c. 45 min', r: 45 },
+  { n: 'Geneva to Courchevel', air: 'c. 35 min', a: 35, road: 'c. 2h 30m', r: 150 },
+  { n: 'Nice to Saint-Tropez', air: 'c. 20 min', a: 20, road: 'c. 1h 45m', r: 105 },
+];
 const uses = [
   ['Airport transfers', 'City to jet, without the motorway. Used where a road transfer would undo the time the jet saves.'],
   ['Business travel', 'Regional meetings and site visits where the destination has no useful airport but does have a field.'],
@@ -19,36 +27,67 @@ const faqs = [
   ['Can a helicopter connect to a private jet?', 'Yes, and it is one of the most common requests. Both legs are arranged together so the connection is built into the plan rather than hoped for.'],
 ];
 ---
-<Base title="Helicopter charter in London · Lipad Aviation" description="Helicopter charter in and around London: airport transfers, events, estates and jet connections, arranged through licensed operators." current="/helicopters/">
-  <section class="page-hero t-deep">
-    <div class="wrap statement">
-      <div class="stack" style="gap:24px">
-        <p class="crumbs"><a href="/">Home</a> / Helicopters</p>
-        <h1 class="display-h1">The part of the journey a jet cannot do.</h1>
+<Site title="Helicopter charter in London · Lipad Aviation" description="Helicopter charter in and around London: airport transfers, events, estates and jet connections, arranged through licensed operators." current="/helicopters/" image="/images/n/heli.webp">
+  <section class="ph ph--photo">
+    <div class="ph__img"><img src="/images/n/heli.webp" alt="A helicopter landing on an alpine helipad beside a chalet" fetchpriority="high" /></div>
+    <div class="wrap ph__grid" style="position:relative;align-items:end">
+      <div class="ph__copy">
+        <h1 class="h-p" style="font-size:clamp(40px,4.6vw,76px)">The part of the journey<br /><em>a jet cannot do.</em></h1>
+        <p class="lede" style="color:var(--on)">Short sectors, private landing sites and connections onto a waiting aircraft, timed to the rest of the trip.</p>
+        <a class="btn" href="/enquire/?service=Helicopter%20transfer">Request a helicopter</a>
       </div>
-      <div class="stack" style="gap:20px">
-        <p class="lead">Short sectors, private landing sites and connections onto a waiting aircraft, arranged through licensed operators and timed to the rest of the trip.</p>
-        <div class="actions"><a class="btn" href="/enquire/?service=Helicopter%20transfer">Request a helicopter</a></div>
+      <div class="panel hop rvx" data-norv>
+        <div class="hop__top"><span class="tag"><i class="live-dot"></i>The last hour, compared</span><span class="mono" id="hopN">1 / {legs.length}</span></div>
+        <h2 class="h-m" id="hopName">{legs[0].n}</h2>
+        <div class="hop__bar"><span>By air</span><div><i id="hopAir"></i></div><b class="mono" id="hopAirT">{legs[0].air}</b></div>
+        <div class="hop__bar hop__bar--road"><span>By road</span><div><i id="hopRoad"></i></div><b class="mono" id="hopRoadT">{legs[0].road}</b></div>
+        <p class="note">Typical times in good conditions. Road times move with traffic and season.</p>
       </div>
     </div>
   </section>
-  <section class="section">
-    <div class="wrap stack" style="gap:40px">
-      <div class="stack" style="gap:20px;max-width:760px"><h2 class="display-l">Over the last hour of traffic.</h2></div>
-      <div class="points points--4">{uses.map(([h, b]) => (<div class="point"><h3 class="headline">{h}</h3><p class="body">{b}</p></div>))}</div>
+  <section class="pine" style="padding-bottom:56px"><JourneyLine current="/helicopters/" /></section>
+
+  <section class="sec">
+    <div class="wrap">
+      <h2 class="h-l">Over the last hour<br /><em>of traffic.</em></h2>
+      <div class="points points--4 gap-l">{uses.map(([h, b]) => (<div class="point"><h3>{h}</h3><p>{b}</p></div>))}</div>
     </div>
   </section>
-  <section class="section t-bone">
-    <div class="wrap split split--top">
-      <div class="stack"><h2 class="display-l">Confirmed before we quote.</h2><p class="body">Helicopter movements around London are tightly governed. Every departure point, route and landing site is confirmed with the operator first.</p></div>
-      <div class="services">{sites.map(([n, c, l]) => (<div class="service service--2"><span class="stack" style="gap:4px"><span class="data" style="color:var(--accent)">{c}</span><span class="name">{n}</span></span><span class="line">{l}</span></div>))}</div>
+  <section class="sec bone">
+    <div class="wrap two two--top">
+      <div class="stack stick"><h2 class="h-l">Confirmed<br /><em>before we quote.</em></h2><p class="body">Helicopter movements around London are tightly governed. Every departure point, route and landing site is confirmed with the operator first.</p></div>
+      <div class="list">{sites.map(([n, c, l]) => (<div class="item list--plain" style="grid-template-columns:1fr"><span class="meta" style="grid-column:1">{c}</span><h3>{n}</h3><p style="grid-column:1">{l}</p></div>))}</div>
     </div>
   </section>
-  <section class="section">
-    <div class="wrap split split--top">
-      <div class="stack"><h2 class="display-l">Before you fly.</h2></div>
-      <Faq items={faqs} />
-    </div>
+  <section class="plate"><img src="/images/n/london.webp" alt="West London and the Thames from the air on a clear morning" loading="lazy" /></section>
+  <section class="sec">
+    <div class="wrap two two--top"><h2 class="h-l stick">Before you fly.</h2><Faq items={faqs} /></div>
   </section>
   <Closing />
-</Base>
+</Site>
+
+<style is:global>
+.ph--photo{justify-content:flex-end}
+.hop{display:flex;flex-direction:column;gap:18px}
+.hop__top{display:flex;justify-content:space-between;align-items:center;color:var(--on-m)}
+.hop h2{transition:opacity .3s,transform .4s var(--ease);min-height:2.3em}
+.hop.is-swap h2{opacity:0;transform:translateY(8px)}
+.hop__bar{display:grid;grid-template-columns:64px 1fr 84px;gap:14px;align-items:center;font-size:14px;color:var(--on-m)}
+.hop__bar div{height:2px;background:var(--on-hair);position:relative}
+.hop__bar i{position:absolute;left:0;top:-2px;height:6px;border-radius:3px;background:var(--live);width:0;transition:width 1.4s var(--ease)}
+.hop__bar--road i{background:var(--on-m)}
+.hop__bar b{font-weight:400;color:var(--on);text-align:right}
+</style>
+<script define:vars={{ legs }}>
+  const $ = (id) => document.getElementById(id), box = document.querySelector('.hop');
+  let i = 0;
+  function show(n) {
+    i = n; const l = legs[n]; box.classList.add('is-swap'); $('hopAir').style.width = $('hopRoad').style.width = '0';
+    setTimeout(() => {
+      $('hopName').textContent = l.n; $('hopAirT').textContent = l.air; $('hopRoadT').textContent = l.road; $('hopN').textContent = `${n + 1} / ${legs.length}`;
+      box.classList.remove('is-swap'); $('hopRoad').style.width = '100%'; $('hopAir').style.width = (l.a / l.r) * 100 + '%';
+    }, 380);
+  }
+  setTimeout(() => show(0), 900);
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) setInterval(() => { if (!document.hidden) show((i + 1) % legs.length); }, 4600);
+</script>

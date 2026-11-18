@@ -1,0 +1,98 @@
+---
+import '@fontsource-variable/newsreader/opsz.css';
+import '@fontsource-variable/newsreader/opsz-italic.css';
+import '@fontsource/hanken-grotesk/400.css';
+import '@fontsource/hanken-grotesk/500.css';
+import '@fontsource/hanken-grotesk/600.css';
+import '@fontsource/ibm-plex-mono/400.css';
+import '../styles/pine.css';
+import { contact, nav, footerNav } from '../data/site';
+import { t } from '../data/i18n';
+
+interface Props {
+  title: string;
+  description: string;
+  lang?: 'en' | 'zh-HK' | 'zh-CN';
+  current?: string;
+  solid?: boolean; // nav sits on a light page, so it is solid from the start
+  image?: string;
+}
+const { title, description, lang = 'en', current = '', solid = false, image = '/images/n/apron.webp' } = Astro.props;
+const s = t[lang];
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const home = lang === 'en' ? '/' : `/${lang.toLowerCase()}/`;
+const order = ['Private jets', 'Helicopters', 'Empty legs', 'Membership', 'The journey', 'Routes'];
+const label = (l: string) => (lang === 'en' ? l : s.nav[order.indexOf(l)] ?? l);
+---
+<!doctype html>
+<html lang={lang}>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>{title}</title>
+  <meta name="description" content={description} />
+  <link rel="canonical" href={canonical} />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <meta name="theme-color" content="#0F3D30" />
+  <meta property="og:title" content={title} />
+  <meta property="og:description" content={description} />
+  <meta property="og:image" content={new URL(image, Astro.site)} />
+  {/* Preview build: keep out of search until the domain is live. */}
+  <meta name="robots" content="noindex" />
+  {lang === 'en' && <link rel="alternate" hreflang="zh-HK" href={new URL('/zh-hk/', Astro.site)} />}
+  {lang === 'en' && <link rel="alternate" hreflang="zh-CN" href={new URL('/zh-cn/', Astro.site)} />}
+  <script is:inline>document.documentElement.classList.add('js')</script>
+  <slot name="head" />
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class:list={['nav', { 'nav--solid': solid }]} id="nav">
+    <a class="nav__logo" href={home} aria-label="Lipad Aviation"><img src="/brand/logo/lipad-lockup-horizontal-vellum.svg" width="151" height="48" alt="Lipad Aviation" /></a>
+    <nav class="nav__links" aria-label="Main">
+      {nav.map((n) => <a href={n.href} aria-current={current === n.href ? 'page' : undefined}>{label(n.label)}</a>)}
+    </nav>
+    <div class="nav__end">
+      {lang !== 'en' && <a class="nav__lang" href="/" lang="en">EN</a>}
+      {lang !== 'zh-HK' && <a class="nav__lang" href="/zh-hk/" lang="zh-HK">繁</a>}
+      {lang !== 'zh-CN' && <a class="nav__lang" href="/zh-cn/" lang="zh-CN">简</a>}
+      <a class="btn btn--chalk btn--s" href="/enquire/">{lang === 'en' ? 'Enquire' : s.request}</a>
+      <button class="nav__menu" aria-label={s.menu} aria-expanded="false" aria-controls="sheet"><i></i><i></i></button>
+    </div>
+  </header>
+  <div class="sheet" id="sheet">
+    <nav aria-label="Menu">
+      {[...nav, { href: '/enquire/', label: 'Enquire' }].map((n, i) => <a href={n.href} style={`--i:${i}`}>{n.label}</a>)}
+    </nav>
+    <div class="sheet__foot">
+      <a href="/contact/#whatsapp">WhatsApp</a><a href="/contact/#wechat">WeChat</a><a href="/contact/#phone">Call {contact.phone}</a>
+      <a href="/" lang="en">EN</a><a href="/zh-hk/" lang="zh-HK">繁體</a><a href="/zh-cn/" lang="zh-CN">简体</a>
+    </div>
+  </div>
+
+  <main id="main"><slot /></main>
+
+  <footer class="foot">
+    <div class="wrap">
+      <div class="foot__grid">
+        <div class="stack" style="gap:20px">
+          <img src="/brand/logo/lipad-lockup-horizontal-vellum.svg" width="176" height="56" alt="Lipad Aviation" />
+          <p class="small" style="max-width:25em">{s.footer}</p>
+        </div>
+        {footerNav.map((col) => (
+          <nav aria-label={col.title}><p>{col.title}</p>{col.links.map(([href, label]) => <a href={href}>{label}</a>)}</nav>
+        ))}
+      </div>
+      <div class="foot__base">
+        <p class="small">© 2026 {contact.company}. Lipad Aviation {s.legal}</p>
+        <p class="small"><a href="/" lang="en">EN</a> · <a href="/zh-hk/" lang="zh-HK">繁體</a> · <a href="/zh-cn/" lang="zh-CN">简体</a></p>
+      </div>
+    </div>
+  </footer>
+  <nav class="dock" aria-label="Speak to a broker">
+    {lang === 'zh-CN' ? <a href="/contact/#wechat">WeChat</a> : <a href="/contact/#whatsapp">WhatsApp</a>}
+    {lang === 'zh-CN' ? <a href="/contact/#whatsapp">WhatsApp</a> : <a href="/contact/#wechat">WeChat</a>}
+    <a href="/enquire/">{lang === 'en' ? 'Enquire' : s.request}</a>
+  </nav>
+  <script>import '../scripts/site.ts';</script>
+</body>
+</html>

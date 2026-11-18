@@ -1,27 +1,10 @@
 ---
 import { contact } from '../data/site';
-const { title = 'Where would you like to be?', line = 'Tell us the destination and the day. We will hold everything in between.' } = Astro.props;
+const { title = 'Where to, <em>and when?</em>', cta = 'Start an enquiry', href = '/enquire/' } = Astro.props;
 ---
-<section class="section">
-  <div class="wrap split split--wide-left">
-    <div class="stack" style="gap:28px">
-      <img src="/brand/logo/lipad-crest-vellum.svg" alt="" width="96" height="96" style="width:96px;opacity:.9" />
-      <h2 class="display-l">{title}</h2>
-      <p class="lead">{line}</p>
-      <div class="actions">
-        <a class="btn" href="/enquire/">Request a charter</a>
-        <a class="btn btn--line" href="/contact/">Speak to a broker</a>
-      </div>
-    </div>
-    <div class="panel contact-panel">
-      <div class="qr" role="img" aria-label="WeChat QR code to follow"><span class="cap" style="color:var(--lacquer)">WeChat QR</span></div>
-      <div class="stack" style="gap:12px">
-        <p class="small ink" style="font-weight:600">Speak to a broker now</p>
-        <p class="data ink">WhatsApp · {contact.whatsapp}</p>
-        <p class="data ink">WeChat · {contact.wechat}</p>
-        <p class="data ink">Call · {contact.phone}</p>
-        <p class="data ink">Email · {contact.email}</p>
-      </div>
-    </div>
-  </div>
+<section class="close">
+  <img src="/brand/logo/lipad-crest-lacquer.svg" width="104" height="104" alt="" class="close__crest rvx" />
+  <h2 class="h-xl" set:html={title} />
+  <div class="acts"><a class="btn" href={href}>{cta}</a><a class="link" href="/contact/">Speak to a broker</a></div>
+  <p class="close__ways rvx"><a href="/contact/#whatsapp">WhatsApp {contact.whatsapp}</a><a href="/contact/#wechat">WeChat {contact.wechat}</a><a href="/contact/#phone">Call {contact.phone}</a></p>
 </section>

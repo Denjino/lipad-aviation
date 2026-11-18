@@ -1,0 +1,8 @@
+---
+// Where this page sits in the journey, and the way to the parts either side of it.
+import { journey } from '../data/site';
+const { current = '' } = Astro.props;
+---
+<nav class="jl wrap" aria-label="The whole journey">
+  {journey.map((j, i) => <a href={j.href} aria-current={j.href === current ? 'page' : undefined}><span class="mono">0{i + 1}</span>{j.label}</a>)}
+</nav>

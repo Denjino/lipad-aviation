@@ -1,13 +1,13 @@
 ---
-import Base from '../../layouts/Base.astro';
+import Site from '../../layouts/Site.astro';
 import Closing from '../../components/Closing.astro';
 const checks = [
-  ['Licence and certification', 'We confirm the operator holds a valid Air Operator Certificate for the aircraft and route, issued by the relevant civil aviation authority.'],
-  ['Independent safety audits', 'We check whether the operator holds a current rating from an independent safety auditor, such as ARGUS or IS-BAO, and when it was last renewed.'],
-  ['Insurance', 'We confirm liability insurance appropriate to the aircraft type and the flight before it is offered as an option.'],
-  ['Aircraft age and maintenance', 'We ask when the specific aircraft was last inspected and which maintenance programme it sits under.'],
-  ['Crew experience', 'We ask about crew hours and experience on the aircraft type, particularly for longer or more demanding sectors.'],
-  ['Ongoing review', 'Certifications and ratings are re-confirmed regularly, not only when a booking is made.'],
+  ['Licence and certification', 'AOC', 'We confirm the operator holds a valid Air Operator Certificate for the aircraft and route, issued by the relevant civil aviation authority.'],
+  ['Independent safety audits', 'Audit', 'We check whether the operator holds a current rating from an independent safety auditor, such as ARGUS or IS-BAO, and when it was last renewed.'],
+  ['Insurance', 'Cover', 'We confirm liability insurance appropriate to the aircraft type and the flight before it is offered as an option.'],
+  ['Aircraft age and maintenance', 'Airframe', 'We ask when the specific aircraft was last inspected and which maintenance programme it sits under.'],
+  ['Crew experience', 'Crew', 'We ask about crew hours and experience on the aircraft type, particularly for longer or more demanding sectors.'],
+  ['Ongoing review', 'Review', 'Certifications and ratings are re-confirmed regularly, not only when a booking is made.'],
 ];
 const sent = [
   ['The operator, named', 'Which company holds the certificate for your flight, the authority that issued it, and the registration of the aircraft. Before you pay, not at the steps.'],
@@ -15,29 +15,49 @@ const sent = [
   ['The crew on your flight', 'Total hours and hours on the aircraft type for the captain and first officer, where the operator provides them.'],
 ];
 ---
-<Base title="How we vet operators · Lipad Aviation" description="We own no aircraft, so checking who does is the most important thing we do. The six checks every operator passes before it reaches you." current="">
-  <section class="page-hero t-deep">
-    <div class="wrap statement">
-      <div class="stack" style="gap:24px">
-        <p class="crumbs"><a href="/">Home</a> / How we vet operators</p>
-        <h1 class="display-h1">We check who flies the aircraft before you meet them.</h1>
+<Site title="How we vet operators · Lipad Aviation" description="We own no aircraft, so checking who does is the most important thing we do. The six checks every operator passes before it reaches you.">
+  <section class="ph">
+    <div class="wrap ph__grid">
+      <div class="ph__copy">
+        <h1 class="h-p" style="font-size:clamp(40px,4.7vw,78px)">We check who flies<br />the aircraft <em>before<br />you meet them.</em></h1>
+        <p class="lede">We do not own the aircraft, which makes checking who does the most important thing we do. Every operator behind an option we send has been through the same six checks first.</p>
       </div>
-      <p class="lead">We do not own the aircraft, which makes checking who does the most important thing we do. Every operator behind an option we send has been through the same checks first.</p>
-    </div>
-  </section>
-  <section class="section">
-    <div class="wrap stack" style="gap:40px">
-      <div class="stack" style="gap:20px;max-width:760px"><h2 class="display-l">The six checks.</h2></div>
-      <div class="points points--3">
-        {checks.map(([h, b], i) => (<div class="point"><h3 class="headline">{h}</h3><p class="body">{b}</p></div>))}
+      <div class="panel file rvx" data-norv>
+        <div class="file__top"><span class="tag"><i class="live-dot"></i>Operator file</span><span class="mono" id="fileN">0 of 6 confirmed</span></div>
+        <ol>
+          {checks.map(([h, k]) => (<li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.5" /><path d="M7 12.5l3.4 3.4L17.2 8.6" pathLength="1" /></svg><span>{h}</span><b class="mono">Pending</b></li>))}
+        </ol>
+        <p class="note">An illustration of the file behind every option. Yours names the operator and the aircraft.</p>
       </div>
     </div>
   </section>
-  <section class="section t-bone">
-    <div class="wrap split split--top">
-      <div class="stack"><h2 class="display-l">What arrives with every quote, unasked.</h2><p class="body">We are a broker, not a regulator. Responsibility for the aircraft and the flight sits with the operator and its licensing authority. Our role is to check before we recommend, and to tell you plainly if something does not check out.</p></div>
-      <div class="services">{sent.map(([h, b]) => (<div class="service service--2"><span class="name">{h}</span><span class="line">{b}</span></div>))}</div>
+  <section class="sec">
+    <div class="wrap two two--top">
+      <h2 class="h-l stick">The six checks.</h2>
+      <div class="list">{checks.map(([h, , b], i) => (<div class="item"><span class="mono">0{i + 1}</span><h3>{h}</h3><p>{b}</p></div>))}</div>
+    </div>
+  </section>
+  <section class="plate"><img src="/images/n/hangar.webp" alt="A long-range jet in a bright hangar" loading="lazy" /></section>
+  <section class="sec bone">
+    <div class="wrap two two--top">
+      <div class="stack stick"><h2 class="h-l">What arrives with<br /><em>every quote, unasked.</em></h2><p class="body">We are a broker, not a regulator. Responsibility for the aircraft and the flight sits with the operator and its licensing authority. Our role is to check before we recommend, and to tell you plainly if something does not check out.</p></div>
+      <div class="list">{sent.map(([h, b], i) => (<div class="item"><span class="mono">0{i + 1}</span><h3>{h}</h3><p>{b}</p></div>))}</div>
     </div>
   </section>
   <Closing />
-</Base>
+</Site>
+<style is:global>
+.file{display:flex;flex-direction:column;gap:14px}
+.file__top{display:flex;justify-content:space-between;align-items:center;color:var(--on-m);padding-bottom:16px;border-bottom:1px solid var(--on-hair)}
+.file li{display:grid;grid-template-columns:28px 1fr auto;gap:14px;align-items:center;padding:13px 0;border-bottom:1px solid var(--on-hair);font:300 22px/1.25 var(--serif);color:var(--on-m);transition:color .5s}
+.file li:last-child{border-bottom:0}
+.file svg{width:24px;height:24px;fill:none;stroke:var(--on-m);stroke-width:1.3;transition:stroke .5s}
+.file svg path{stroke-dasharray:1;stroke-dashoffset:1;stroke-width:1.8;transition:stroke-dashoffset .6s var(--ease) .1s}
+.file b{font-weight:400;font-size:12.5px;color:var(--on-m);transition:color .5s}
+.file li.is-ok{color:var(--on)}.file li.is-ok svg{stroke:var(--live)}.file li.is-ok svg path{stroke-dashoffset:0}.file li.is-ok b{color:var(--live)}
+</style>
+<script>
+  const items = [...document.querySelectorAll<HTMLElement>('.file li')], n = document.getElementById('fileN')!;
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  items.forEach((li, i) => setTimeout(() => { li.classList.add('is-ok'); li.querySelector('b')!.textContent = 'Confirmed'; n.textContent = `${i + 1} of 6 confirmed`; }, calm ? 0 : 1500 + i * 750));
+</script>

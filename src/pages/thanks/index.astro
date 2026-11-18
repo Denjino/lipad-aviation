@@ -1,13 +1,18 @@
 ---
-import Base from '../../layouts/Base.astro';
+import Site from '../../layouts/Site.astro';
+import { ticks } from '../../lib/geo';
 ---
-<Base title="Thank you · Lipad Aviation" description="Your enquiry has reached a broker." current="">
-  <section class="section">
-    <div class="wrap stack" style="gap:28px;max-width:760px;align-items:flex-start">
-      <img src="/brand/logo/lipad-glyph-vellum.svg" alt="" width="72" height="67" style="width:72px" />
-      <h1 class="display-h1">Received. A broker will be in touch.</h1>
-      <p class="lead">You will hear from a named broker on the channel you chose, usually within the hour. If your departure is urgent, call us now.</p>
-      <div class="actions"><a class="btn" href="/contact/">Call a broker</a><a class="btn btn--line" href="/">Back to the homepage</a></div>
+<Site title="Thank you · Lipad Aviation" description="Your enquiry has reached a broker.">
+  <section class="ph" style="align-items:center;text-align:center">
+    <div class="wrap stack" style="align-items:center;gap:30px">
+      <svg class="bezel th" viewBox="0 0 1000 1000" width="150" height="150" aria-hidden="true"><circle cx="500" cy="500" r="480" /><path d={ticks} /><path class="th__tick" d="M330 510l120 120 230-250" pathLength="1" /></svg>
+      <h1 class="h-p">Received.<br /><em>A broker will be in touch.</em></h1>
+      <p class="lede">You will hear from a named broker on the channel you chose, usually within the hour. If your departure is urgent, call us now.</p>
+      <div class="acts" style="justify-content:center"><a class="btn" href="/contact/">Call a broker</a><a class="link" href="/">Back to the homepage</a></div>
     </div>
   </section>
-</Base>
+</Site>
+<style is:global>
+.th .th__tick{stroke:var(--live);stroke-width:2.5px;stroke-dasharray:1;stroke-dashoffset:1;animation:draw 1s var(--ease) .7s forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+</style>

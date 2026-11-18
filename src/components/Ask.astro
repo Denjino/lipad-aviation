@@ -1,0 +1,19 @@
+---
+// The request line. `examples[0]` is the placeholder; with `demo` it types the examples until someone takes over.
+const { examples = ['London to Geneva, Friday morning, four of us'], demo = false, fallback = '', label = 'Send to a broker', id = 'askInput', light = false } = Astro.props;
+---
+<form class="ask" action="/enquire/" method="get" autocomplete="off" data-ask={JSON.stringify(examples)} data-demo={demo ? '' : undefined} data-fallback={fallback}>
+  <label class="sr" for={id}>Describe your journey in a sentence</label>
+  <div class="ask__line">
+    <input id={id} type="text" spellcheck="false" placeholder={examples[0]} />
+    <button class:list={["btn", { "btn--chalk": !light }]} type="submit">{label}</button>
+  </div>
+  <div class="strip" aria-live="polite">
+    <div class="cell"><span class="cell__l">Route</span><span class="cell__v" data-k="route"></span></div>
+    <div class="cell"><span class="cell__l">Date</span><span class="cell__v" data-k="date"></span></div>
+    <div class="cell"><span class="cell__l">Guests</span><span class="cell__v" data-k="pax"></span></div>
+    <div class="cell"><span class="cell__l">Aircraft</span><span class="cell__v" data-k="cat"></span></div>
+    <div class="cell"><span class="cell__l">Flight time</span><span class="cell__v" data-k="block"></span></div>
+  </div>
+</form>
+<script>import '../scripts/ask.ts';</script>

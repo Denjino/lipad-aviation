@@ -1,27 +1,82 @@
 ---
-import Base from '../../layouts/Base.astro';
-import RouteLine from '../../components/RouteLine.astro';
+import Site from '../../layouts/Site.astro';
 import Closing from '../../components/Closing.astro';
 import { routes } from '../../data/site';
-const short = routes.filter((r) => r.km < 3000);
-const long = routes.filter((r) => r.km >= 3000);
+import { EGLF, GEO, chart, mins, tidy } from '../../lib/geo';
+const W = 1400, H = 520, C = chart({ lon0: -92, lon1: 128, lat0: -6, lat1: 76 }, W, H);
+const all = routes.filter((r) => GEO[r.slug]).map((r) => ({ ...r, mins: mins(r.block), tz: GEO[r.slug].tz, x: C.x(GEO[r.slug].lon), y: C.y(GEO[r.slug].lat), d: C.track(EGLF, GEO[r.slug]) }));
+const ox = C.x(EGLF.lon), oy = C.y(EGLF.lat);
+const groups = [['Europe', all.filter((r) => r.km < 3000)], ['Long haul', all.filter((r) => r.km >= 3000)]] as const;
 ---
-<Base title="Private jet routes from London · Lipad Aviation" description="Private jet routes from London with measured distances, typical block times and the aircraft that suit each one." current="/routes/">
-  <section class="page-hero t-deep">
-    <div class="wrap statement">
-      <div class="stack" style="gap:24px">
-        <p class="crumbs"><a href="/">Home</a> / Routes</p>
-        <h1 class="display-h1">Routes from London, measured rather than quoted.</h1>
-      </div>
-      <p class="lead">Each route shows the great-circle distance, a typical block time and the aircraft that suit it. Your broker confirms the real figures for your date.</p>
+<Site title="Private jet routes from London · Lipad Aviation" description="Private jet routes from London with measured distances, typical block times and the aircraft that suit each one." current="/routes/">
+  <section class="ph rt">
+    <div class="wrap rt__head">
+      <h1 class="h-p">Routes from London,<br /><em>measured rather than quoted.</em></h1>
+      <p class="readout rvx"><span class="mono" id="roNow"></span><span id="roLine"></span></p>
+    </div>
+    <div class="wrap">
+      <svg class="map rvx" id="chart" viewBox={`0 0 ${W} ${H}`} role="img" aria-label="Great-circle tracks from London to ten destinations" data-norv>
+        <defs><clipPath id="cw"><rect width={W} height={H} /></clipPath></defs>
+        <path class="land" d={C.land} clip-path="url(#cw)" />
+        {all.map((c, i) => <path class="trk" id={`t-${c.slug}`} data-slug={c.slug} d={c.d} pathLength="1" style={`--d:${0.3 + i * 0.08}s`} />)}
+        {all.map((c) => <circle class="dst" data-slug={c.slug} cx={c.x} cy={c.y} r="4" />)}
+        <circle class="org" cx={ox} cy={oy} r="5" /><circle class="org__p" cx={ox} cy={oy} r="5" />
+        <text class="lbl mono" x={ox - 12} y={oy - 12} text-anchor="end">EGLF London</text>
+        {all.map((c) => <text class="lbl lbl--d mono" data-slug={c.slug} x={c.x + (c.x > W - 170 ? -12 : 12)} y={c.y - 10} text-anchor={c.x > W - 170 ? 'end' : 'start'}>{c.to.code} {c.to.city}</text>)}
+        <circle class="fly" r="5" id="fly"><animateMotion id="flyM" dur="5s" repeatCount="indefinite" path={all[0].d} /></circle>
+      </svg>
     </div>
   </section>
-  <section class="section">
-    <div class="wrap stack" style="gap:72px">
-      <div class="stack" style="gap:0"><h2 class="display-m" style="padding-bottom:12px">Europe</h2>{short.map((r) => <RouteLine r={r} />)}</div>
-      <div class="stack" style="gap:0"><h2 class="display-m" style="padding-bottom:12px">Long haul</h2>{long.map((r) => <RouteLine r={r} />)}</div>
-      <p class="small">Not listed? Most routes from London are possible. <a href="/enquire/">Ask about yours</a>.</p>
+  <section class="sec">
+    <div class="wrap two two--top">
+      <div class="stack stick"><h2 class="h-l">Ten we fly often.<br /><em>Ask for any other.</em></h2><p class="body">Each route shows the great-circle distance, a typical block time and the aircraft that suit it. Your broker confirms the real figures for your date.</p><a class="link" href="/enquire/">Ask about a route not listed</a></div>
+      <div>
+        {groups.map(([name, items], g) => (
+          <div style={g ? 'margin-top:64px' : ''}>
+            <h3 class="h-m" style="padding-bottom:16px">{name}</h3>
+            <div class="rows rt__rows">
+              {items.map((r) => (
+                <a class="row" href={`/routes/${r.slug}/`} data-slug={r.slug} data-tz={r.tz} data-mins={r.mins} data-city={r.to.city} data-d={r.d}>
+                  <span class="row__city">{r.to.city}</span><span class="row__block mono">{tidy(r.block)}</span><span class="row__cat">{r.category}</span><span class="row__now mono">{r.km.toLocaleString('en-GB')} km</span>
+                </a>
+              ))}
+            </div>
+          </div>
+        ))}
+      </div>
     </div>
   </section>
   <Closing />
-</Base>
+</Site>
+<style is:global>
+.rt{justify-content:flex-start;gap:clamp(20px,4vh,44px);min-height:0;padding-bottom:clamp(36px,5vh,64px)}
+.rt__head{display:flex;justify-content:space-between;align-items:flex-end;gap:32px;flex-wrap:wrap;width:100%}
+.readout{display:flex;flex-direction:column;gap:4px;text-align:right;font-size:16px;min-height:3.2em}
+.readout .mono{color:var(--muted)}
+.rt__rows .row{grid-template-columns:1.4fr .8fr 1.5fr .8fr}
+@media (max-width:900px){.readout{text-align:left}.rt__rows .row{grid-template-columns:1fr auto}.rt__rows .row__now{grid-column:auto;display:none}}
+</style>
+<script>
+  import { $, $$, hm } from '../../scripts/site';
+  const chart = $('#chart'), rows = $$<HTMLAnchorElement>('.rt__rows .row'), roNow = $('#roNow'), roLine = $('#roLine'), flyM = $('#flyM');
+  setTimeout(() => chart.classList.add('is-in'), 300);
+  let active = rows[0];
+  function times() {
+    const now = new Date();
+    roNow.textContent = `${hm(now, 'Europe/London')} in London`;
+    roLine.textContent = `Wheels up now, and you step out in ${active.dataset.city} at ${hm(new Date(now.getTime() + +active.dataset.mins! * 6e4), active.dataset.tz!)} local.`;
+  }
+  function select(row: HTMLAnchorElement) {
+    active = row;
+    rows.forEach((r) => r.classList.toggle('is-on', r === row));
+    $$<HTMLElement>('[data-slug]', chart).forEach((n) => n.classList.toggle('is-on', n.dataset.slug === row.dataset.slug));
+    flyM.setAttribute('path', row.dataset.d!); flyM.setAttribute('dur', `${3 + Math.min(6, +row.dataset.mins! / 120)}s`);
+    times();
+  }
+  rows.forEach((r) => { r.addEventListener('mouseenter', () => select(r)); r.addEventListener('focus', () => select(r)); });
+  $$<HTMLElement>('.dst', chart).forEach((d) => d.addEventListener('mouseenter', () => { const r = rows.find((x) => x.dataset.slug === d.dataset.slug); if (r) select(r); }));
+  select(rows[0]); setInterval(times, 30000);
+  // while the chart is on screen and nobody is pointing, tour the routes
+  let touched = false; rows.forEach((r) => r.addEventListener('mouseenter', () => (touched = true)));
+  setInterval(() => { if (!touched && scrollY < innerHeight * 0.5 && !document.hidden) select(rows[(rows.indexOf(active) + 1) % rows.length]); }, 3600);
+</script>

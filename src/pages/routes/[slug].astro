@@ -1,76 +1,82 @@
 ---
-import Base from '../../layouts/Base.astro';
-import EnquiryBar from '../../components/EnquiryBar.astro';
-import RouteLine from '../../components/RouteLine.astro';
+import Site from '../../layouts/Site.astro';
+import Ask from '../../components/Ask.astro';
+import RouteRows from '../../components/RouteRows.astro';
 import Faq from '../../components/Faq.astro';
 import Closing from '../../components/Closing.astro';
 import { routes, type Route } from '../../data/site';
+import { EGLF, GEO, fit, tidy } from '../../lib/geo';
 
-export function getStaticPaths() {
-  return routes.map((r) => ({ params: { slug: r.slug }, props: { r } }));
-}
+export function getStaticPaths() { return routes.map((r) => ({ params: { slug: r.slug }, props: { r } })); }
 const { r } = Astro.props as { r: Route };
-const longHaul = r.km >= 3000;
+const longHaul = r.km >= 3000, g = GEO[r.slug];
+const W = 1400, H = 760, C = fit(EGLF, g, W, H), d = C.track(EGLF, g);
+const [ox, oy, dx, dy] = [C.x(EGLF.lon), C.y(EGLF.lat), C.x(g.lon), C.y(g.lat)];
 const related = routes.filter((x) => x.slug !== r.slug && (x.km >= 3000) === longHaul).slice(0, 3);
+const [t1, t2] = r.title.replace(/\.$/, '').split(', ');
 const timeline = longHaul
-  ? [
-      ['19:40', 'Collected from home', 'A car briefed on the flight, not on a pickup time. Luggage for the whole family travels with you.'],
-      ['20:40', `${r.from.airport} private terminal`, 'Passports checked in a lounge, then a short drive to the aircraft steps.'],
-      ['21:00', 'Wheels up', 'Dinner served as you asked for it, then the cabin is made up for sleep.'],
-      ['Local', `${r.to.city} private terminal`, 'Immigration and customs handled in the private terminal, usually in minutes.'],
-      ['+20 min', 'Car at the steps', `Your driver in ${r.to.city} already knows the landing time, and the house or hotel expects you.`],
-    ]
-  : [
-      ['08:15', 'Collected from home', 'A car briefed on the flight, not on a pickup time.'],
-      ['09:00', `${r.from.airport} private terminal`, 'Through security in minutes, then a short drive to the steps.'],
-      ['09:20', 'Wheels up', 'Breakfast on board, served as you asked for it.'],
-      ['Local', `Landing in ${r.to.city}`, 'Through the private terminal and straight to the car.'],
-      ['+15 min', 'On your way', 'The car, the helicopter or the house, timed to the landing rather than the schedule.'],
-    ];
+  ? [['19:40', 'Collected from home', 'A car briefed on the flight, not on a pickup time. Luggage for the whole family travels with you.'], ['20:40', `${r.from.airport} private terminal`, 'Passports checked in a lounge, then a short drive to the aircraft steps.'], ['21:00', 'Wheels up', 'Dinner served as you asked for it, then the cabin is made up for sleep.'], ['Local', `${r.to.city} private terminal`, 'Immigration and customs handled in the private terminal, usually in minutes.'], ['+20 min', 'Car at the steps', `Your driver in ${r.to.city} already knows the landing time, and the house or hotel expects you.`]]
+  : [['08:15', 'Collected from home', 'A car briefed on the flight, not on a pickup time.'], ['09:00', `${r.from.airport} private terminal`, 'Through security in minutes, then a short drive to the steps.'], ['09:20', 'Wheels up', 'Breakfast on board, served as you asked for it.'], ['Local', `Landing in ${r.to.city}`, 'Through the private terminal and straight to the car.'], ['+15 min', 'On your way', 'The car, the helicopter or the house, timed to the landing rather than the schedule.']];
 const faqs = [
   ['How early should we ask?', longHaul ? 'Short notice is routine, but the long-range fleet is smaller. Two to three weeks gives the widest choice of aircraft and slot times.' : 'Same-day and next-day departures are often possible. Asking earlier widens the choice of aircraft and airport.'],
   ['Will everyone and the luggage fit?', 'Tell us the bags as well as the people. Hold space varies by aircraft, and a long stay needs a different answer to a short one.'],
   ['What does it cost?', 'Charter is priced per aircraft, not per seat. We send a written shortlist with each option’s cost in money, time and comfort, and the operator named.'],
 ];
+const example = `London to ${r.to.city}, Friday morning, four of us`;
 ---
-<Base title={`Private jet ${r.from.city} to ${r.to.city} · Lipad Aviation`} description={`${r.from.city} to ${r.to.city} by private jet: ${r.km.toLocaleString('en-GB')} km, ${r.block}, ${r.category.toLowerCase()}. ${r.lead}`} current="/routes/">
-  <section class="section" style="padding-top:56px">
-    <div class="wrap split split--top">
-      <div class="stack" style="gap:26px">
-        <p class="crumbs"><a href="/">Home</a> / <a href="/routes/">Routes</a> / {r.from.city} to {r.to.city}</p>
-        <h1 class="display-h1">{r.title}</h1>
-        <p class="lead">{r.lead}</p>
-        <dl class="specs">
-          <div class="spec"><dt>Distance</dt><dd>{r.km.toLocaleString('en-GB')} km great circle</dd></div>
-          <div class="spec"><dt>Block time</dt><dd>{r.block}, typical</dd></div>
-          <div class="spec"><dt>Aircraft</dt><dd>{r.category}, e.g. {r.examples}</dd></div>
-          <div class="spec"><dt>Cabin</dt><dd>{r.seats}</dd></div>
-          <div class="spec"><dt>Time change</dt><dd>{r.timeChange}</dd></div>
-          <div class="spec"><dt>Guide price</dt><dd>[Range on request]</dd></div>
-        </dl>
+<Site title={`Private jet ${r.from.city} to ${r.to.city} · Lipad Aviation`} description={`${r.from.city} to ${r.to.city} by private jet: ${r.km.toLocaleString('en-GB')} km, ${r.block}, ${r.category.toLowerCase()}. ${r.lead}`} current="/routes/">
+  <section class="ph rd">
+    <svg class="map rd__map" id="chart" viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="xMidYMid slice" aria-hidden="true" data-norv>
+      <path class="land" d={C.land} />
+      <path class="trk is-on" d={d} pathLength="1" />
+      <circle class="org" cx={ox} cy={oy} r="5" /><circle class="org__p" cx={ox} cy={oy} r="5" />
+      <circle class="dst is-on" cx={dx} cy={dy} r="6" />
+      <text class="lbl mono" x={ox + (dx > ox ? -14 : 14)} y={oy - 14} text-anchor={dx > ox ? 'end' : 'start'}>{r.from.code} {r.from.airport}</text>
+      <text class="lbl mono" x={dx + (dx > ox ? 14 : -14)} y={dy + 24} text-anchor={dx > ox ? 'start' : 'end'}>{r.to.code} {r.to.airport}</text>
+      <circle class="fly" r="6"><animateMotion dur={`${longHaul ? 8 : 5}s`} repeatCount="indefinite" path={d} begin="2s" /></circle>
+    </svg>
+    <div class="wrap rd__in">
+      <div class="ph__copy" style="max-width:780px">
+        <h1 class="h-p">{t1},<br /><em>{t2}.</em></h1>
+        <p class="lede" style="color:var(--on)">{r.lead}</p>
       </div>
-      <figure class="figure"><img src={`/images/${r.image ?? 'hero'}-900.webp`} alt="" style="aspect-ratio:4/5" /><figcaption class="cap">{r.to.code} · {r.to.airport}</figcaption></figure>
+      <div class="strip rd__strip rvx">
+        <div class="cell"><span class="cell__l">Distance</span><span class="cell__v">{r.km.toLocaleString('en-GB')} km</span></div>
+        <div class="cell"><span class="cell__l">Flight time</span><span class="cell__v">{tidy(r.block)}</span></div>
+        <div class="cell"><span class="cell__l">Aircraft</span><span class="cell__v">{r.category}</span></div>
+        <div class="cell"><span class="cell__l">Cabin</span><span class="cell__v">{r.seats}</span></div>
+        <div class="cell"><span class="cell__l">Time change</span><span class="cell__v">{r.timeChange.replace(`${r.to.city} is `, '')}</span></div>
+        <div class="cell"><span class="cell__l">In {r.to.city} now</span><span class="cell__v" data-clock={g.tz} data-sec></span></div>
+      </div>
     </div>
   </section>
-  <div class="wrap" style="padding-bottom:var(--space-section)">
-    <EnquiryBar from={r.from.city} fromHint={`${r.from.code} · ${r.from.airport}`} to={r.to.city} toHint={`${r.to.code} · ${r.to.airport}`} label="Request this route" />
-  </div>
-  <section class="section t-bone">
-    <div class="wrap split split--top split--wide-right">
-      <div class="stack"><h2 class="display-l">A sample departure, door to door.</h2><p class="body">Your broker sets the real times around your diary and the airport slots.</p></div>
-      <ol class="timeline">
-        {timeline.map(([tm, h, d]) => (<li class="step"><span class="tm">{tm}</span><span class="dot"></span><div class="tx"><span class="headline" style="font-size:22px">{h}</span><span class="small">{d}</span></div></li>))}
-      </ol>
+
+  <section class="sec--tight bone">
+    <div class="wrap two"><div class="stack" style="gap:10px"><h2 class="h-m">Ask for this route.</h2><p class="small">Change the day and the party; the broker does the rest. Typically flown on {r.examples}.</p></div><Ask light id="askRoute" examples={[example]} fallback={example} label="Request this route" /></div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap two two--top">
+      <div class="stack stick"><h2 class="h-l">A sample departure,<br /><em>door to door.</em></h2><p class="body">Your broker sets the real times around your diary and the airport slots.</p></div>
+      <ol class="steps">{timeline.map(([tm, h, p]) => (<li><span class="mono">{tm}</span><div><h3>{h}</h3><p>{p}</p></div></li>))}</ol>
     </div>
   </section>
-  <section class="section t-deep">
-    <div class="wrap split split--top">
-      <div class="stack"><h2 class="display-l">What people ask about this route.</h2></div>
-      <Faq items={faqs} />
-    </div>
+  <section class="plate"><img src={`/images/n/${longHaul ? 'harbour' : r.slug.includes('geneva') ? 'lunch' : 'villa'}.webp`} alt="" loading="lazy" /></section>
+  <section class="sec pine">
+    <div class="wrap two two--top"><h2 class="h-l stick">What people ask<br /><em>about this route.</em></h2><Faq items={faqs} /></div>
   </section>
-  <section class="section">
-    <div class="wrap stack" style="gap:0"><h2 class="display-m" style="padding-bottom:12px">Also from London</h2>{related.map((x) => <RouteLine r={x} />)}</div>
+  <section class="sec">
+    <div class="wrap"><h2 class="h-m" style="padding-bottom:18px">Also from London</h2><RouteRows items={related} /></div>
   </section>
   <Closing />
-</Base>
+</Site>
+<style is:global>
+.rd{justify-content:flex-end}
+.rd__map{position:absolute;inset:0;width:100%;height:100%}
+.rd::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,var(--pine) 4%,rgba(15,61,48,.2) 52%,transparent);pointer-events:none}
+.rd__in{position:relative;z-index:1;display:flex;flex-direction:column;gap:clamp(32px,5vh,56px);width:100%}
+.rd__strip{border-top:1px solid var(--on-hair);padding-top:20px}
+</style>
+<script>
+  setTimeout(() => document.getElementById('chart')!.classList.add('is-in'), 250);
+</script>

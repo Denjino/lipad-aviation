@@ -1,5 +1,5 @@
 ---
-import Base from '../../layouts/Base.astro';
+import Site from '../../layouts/Site.astro';
 import { contact } from '../../data/site';
 const rows = [
   ['whatsapp', 'WhatsApp', contact.whatsapp, 'Most clients in London, Hong Kong and Singapore message us here.'],
@@ -7,24 +7,36 @@ const rows = [
   ['phone', 'Phone', contact.phone, 'For an urgent departure, calling is faster than any form.'],
   ['email', 'Email', contact.email, 'For written briefs, itineraries and documents.'],
 ];
+const desks = [['London', 'Europe/London'], ['Hong Kong', 'Asia/Hong_Kong'], ['New York', 'America/New_York']];
 ---
-<Base title="Contact · Lipad Aviation" description="Speak to a Lipad broker by WhatsApp, WeChat, phone or email." current="">
-  <section class="page-hero t-deep">
-    <div class="wrap statement">
-      <div class="stack" style="gap:24px"><p class="crumbs"><a href="/">Home</a> / Contact</p><h1 class="display-h1">Speak to a broker.</h1></div>
-      <p class="lead">Call, message or send a written enquiry. Whichever you choose, the person who replies is the person who will arrange the trip.</p>
-    </div>
-  </section>
-  <section class="section">
-    <div class="wrap split split--top">
-      <div class="services">
-        {rows.map(([id, n, v, l]) => (<div class="service service--label" id={id}><span class="stage">{n}</span><span class="stack" style="gap:6px"><span class="name" style="user-select:all">{v}</span><span class="line">{l}</span></span></div>))}
+<Site title="Contact · Lipad Aviation" description="Speak to a Lipad broker by WhatsApp, WeChat, phone or email.">
+  <section class="ph">
+    <div class="wrap">
+      <div class="ph__copy" style="margin-bottom:clamp(40px,7vh,84px)">
+        <h1 class="h-p">Speak to <em>a broker.</em></h1>
+        <p class="lede">Call, message or send a written enquiry. Whichever you choose, the person who replies is the person who will arrange the trip.</p>
       </div>
-      <div class="panel stack" style="gap:20px;align-items:flex-start">
-        <div class="qr" role="img" aria-label="WeChat QR code to follow"><span class="cap" style="color:var(--lacquer)">WeChat QR</span></div>
-        <p class="small ink">Or start with the route and the day</p>
-        <a class="btn" href="/enquire/">Request a charter</a>
+      <div class="clocks" data-norv>
+        {desks.map(([city, tz]) => (<div class="clock rvx"><span class="tag"><i class="live-dot"></i>{city}</span><span class="clock__t" data-clock={tz} data-sec>00:00:00</span></div>))}
       </div>
     </div>
   </section>
-</Base>
+  <section class="sec">
+    <div class="wrap two two--top">
+      <div class="stack stick"><h2 class="h-l">Four ways in.<br /><em>One person replies.</em></h2><a class="btn" href="/enquire/">Start an enquiry</a>
+        <div class="qr" role="img" aria-label="WeChat QR code to follow">WeChat QR to follow</div></div>
+      <div class="list">
+        {rows.map(([id, n, v, l]) => (<div class="item" id={id}><span class="mono" style="grid-row:auto;padding-top:10px">{n}</span><h3 style="user-select:all">{v}</h3><p>{l}</p></div>))}
+      </div>
+    </div>
+  </section>
+</Site>
+<style is:global>
+.clocks{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--on-hair)}
+.clock{padding:26px 28px 0 0;display:flex;flex-direction:column;gap:14px}
+.clock+.clock{padding-left:28px;border-left:1px solid var(--on-hair)}
+.clock__t{font:300 clamp(40px,6.6vw,104px)/1 var(--serif);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.item[id]{grid-template-columns:110px 1fr}
+.qr{width:132px;aspect-ratio:1;background:var(--bone);border-radius:2px;display:flex;align-items:flex-end;padding:10px;font-family:var(--mono);font-size:11px;color:var(--muted);margin-top:14px}
+@media (max-width:900px){.clocks{grid-template-columns:1fr}.clock,.clock+.clock{padding:20px 0;border-left:0;border-bottom:1px solid var(--on-hair);flex-direction:row;justify-content:space-between;align-items:baseline}.clock__t{font-size:44px}.item[id]{grid-template-columns:1fr}}
+</style>

@@ -12,10 +12,10 @@ export const contact = {
 export const nav = [
   { href: '/private-jets/', label: 'Private jets' },
   { href: '/helicopters/', label: 'Helicopters' },
-  { href: '/empty-legs/', label: 'Empty legs' },
-  { href: '/membership/', label: 'Membership' },
   { href: '/journey/', label: 'The journey' },
   { href: '/routes/', label: 'Routes' },
+  { href: '/membership/', label: 'Membership' },
+  { href: '/empty-legs/', label: 'Empty legs' },
 ];
 
 export const footerNav = [
@@ -26,17 +26,19 @@ export const footerNav = [
       ['/helicopters/', 'Helicopters'],
       ['/empty-legs/', 'Empty legs'],
       ['/membership/', 'Membership'],
-      ['/private-jets/#categories', 'Aircraft categories'],
+      ['/business-aviation/', 'Business aviation'],
+      ['/first-time-private-flyers/', 'First-time flyers'],
     ],
   },
   {
     title: 'The journey',
     links: [
-      ['/journey/#chauffeur', 'Chauffeur'],
-      ['/journey/#cars', 'Cars to drive'],
-      ['/journey/#hotels', 'Hotels'],
-      ['/journey/#villas', 'Villas and residences'],
-      ['/journey/#experiences', 'Experiences'],
+      ['/journey/', 'The whole journey'],
+      ['/transfers/', 'Chauffeur'],
+      ['/vehicles/', 'Cars to drive'],
+      ['/hotels/', 'Hotels'],
+      ['/resorts/', 'Villas and resorts'],
+      ['/experiences/', 'Experiences'],
     ],
   },
   {
@@ -44,9 +46,10 @@ export const footerNav = [
     links: [
       ['/routes/london-to-geneva/', 'London to Geneva'],
       ['/routes/london-to-new-york/', 'London to New York'],
-      ['/routes/london-to-dubai/', 'London to Dubai'],
       ['/routes/london-to-hong-kong/', 'London to Hong Kong'],
       ['/routes/', 'All routes'],
+      ['/airports/', 'London airports'],
+      ['/london/', 'London by area'],
     ],
   },
   {
@@ -56,9 +59,21 @@ export const footerNav = [
       ['/standards/', 'How we vet operators'],
       ['/private-jets/#cost', 'What charter costs'],
       ['/contact/', 'Contact'],
-      ['/brand/', 'Brand guidelines'],
+      ['/terms/', 'Terms'],
+      ['/privacy/', 'Privacy'],
     ],
   },
+];
+
+// The journey in order. Each part has its own page; the line between them is one arrangement.
+export const journey = [
+  { href: '/private-jets/', label: 'Private jets', line: 'Sized to the group and the distance, not to a fleet we own.' },
+  { href: '/helicopters/', label: 'Helicopters', line: 'Over the last hour of traffic, or into a site with no runway.' },
+  { href: '/transfers/', label: 'Chauffeur', line: 'A car at the steps at both ends, briefed on the flight.' },
+  { href: '/vehicles/', label: 'Cars to drive', line: 'Something waiting where you land, for the days you are there.' },
+  { href: '/hotels/', label: 'Hotels', line: 'A short collection, approached directly.' },
+  { href: '/resorts/', label: 'Villas and resorts', line: 'The whole house, taken privately.' },
+  { href: '/experiences/', label: 'Experiences', line: 'The reason the trip existed.' },
 ];
 
 export const services = [
