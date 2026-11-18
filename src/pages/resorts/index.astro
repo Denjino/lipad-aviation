@@ -1,0 +1,37 @@
+---
+import Site from '../../layouts/Site.astro';
+import SplitHero from '../../components/SplitHero.astro';
+import Faq from '../../components/Faq.astro';
+import Closing from '../../components/Closing.astro';
+const kinds = [['Private Islands', 'A whole shoreline, and nobody else on it.'], ['Mediterranean Escapes', 'The coast from the Balearics to the Aegean.'], ['Alpine Retreats', 'Chalets with the mountain on the doorstep.'], ['City Icons', 'The addresses that define their skyline.'], ['Remote Luxury', 'Far from everything, short of nothing.'], ['Beachfront Villas', 'The sea at the end of the garden.'], ['Wellness Retreats', 'Somewhere designed around recovering.'], ['Bespoke Residences', 'Houses taken privately, staffed and stocked.']];
+const faqs = [
+  ['Do you book the property directly?', 'It depends on the property. With some we deal directly; with others we make an introduction and the booking sits between you and the property or its agent. We will tell you which applies before you commit, rather than implying a relationship we do not have.'],
+  ['Can this be arranged alongside the flight?', 'Yes, and it is the main reason to arrange it through us. Tell us both at the enquiry and the arrival time, the transfer and the check-in are planned as one thing, so the property expects you when the aircraft actually lands rather than at a nominal hour.'],
+  ['Is a villa better value than a hotel for a group?', 'Often, for families and groups travelling together, because you are paying for a property rather than for six rooms. It is usually worse for a short city stay, where a hotel does more for you. We will say which we would take for your trip.'],
+  ['How far ahead do peak weeks need arranging?', 'Further than most people expect. Prime Mediterranean villas in August and Alpine chalets over New Year and February half-term are frequently committed six to twelve months ahead. At short notice in those windows the honest answer is often that what you want is gone.'],
+];
+---
+<Site title="Bespoke resorts and private villas · Lipad Aviation" description="A curated collection of resorts, villas and chalets at the destinations we fly to most, arranged through trusted destination partners." current="/journey/" image="/images/n/villa.webp">
+  <SplitHero title="The whole house,<br /><em>privately.</em>" lede="Villas, chalets and resorts for the stay either side of the flight, arranged through destination partners who know the properties personally, and planned around the aircraft rather than a check-in time." img="villa" alt="A villa terrace and pool above the sea" cta="Ask about a property" href="/enquire/?service=Villa" more="Hotels" moreHref="/hotels/" current="/resorts/" />
+  <section class="sec">
+    <div class="wrap">
+      <div class="two"><h2 class="h-l">Where would you like<br /><em>to wake up?</em></h2><p class="lede">There is no search box and no price grid here. A booking platform is the wrong tool for taking a house for a week with staff, a chef and a car included.</p></div>
+      <div class="kinds gap-l" data-norv>
+        {kinds.map(([n, l], i) => (<a class="kind" href={`/enquire/?service=Villa&collection=${encodeURIComponent(n)}`}><h3>{n}</h3><p>{l}</p><span class="mono">Enquire</span></a>))}
+      </div>
+    </div>
+  </section>
+  <section class="sec bone">
+    <div class="wrap two two--flip two--top">
+      <div class="fig" style="aspect-ratio:5/4"><img src="/images/n/heli.webp" alt="A helicopter landing beside an alpine chalet" loading="lazy" /></div>
+      <div class="stack"><h2 class="h-l">Chalets, and the last hour<br /><em>to reach them.</em></h2><p class="body">The chalet is the easy part. The difficult part is the road up from Geneva on a Saturday in February, which can take longer than the flight from London and undo everything the aircraft saved.</p><p class="body">So we plan the transfer before the property: a helicopter leg where it is justified, a driver who has done the run before where it is not.</p><div class="acts"><a class="link" href="/helicopters/">Helicopters</a><a class="link" href="/transfers/">Chauffeur</a></div></div>
+    </div>
+  </section>
+  <section class="sec">
+    <div class="wrap two two--top">
+      <div class="stack stick"><h2 class="h-l">No invented<br /><em>exclusivity.</em></h2><p class="body">Availability, pricing and terms are set by the property or its agent, not by Lipad Aviation. We own and operate no property, and we do not claim that any house on our list is ours alone.</p><p class="body">What we do is make a well-informed introduction, coordinate it against the flight, and stay reachable while it is being confirmed.</p></div>
+      <Faq items={faqs} />
+    </div>
+  </section>
+  <Closing title="Tell us the week, <em>and who is coming.</em>" />
+</Site>

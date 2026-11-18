@@ -1,8 +1,0 @@
----
-import { services } from '../data/site';
----
-<ul class="services">
-  {services.map((s) => (
-    <li><a class="service" href={s.href}><span class="stage">{s.stage}</span><span class="name">{s.name}</span><span class="line">{s.line}</span><span class="go" aria-hidden="true">→</span></a></li>
-  ))}
-</ul>

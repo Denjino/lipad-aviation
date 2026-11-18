@@ -4,7 +4,7 @@ const { title = 'Where to, <em>and when?</em>', cta = 'Start an enquiry', href =
 ---
 <section class="close">
   <img src="/brand/logo/lipad-crest-lacquer.svg" width="104" height="104" alt="" class="close__crest rvx" />
-  <h2 class="h-xl" set:html={title} />
+  <h2 class={title.length > 34 ? "h-p" : "h-xl"} style="max-width:14em" set:html={title} />
   <div class="acts"><a class="btn" href={href}>{cta}</a><a class="link" href="/contact/">Speak to a broker</a></div>
   <p class="close__ways rvx"><a href="/contact/#whatsapp">WhatsApp {contact.whatsapp}</a><a href="/contact/#wechat">WeChat {contact.wechat}</a><a href="/contact/#phone">Call {contact.phone}</a></p>
 </section>

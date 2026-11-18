@@ -1,0 +1,38 @@
+---
+// The six London airports, placed by their real positions around Charing Cross. One unit is a mile.
+const { on = '' } = Astro.props;
+const fields = [
+  { code: 'EGLF', name: 'Farnborough', lat: 51.2758, lon: -0.7763 }, { code: 'EGKB', name: 'Biggin Hill', lat: 51.3308, lon: 0.0325 },
+  { code: 'EGGW', name: 'Luton', lat: 51.8747, lon: -0.3683 }, { code: 'EGLC', name: 'London City', lat: 51.5053, lon: 0.0553 },
+  { code: 'EGSS', name: 'Stansted', lat: 51.885, lon: 0.235 }, { code: 'EGWU', name: 'RAF Northolt', lat: 51.553, lon: -0.4182 },
+];
+const C = { lat: 51.5074, lon: -0.1278 }, k = Math.cos((C.lat * Math.PI) / 180) * 69.17;
+const pts = fields.map((f) => { const x = (f.lon - C.lon) * k, y = -(f.lat - C.lat) * 69.05; return { ...f, x: x * 10, y: y * 10, mi: Math.round(Math.hypot(x, y)) }; });
+---
+<svg class="amap" viewBox="-372 -336 744 672" role="img" aria-label="The six private aviation airports around London" data-k={k}>
+  {[10, 20, 30].map((r) => <g><circle class="amap__ring" r={r * 10} /><text class="mono amap__mi" x={r * 7.07 + 6} y={r * 7.07 + 14}>{r} mi</text></g>)}
+  <g id="amapLines"></g>
+  {pts.map((p) => (
+    <g class:list={['amap__f', { 'is-on': p.code === on }]} data-code={p.code} data-x={p.x} data-y={p.y}>
+      <circle cx={p.x} cy={p.y} r="6" />
+      <text class="mono" x={p.x + (p.x > 250 ? -12 : 12)} y={p.y - 10} text-anchor={p.x > 250 ? 'end' : 'start'}>{p.code} {p.name}</text>
+      <text class="mono amap__d" x={p.x + (p.x > 250 ? -12 : 12)} y={p.y + 8} text-anchor={p.x > 250 ? 'end' : 'start'}>{p.mi} mi from Charing Cross</text>
+    </g>
+  ))}
+  <g id="amapHome"><circle class="amap__c" r="5" /><circle class="org__p" r="5" /></g>
+</svg>
+<style is:global>
+.amap{width:100%;height:auto;overflow:visible}
+.amap__ring{fill:none;stroke:var(--on);opacity:.16;vector-effect:non-scaling-stroke}
+.amap__mi{font-size:12px;fill:var(--on-m);opacity:.7}
+.amap__f circle{fill:var(--pine);stroke:var(--on-m);stroke-width:1.5;transition:fill .4s,stroke .4s}
+.amap__f text{font-size:14px;fill:var(--on);transition:fill .4s}
+.amap__f .amap__d{font-size:12px;fill:var(--on-m);opacity:0;transition:opacity .4s}
+.amap__f.is-on .amap__d{opacity:1}
+.amap__f.is-on circle{fill:var(--live);stroke:var(--live)}.amap__f.is-on text:first-of-type{fill:var(--live)}
+.amap__c{fill:var(--on)}
+.amap .org__p{fill:none;stroke:var(--live);animation:ping 3s var(--ease) infinite;transform-box:fill-box;transform-origin:center}
+.amap__line{stroke:var(--on);opacity:.3;stroke-dasharray:1;stroke-dashoffset:1;animation:draw 1s var(--ease) forwards;vector-effect:non-scaling-stroke}
+.amap__line.is-on{stroke:var(--live);opacity:1;stroke-width:2px}
+@keyframes draw{to{stroke-dashoffset:0}}
+</style>

@@ -1,0 +1,39 @@
+---
+import Site from '../../layouts/Site.astro';
+import SplitHero from '../../components/SplitHero.astro';
+import Closing from '../../components/Closing.astro';
+const kinds = [['Private Islands', 'A whole shoreline, and nobody else on it.'], ['Mediterranean Escapes', 'The coast from the Balearics to the Aegean.'], ['Alpine Retreats', 'Chalets with the mountain on the doorstep.'], ['City Icons', 'The addresses that define their skyline.'], ['Remote Luxury', 'Far from everything, short of nothing.'], ['Beachfront Villas', 'The sea at the end of the garden.'], ['Wellness Retreats', 'Somewhere designed around recovering.'], ['Bespoke Residences', 'Houses taken privately, staffed and stocked.']];
+const how = [
+  ['A collection, not a catalogue', 'A short list of places we would send someone we know, at the destinations we fly to most. No grids of a thousand properties competing on price.'],
+  ['Approached directly', 'Enquiries go to the property rather than through a booking platform, which is what makes a late arrival, an adjoining room or a held suite a conversation rather than a form.'],
+  ['Arranged around the flight', 'Check-in is set against your actual arrival, and the property is told when the aircraft lands rather than a nominal time.'],
+  ['No invented exclusivity', 'Where we have a direct relationship we will say so, and where we are making an introduction we will say that instead. We do not claim a property is ours alone.'],
+];
+---
+<Site title="Exclusive hotels · Lipad Aviation" description="A curated collection of exceptional hotels at the destinations we fly to, held as relationships rather than listings. Discreet enquiry, no price grids." current="/journey/" image="/images/n/hotel.webp">
+  <SplitHero title="Places we would send<br /><em>someone we know.</em>" size="clamp(38px,4.4vw,72px)" lede="A short collection of exceptional hotels at the destinations we fly to most, approached directly and arranged around the aircraft rather than around a check-in time." img="hotel" alt="A grand lakefront hotel seen from its jetty" cta="Ask about a stay" href="/enquire/?service=Hotel" more="Villas and resorts" moreHref="/resorts/" current="/hotels/" />
+  <section class="sec">
+    <div class="wrap two two--top">
+      <div class="stack stick"><h2 class="h-l">A collection,<br /><em>not a catalogue.</em></h2><p class="body">There is no search box on this page, and that is deliberate. A booking platform is the right tool when you want the cheapest room in a city on a Tuesday. It is the wrong tool when you want the corner suite, a late arrival held, and somebody at the property who knows you are coming off a private flight.</p></div>
+      <div class="list">{how.map(([h, b], i) => (<div class="item"><span class="mono">0{i + 1}</span><h3>{h}</h3><p>{b}</p></div>))}</div>
+    </div>
+  </section>
+  <section class="sec bone">
+    <div class="wrap">
+      <div class="two"><h2 class="h-l">Where would you like<br /><em>to wake up?</em></h2><p class="lede">Organised by the kind of place rather than by region or rate. Tell us which interests you and we will come back with what is available for your dates.</p></div>
+      <div class="kinds gap-l" data-norv>
+        {kinds.map(([n, l], i) => (<a class="kind" href={`/enquire/?service=Hotel&collection=${encodeURIComponent(n)}`}><h3>{n}</h3><p>{l}</p><span class="mono">Enquire</span></a>))}
+      </div>
+    </div>
+  </section>
+  <section class="sec">
+    <div class="wrap two two--flip two--top">
+      <div class="fig" style="aspect-ratio:5/4"><img src="/images/n/harbour.webp" alt="A harbour city in morning light from a high terrace" loading="lazy" /></div>
+      <div class="stack"><h2 class="h-l">The addresses that<br /><em>define their skyline.</em></h2><p class="body">In the cities we fly to most, London, Paris, Geneva, Zurich, Milan, New York and Dubai, the useful thing is rarely the room. It is the late arrival held without a conversation, the car allowed to the door, and a duty manager who recognises the name on the booking.</p><p class="body">That comes from the property knowing us rather than from a membership tier, and it is the part we can actually influence on your behalf.</p></div>
+    </div>
+  </section>
+  <section class="sec pine">
+    <div class="wrap two two--top"><h2 class="h-l">No invented<br /><em>exclusivity.</em></h2><div class="stack"><p class="lede">Plenty of travel companies describe every property on their site as exclusive to them. Almost none of it is true.</p><p class="body">Where Lipad holds a direct relationship with a property we will tell you so, and where we are simply making a well-informed introduction we will tell you that instead. Hotels and resorts are arranged through third-party properties and destination partners rather than operated by Lipad. In peak weeks the honest answer is sometimes that the place you want is already taken.</p></div></div>
+  </section>
+  <Closing title="Tell us the kind of place, <em>not the name of it.</em>" />
+</Site>

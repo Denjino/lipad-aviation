@@ -1,0 +1,62 @@
+---
+import Site from '../../layouts/Site.astro';
+import AirportMap from '../../components/AirportMap.astro';
+import Closing from '../../components/Closing.astro';
+// Approximate centres of each area. Distances drawn are straight lines; the drive is weighed per trip.
+const areas = [
+  ['Mayfair', 51.509, -0.147], ['Knightsbridge', 51.501, -0.16], ['Chelsea', 51.487, -0.169], ['Kensington', 51.5, -0.193], ['Belgravia', 51.498, -0.153],
+  ['Notting Hill', 51.509, -0.196], ['Holland Park', 51.503, -0.207], ['St John’s Wood', 51.533, -0.173], ['Hampstead', 51.556, -0.178], ['Canary Wharf', 51.505, -0.02],
+  ['City of London', 51.515, -0.092], ['Westminster', 51.499, -0.127], ['Fulham', 51.475, -0.2], ['Chiswick', 51.492, -0.262], ['Richmond', 51.461, -0.303],
+];
+---
+<Site title="Private jet charter by London area · Lipad Aviation" description="Private jet charter for each London area, with the nearest departure airports and what the ground journey adds." current="/private-jets/" image="/images/n/london.webp">
+  <section class="ph">
+    <div class="wrap ph__grid">
+      <div class="ph__copy">
+        <h1 class="h-p">Where in London<br /><em>are you starting?</em></h1>
+        <p class="lede">Where you are based shapes which airport and ground transfer make sense. Pick an area to see the fields around it.</p>
+        <div class="areas" data-norv>{areas.map(([n, la, lo], i) => <button data-lat={la} data-lon={lo} class={i === 0 ? 'is-on' : ''}>{n}</button>)}</div>
+        <div class="strip lrd" aria-live="polite">
+          <div class="cell"><span class="cell__l">Nearest field</span><span class="cell__v" id="lNear"></span></div>
+          <div class="cell"><span class="cell__l">Next nearest</span><span class="cell__v" id="lNext"></span></div>
+        </div>
+        <p class="note">Straight-line distances. The nearest field is not always the quickest drive, or right for the aircraft; your broker weighs all three.</p>
+      </div>
+      <div class="rvx" data-norv><AirportMap /></div>
+    </div>
+  </section>
+  <section class="plate"><img src="/images/n/london.webp" alt="West London and the Thames from the air on a clear morning" loading="lazy" /></section>
+  <section class="sec">
+    <div class="wrap two two--top">
+      <h2 class="h-l">Which airport is<br /><em>a ground question.</em></h2>
+      <div class="stack"><p class="body">From east London at five o’clock, Biggin Hill is frequently the shorter door-to-aircraft time. From Mayfair on a clear Sunday, Farnborough is. London City is closest to the financial districts, but restricts which aircraft can use it.</p><p class="body">Tell us where you are starting from. We will confirm the nearest realistic airport and what the ground journey adds.</p><div class="acts"><a class="link" href="/airports/">The six airports</a><a class="link" href="/transfers/">Chauffeur transfers</a></div></div>
+    </div>
+  </section>
+  <Closing title="Tell us where <em>you are starting from.</em>" />
+</Site>
+<style is:global>
+.areas{display:flex;flex-wrap:wrap;gap:7px}
+.areas button{background:none;border:0;box-shadow:inset 0 0 0 1px var(--on-hair);border-radius:2px;padding:8px 12px;font-size:14px;color:var(--on-m);cursor:pointer;transition:background .3s,color .3s}
+.areas button:hover{color:var(--on)}.areas button.is-on{background:var(--on);color:var(--pine)}
+.lrd{width:100%;border-top:1px solid var(--on-hair);padding-top:18px}
+.amap #amapHome{transition:transform .9s var(--ease)}
+</style>
+<script>
+  const svg = document.querySelector<SVGElement>('.amap')!, k = +svg.dataset.k!, lines = document.getElementById('amapLines')!, home = document.getElementById('amapHome')!;
+  const fs = [...document.querySelectorAll<SVGGElement>('.amap__f')], btns = [...document.querySelectorAll<HTMLElement>('.areas button')];
+  const put = (id: string, v: string) => { const el = document.getElementById(id)!; el.classList.add('is-flip'); setTimeout(() => { el.textContent = v; el.classList.remove('is-flip'); }, 170); };
+  let auto = true, cur = 0;
+  function pick(i: number) {
+    cur = i; const b = btns[i]; btns.forEach((x) => x.classList.toggle('is-on', x === b));
+    const x = (+b.dataset.lon! + 0.1278) * k * 10, y = -(+b.dataset.lat! - 51.5074) * 69.05 * 10;
+    home.style.transform = `translate(${x}px,${y}px)`;
+    const d = fs.map((f) => ({ f, mi: Math.hypot(+f.dataset.x! - x, +f.dataset.y! - y) / 10 })).sort((a, b) => a.mi - b.mi);
+    lines.innerHTML = d.map((o, n) => `<line class="amap__line${n === 0 ? ' is-on' : ''}" pathLength="1" x1="${x}" y1="${y}" x2="${o.f.dataset.x}" y2="${o.f.dataset.y}"/>`).join('');
+    d.forEach((o, n) => { o.f.classList.toggle('is-on', n === 0); o.f.querySelector('.amap__d')!.textContent = `${Math.round(o.mi)} mi from ${b.textContent}`; });
+    const nm = (o: (typeof d)[0]) => `${o.f.querySelector('text')!.textContent}, ${Math.round(o.mi)} mi`;
+    put('lNear', nm(d[0])); put('lNext', nm(d[1]));
+  }
+  btns.forEach((b, i) => b.addEventListener('click', () => { auto = false; pick(i); }));
+  pick(0);
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) setInterval(() => { if (auto && !document.hidden) pick((cur + 1) % btns.length); }, 3200);
+</script>

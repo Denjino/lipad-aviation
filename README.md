@@ -35,7 +35,7 @@ The whole site carries `noindex` until the domain is live. Remove it from `src/l
 
 ## Pages
 
-`/` · `/membership/` · `/empty-legs/` · `/private-jets/` · `/helicopters/` · `/journey/` · `/routes/` and one page per route · `/standards/` · `/about/` · `/contact/` · `/enquire/` · `/thanks/` · `/zh-hk/` · `/zh-cn/` · `/brand/`
+`/` · `/membership/` · `/empty-legs/` · `/private-jets/` · `/helicopters/` · `/journey/` · `/routes/` and one page per route · `/standards/` · `/about/` · `/contact/` · `/enquire/` · `/thanks/` · `/transfers/` · `/vehicles/` · `/hotels/` · `/resorts/` · `/experiences/` · `/business-aviation/` · `/first-time-private-flyers/` · `/airports/` · `/airports/farnborough-airport/` · `/london/` · `/terms/` · `/privacy/` · `/zh-hk/` · `/zh-cn/` · `/brand/`
 
 ## Design tweaks in Paper
 
@@ -48,15 +48,19 @@ Paper has no GitHub sync. The bridge is the Paper MCP server:
 
 Rule of thumb: change a **token** (colour, font, spacing) in `global.css` once and the whole site follows; change **layout** per page.
 
-## Design rules (v2)
+## Design rules (Pine direction, November 2026)
 
-- One large title per page: `display-xl` on the home hero, `display-h1` on inner pages. Section titles are `display-l` (50px).
-- No eyebrow labels above titles, no tracked capitals, no arrows. Links are a plain underline (`btn-text`); buttons are sentence case.
-- IBM Plex Mono only for flight data: airport codes, distances, times, prices.
-- Section headers use `.statement` (title left, one sentence right). Photographs use `.pair` (large and small at the 25px page edge, with captions) or `.plate` (full bleed with one line).
-- Grounds: olive by default, `t-bone` and `t-deep` for contrast.
+The site is a modern house with a heritage anchor: the crest stays, everything around it is light, quick and specific.
 
-The Paper artboard to edit is **Home · Desktop v2**.
+- **System:** `src/styles/pine.css` (tokens and components), `src/layouts/Site.astro` (nav, footer, dock), `src/scripts/site.ts` (motion). Page-specific pieces live in the page file.
+- **Type:** Newsreader 300 for display with one italic phrase per heading, Hanken Grotesk for text, IBM Plex Mono for flight data only (codes, times, distances).
+- **Colour:** pine `#0F3D30` for heroes and dark bands, chalk `#F6F5F0` ground, bone `#ECEAE1`, live green `#6FD3A0` only for things that are happening now.
+- **Still true from v2:** one large title per page, no eyebrows, no tracked caps, no arrows on links, no breadcrumbs.
+- **Heroes:** every page opens with something that works, not a title on a band. Home: request line and the crest opening onto sky. Private jets: range dial. Helicopters: air against road. Empty legs: turning board. Membership: card deck. Journey: index with image swap. Routes: great-circle chart. Route pages: the single track. Standards: operator file. About: the word. Contact: three clocks. Business: the working day. Airports and London: the six fields on a mile grid. Journey service pages: split hero plus the journey line.
+- **Motion:** headings rise line by line, text fades up in a stagger, images wipe open, rules draw. All of it is switched off for `prefers-reduced-motion`. Add `data-norv` to opt a block out.
+- **Photography:** daylight, cool and neutral. `scripts/images.mjs` fetches the set at build time into `public/images/n/` and falls back to the older local photos if a download fails. To make an image permanent, commit the file into `public/images/n/` (and remove that folder from `.gitignore`).
+- **Old URLs:** `public/_redirects` keeps the previous site's addresses alive.
+- **Brand guide (`/brand/`):** still documents the earlier olive and Bodoni direction and runs on the old `Base.astro` and `global.css`. Update it before sharing.
 
 ## Still to supply (search the code for `[`)
 

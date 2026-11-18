@@ -329,3 +329,37 @@ html.js .ph__img img{animation:settle 2.6s var(--ease) .1s both}
 .map .lbl{font-size:13px;fill:var(--on)}
 .map .lbl--d{opacity:0;transition:opacity .3s}.map .lbl--d.is-on{opacity:1}
 .map .fly{fill:var(--live)}
+
+/* ---------- split hero (journey pages) ---------- */
+.sh{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);min-height:min(100svh,940px);background:var(--pine);color:var(--on);--hair:var(--on-hair);--muted:var(--on-m);--accent:var(--live)}
+.sh__copy{padding:calc(var(--nav) + 48px) clamp(28px,5vw,88px) 56px var(--edge);display:flex;flex-direction:column;justify-content:center;gap:clamp(22px,3vh,32px);align-items:flex-start}
+.sh__copy .btn{background:var(--on);color:var(--pine)}.sh__copy .btn::before{background:#fff}
+.sh__img{position:relative;overflow:hidden;min-height:340px}
+.sh__img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+html.js .sh__img{clip-path:inset(0 0 0 100%);animation:curtain 1.5s var(--ease) .15s forwards}
+html.js .sh__img img{animation:settle 2.6s var(--ease) .15s both}
+@keyframes curtain{to{clip-path:inset(0)}}
+.sh__img::after{content:"";position:absolute;inset:0 0 70% 0;background:linear-gradient(rgba(11,46,36,.6),transparent);pointer-events:none}
+.sh__cap{position:absolute;left:18px;bottom:16px;color:#fff;mix-blend-mode:difference;font-family:var(--mono);font-size:12.5px}
+.jband{background:var(--pine);color:var(--on);padding-bottom:52px;--hair:var(--on-hair);--muted:var(--on-m)}
+.jband .jl{margin-top:0;padding-top:40px}
+/* kinds of place */
+.kinds{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--hair);border-left:1px solid var(--hair)}
+.kind{position:relative;padding:26px 24px 22px;border-right:1px solid var(--hair);border-bottom:1px solid var(--hair);text-decoration:none;display:flex;flex-direction:column;gap:8px;min-height:190px;overflow:hidden;transition:color .4s}
+.kind::before{content:"";position:absolute;inset:0;background:var(--pine);transform:translateY(101%);transition:transform .6s var(--ease)}
+.kind>*{position:relative}
+.kind h3{font:300 26px/1.15 var(--serif)}
+.kind p{color:var(--muted);font-size:15.5px;transition:color .4s}
+.kind .mono{margin-top:auto;color:var(--accent);transition:color .4s}
+.kind:hover{color:var(--on)}.kind:hover::before{transform:none}.kind:hover p{color:var(--on-m)}.kind:hover .mono{color:var(--live)}
+/* a journey as a chain of stops */
+.chain{display:flex;flex-wrap:wrap;gap:10px 0;font-family:var(--mono);font-size:13px;margin-top:14px}
+.chain span{display:inline-flex;align-items:center;color:var(--muted);transition:color .5s}
+.chain span+span::before{content:"";width:26px;height:1px;background:var(--hair);margin:0 10px;transition:background .5s}
+.chain span.is-on{color:var(--ink)}.chain span.is-on::before{background:var(--accent)}
+.pine .chain span.is-on{color:var(--on)}
+@media (max-width:900px){
+  .sh{grid-template-columns:1fr;min-height:0}.sh__copy{padding:calc(var(--nav) + 48px) var(--edge) 44px}.sh__img{aspect-ratio:4/3;min-height:0}
+  .kinds{grid-template-columns:1fr 1fr}.kind{min-height:150px;padding:20px 16px}
+}
+@media (max-width:900px){.rd__map{opacity:.5}.ph .h-p br+em,.sh .h-p br+em{display:inline}}

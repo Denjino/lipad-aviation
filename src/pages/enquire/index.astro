@@ -77,6 +77,7 @@ const channels = [['WhatsApp', 'Most clients in HK and SG'], ['WeChat', 'We add 
   set('f-from', q.get('from')); set('f-to', q.get('to')); set('f-date', q.get('date')); set('f-return', q.get('return')); set('f-pax', q.get('pax'));
   const svc = q.get('service');
   if (svc) document.querySelectorAll<HTMLInputElement>('input[name="extras"]').forEach((c) => { if (c.value.toLowerCase().includes(svc.toLowerCase().split(' ')[0])) c.checked = true; });
+  const col = q.get('collection'); if (col) $('f-notes').value = `Interested in: ${col}. `;
   try { set('f-tz', Intl.DateTimeFormat().resolvedOptions().timeZone.replace('_', ' ')); } catch {}
   const labels: Record<string, [string, string]> = { WhatsApp: ['WhatsApp number', '+44 …'], WeChat: ['WeChat ID', 'Your WeChat ID'], Phone: ['Phone number', '+44 … or +852 …'], Email: ['Email', 'name@example.com'] };
   // the strip is the request as a broker will read it

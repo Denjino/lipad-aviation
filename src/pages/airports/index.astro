@@ -1,0 +1,54 @@
+---
+import Site from '../../layouts/Site.astro';
+import AirportMap from '../../components/AirportMap.astro';
+import Closing from '../../components/Closing.astro';
+const airports = [
+  ['Farnborough', 'EGLF', 'The dedicated business-aviation airport south-west of London, and the most requested departure point for corporate flights.', '/airports/farnborough-airport/'],
+  ['Biggin Hill', 'EGKB', 'South-east of the city, long established for private movements and often the shorter run from central and east London.', ''],
+  ['Luton', 'EGGW', 'North of London with substantial private handling alongside scheduled traffic, useful for larger aircraft.', ''],
+  ['London City', 'EGLC', 'Closest field to the financial districts, with aircraft restrictions that shape which types can use it.', ''],
+  ['Stansted', 'EGSS', 'North-east, with capacity for heavy and long-range aircraft and fewer constraints at unsociable hours.', ''],
+  ['RAF Northolt', 'EGWU', 'West London, available for civil private movements under its own access arrangements.', ''],
+];
+---
+<Site title="London private jet airports · Lipad Aviation" description="The six airports we use around London for private jet charter, and how the choice shapes your journey time and cost." current="/private-jets/">
+  <section class="ph">
+    <div class="wrap ph__grid">
+      <div class="ph__copy">
+        <h1 class="h-p">Six ways<br /><em>out of London.</em></h1>
+        <p class="lede">The right airport depends on where you are starting from, the aircraft, and how the ground journey compares to the time in the air.</p>
+        <ol class="aidx" data-norv>
+          {airports.map(([n, c]) => (<li><button data-code={c}><span class="mono">{c}</span>{n}</button></li>))}
+        </ol>
+      </div>
+      <div class="rvx" data-norv><AirportMap on="EGLF" /></div>
+    </div>
+  </section>
+  <section class="sec">
+    <div class="wrap two two--top">
+      <div class="stack stick"><h2 class="h-l">The six fields.</h2><p class="body">Distances on the map are straight lines from Charing Cross. The drive is what matters, and it changes with the hour, so we weigh it for your trip.</p><a class="link" href="/london/">Nearest airport by area</a></div>
+      <div class="list">
+        {airports.map(([n, c, l, href]) => href
+          ? <a class="item" href={href}><span class="mono">{c}</span><h3>{n}</h3><p>{l}</p></a>
+          : <div class="item"><span class="mono">{c}</span><h3>{n}</h3><p>{l}</p></div>)}
+      </div>
+    </div>
+  </section>
+  <Closing title="Not sure which airport <em>suits the trip?</em>" />
+</Site>
+<style is:global>
+.aidx{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.aidx button,.areas button{background:none;border:0;box-shadow:inset 0 0 0 1px var(--on-hair);border-radius:2px;padding:9px 14px;font-size:14.5px;color:var(--on-m);cursor:pointer;display:flex;gap:10px;align-items:baseline;transition:background .3s,color .3s}
+.aidx button .mono{font-size:12px}
+.aidx button:hover,.areas button:hover{color:var(--on)}
+.aidx button.is-on,.areas button.is-on{background:var(--on);color:var(--pine)}
+.item>.mono{white-space:nowrap}
+</style>
+<script>
+  const btns = [...document.querySelectorAll<HTMLElement>('.aidx button')], fs = [...document.querySelectorAll<HTMLElement>('.amap__f')];
+  let cur = 0, auto = true;
+  const pick = (i: number) => { cur = i; btns.forEach((b, n) => b.classList.toggle('is-on', n === i)); fs.forEach((f) => f.classList.toggle('is-on', f.dataset.code === btns[i].dataset.code)); };
+  btns.forEach((b, i) => { b.addEventListener('mouseenter', () => { auto = false; pick(i); }); b.addEventListener('click', () => { auto = false; pick(i); }); });
+  pick(0);
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) setInterval(() => { if (auto && !document.hidden) pick((cur + 1) % btns.length); }, 2600);
+</script>

@@ -1,0 +1,13 @@
+---
+import JourneyLine from './JourneyLine.astro';
+const { title, lede, img, alt, cta = 'Plan your journey', href = '/enquire/', more, moreHref, cap = '', current = '', size = '' } = Astro.props;
+---
+<section class="sh">
+  <div class="sh__copy">
+    <h1 class="h-p" style={size ? `font-size:${size}` : undefined} set:html={title} />
+    <p class="lede">{lede}</p>
+    <div class="acts"><a class="btn" href={href}>{cta}</a>{more && <a class="link" href={moreHref}>{more}</a>}</div>
+  </div>
+  <div class="sh__img"><img src={`/images/n/${img}.webp`} alt={alt} fetchpriority="high" />{cap && <span class="sh__cap">{cap}</span>}<slot /></div>
+</section>
+{current && <div class="jband"><JourneyLine current={current} /></div>}

@@ -1,0 +1,40 @@
+---
+import Site from '../../layouts/Site.astro';
+import SplitHero from '../../components/SplitHero.astro';
+import Faq from '../../components/Faq.astro';
+import Closing from '../../components/Closing.astro';
+const kinds = [
+  ['Executive saloons', 'The default for city arrivals and business travel: quiet, discreet, and unremarkable in the right way.'],
+  ['Large SUVs and estates', 'For families, luggage, skis and dogs, or where the last stretch of road is not tarmac.'],
+  ['Performance and open-top', 'Where the drive is the point. Availability is limited and seasonal, particularly in the Mediterranean and the Alps in peak weeks.'],
+  ['Self-drive or chauffeured', 'Either, at each destination. Self-drive depends on local licence and insurance requirements, which we confirm before promising a car.'],
+];
+const faqs = [
+  ['Can a car be waiting at the aircraft?', 'Usually, yes. Most private terminals allow a vehicle to the aircraft or to the terminal door, so the handover happens where you land rather than at a rental desk. It depends on the airport and its handling agent, which we confirm for your specific departure.'],
+  ['Can I drive it myself?', 'Often, but not always. Self-drive depends on local licence recognition, minimum driver age, and the insurance and deposit terms the supplier applies, all of which vary by country and by vehicle. We check the requirements for your licence and your destination before confirming a car.'],
+  ['How far in advance do performance cars need arranging?', 'Further than you would expect. The interesting vehicles exist in very small numbers at any given destination, and in peak Mediterranean and Alpine weeks they are committed well in advance. Ordinary executive cars are usually available at short notice; rare ones are not.'],
+  ['Is this arranged by Lipad directly?', 'No. Vehicles are provided by third-party hire companies and chauffeur operators at the destination. Lipad arranges and coordinates them alongside the flight, and remains your point of contact, but we are not the supplier and do not own a fleet.'],
+];
+---
+<Site title="Luxury and performance car hire · Lipad Aviation" description="Luxury and performance cars arranged at the destination, from a saloon waiting at the aircraft steps to a weekend behind something rarer." current="/journey/" image="/images/n/cars.webp">
+  <SplitHero title="Something waiting<br /><em>when you land.</em>" lede="A car at the aircraft steps, or something rarer for the days you are there. Arranged alongside the flight, by the people who know when it lands." img="cars" alt="Two dark green cars on a gravel forecourt" href="/enquire/?service=car" more="Chauffeur transfers" moreHref="/transfers/" current="/vehicles/" />
+  <section class="sec">
+    <div class="wrap two two--top">
+      <div class="stack stick"><h2 class="h-l">A car that drives you,<br /><em>or a car you drive.</em></h2><p class="body">Worth separating, because they solve different problems. A chauffeur removes the last hour of a journey. A vehicle on hire is for when the road itself is part of why you went.</p></div>
+      <div class="list">{kinds.map(([h, b], i) => (<div class="item"><span class="mono">0{i + 1}</span><h3>{h}</h3><p>{b}</p></div>))}</div>
+    </div>
+  </section>
+  <section class="sec pine">
+    <div class="wrap two two--top">
+      <h2 class="h-l">The roads worth<br /><em>the aircraft.</em></h2>
+      <div class="stack"><p class="lede">The Alpine passes above Geneva in late summer, the coast east of Nice, the hill roads behind Marbella, an empty motorway in the middle of Germany.</p><p class="body">In those cases we fly you in, put the car at the terminal, and arrange the chauffeur for the legs where you would rather not be driving: the late dinner, the airport run at six.</p></div>
+    </div>
+  </section>
+  <section class="sec">
+    <div class="wrap two two--top">
+      <div class="stack stick"><h2 class="h-l">Availability is<br /><em>the honest constraint.</em></h2><p class="body">Executive saloons and large SUVs are widely available at almost every destination we fly to, usually at short notice. Performance and open-top cars are not: they exist in very small numbers, and in peak weeks they are committed months ahead.</p><p class="body">We would rather tell you that at the enquiry than confirm something and substitute it at the destination.</p></div>
+      <Faq items={faqs} />
+    </div>
+  </section>
+  <Closing title="Say what you want <em>to be driving.</em>" />
+</Site>

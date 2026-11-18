@@ -1,0 +1,41 @@
+---
+import Site from '../../layouts/Site.astro';
+import SplitHero from '../../components/SplitHero.astro';
+import Faq from '../../components/Faq.astro';
+import Closing from '../../components/Closing.astro';
+const points = [
+  ['At the aircraft steps', 'Cars are permitted airside at most private terminals, so the walk from the seat to the cabin is a matter of yards rather than a terminal crossing.'],
+  ['Briefed on the flight, not the clock', 'Your driver is given the tail number and the movement, so an early arrival or a slot delay moves the car rather than leaving you waiting for it.'],
+  ['Both ends of the journey', 'The arrival car is arranged at the same time as the departure one, through partners at the destination rather than an app you open on landing.'],
+  ['For the whole stay', 'A car and driver held on call for the days you are there, rather than booked leg by leg as each plan firms up.'],
+];
+const faqs = [
+  ['Is the transfer included in the charter price?', 'Not usually. It is quoted separately, alongside the flight, so you see both costs before confirming rather than finding ground transport folded into a single opaque number.'],
+  ['Can the car come to the aircraft?', 'At most private terminals, yes: vehicles are commonly permitted to the aircraft or to the terminal door. It depends on the airport and its handling agent, and we confirm it for your specific departure rather than assuming it.'],
+  ['Can you arrange this for a destination you do not fly to often?', 'Ask. Where we have an existing partner we will use them. Where we do not, we will say so rather than arrange something we cannot stand behind.'],
+  ['What happens if the flight is delayed?', 'The driver is briefed on the tail number and the movement rather than on a pickup time, so a slot delay or an early arrival moves the car. That is the practical difference between this and booking a car yourself for a nominal hour.'],
+];
+---
+<Site title="Chauffeur and private ground transport · Lipad Aviation" description="Chauffeur transfers timed to the aircraft rather than to the traffic, at both ends of the journey, arranged through licensed ground transport partners." current="/journey/" image="/images/n/door.webp">
+  <SplitHero title="The last hour<br /><em>of the journey.</em>" lede="A car at the aircraft steps at both ends, briefed on the flight rather than on a pickup time. Arranged through licensed chauffeur partners; we do not own the vehicles." img="door" alt="A chauffeur beside a dark green car outside a London townhouse" href="/enquire/?service=Chauffeur" more="Cars to drive yourself" moreHref="/vehicles/" current="/transfers/" />
+  <section class="sec">
+    <div class="wrap two two--top">
+      <div class="stack stick"><h2 class="h-l">A jet saves three hours.<br /><em>A bad transfer gives two back.</em></h2><p class="body">This is the least glamorous part of private travel, and the part that most often decides whether the aircraft was worth chartering at all.</p></div>
+      <div class="list">{points.map(([h, b], i) => (<div class="item"><span class="mono">0{i + 1}</span><h3>{h}</h3><p>{b}</p></div>))}</div>
+    </div>
+  </section>
+  <section class="plate"><img src="/images/n/arrival.webp" alt="A couple walking from a private jet to a waiting car" loading="lazy" /></section>
+  <section class="sec bone">
+    <div class="wrap two two--top">
+      <h2 class="h-l">Which airport is<br /><em>a ground question.</em></h2>
+      <div class="stack"><p class="body">Farnborough is the dedicated business-aviation field, but from east London at five o’clock Biggin Hill is frequently the shorter door-to-aircraft time. From Mayfair on a clear Sunday the calculation reverses.</p><p class="body">We weigh the drive alongside the aircraft and the handling rather than defaulting to one field, which is why the transfer is planned at the same time as the flight instead of afterwards.</p><div class="acts"><a class="link" href="/airports/">London airports, on a map</a><a class="link" href="/london/">Nearest airport by area</a></div></div>
+    </div>
+  </section>
+  <section class="sec">
+    <div class="wrap two two--top">
+      <div class="stack stick"><h2 class="h-l">If the road is the point,<br /><em>hire rather than transfer.</em></h2><p class="body">Where the drive is part of why you went, an Alpine pass or the coast road east of Nice, a car waiting at the terminal makes more sense than a driver. We arrange either, or both across the same trip.</p><a class="link" href="/vehicles/">Cars to drive</a></div>
+      <Faq items={faqs} />
+    </div>
+  </section>
+  <Closing title="Tell us the flight. <em>We hold the car.</em>" />
+</Site>

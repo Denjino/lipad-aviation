@@ -1,0 +1,47 @@
+---
+import Site from '../../layouts/Site.astro';
+import SplitHero from '../../components/SplitHero.astro';
+import Closing from '../../components/Closing.astro';
+const kinds = [
+  ['Tables and cellars', 'Restaurants that are not taking bookings, kitchens that will cook privately, and cellars that open for a small group.'],
+  ['Mountains and water', 'First tracks before the lifts turn, a guide who knows the off-piste, a berth for the week or a boat for the afternoon.'],
+  ['Sport and the paddock', 'Race weekends, finals and fixtures, with the arrival and departure windows, the difficult part, planned alongside the tickets.'],
+  ['Quiet and closed doors', 'A gallery outside opening hours, a maker’s workshop, a garden not open to the public. Arranged where it can be, declined where it cannot.'],
+];
+const trips = [
+  { t: 'A summer weekend', h: 'London to a villa above the sea', chain: ['London', 'Private terminal', 'Midsize jet', 'Ibiza', 'Chauffeur', 'Private villa'], b: 'Leave west London after lunch on Friday, clear a private terminal in minutes, and be on a terrace before the light goes. The car knows the aircraft, and the villa knows the car.' },
+  { t: 'A winter week', h: 'London to the Alps before the lifts open', chain: ['London', 'Light jet', 'Geneva', 'Helicopter', 'Alpine resort'], b: 'The road from Geneva into the mountains is the part that undoes the time the jet saved. A short helicopter leg removes it, and the skis travel with you rather than behind you.' },
+  { t: 'A working day', h: 'Three cities, home for dinner', chain: ['Farnborough', 'Super-midsize jet', 'Zurich', 'Milan', 'Chauffeur', 'London'], b: 'Two meetings and a site visit placed where they are useful rather than where a timetable allows, with the aircraft waiting between them and one person holding the whole day.' },
+];
+---
+<Site title="Private experiences · Lipad Aviation" description="The reason for the journey: private experiences arranged around your dates, from a table that is not taking bookings to a mountain before the lifts open." current="/journey/" image="/images/n/launch.webp">
+  <SplitHero title="Nobody remembers<br /><em>the aircraft.</em>" lede="They remember the table on the terrace and the mountain before the lifts turned. The flight is how you got there; this is the reason you went." img="launch" alt="A wooden launch leaving a small Riviera harbour" href="/enquire/?service=experience" more="Speak to a broker" moreHref="/contact/" current="/experiences/" />
+  <section class="sec">
+    <div class="wrap two two--top">
+      <div class="stack stick"><h2 class="h-l">The far end<br /><em>of the journey.</em></h2><p class="body">Four kinds of request, which between them cover most of what people ask for once the flight and the house are settled.</p></div>
+      <div class="list">{kinds.map(([h, b], i) => (<div class="item"><span class="mono">0{i + 1}</span><h3>{h}</h3><p>{b}</p></div>))}</div>
+    </div>
+  </section>
+  <section class="sec pine">
+    <div class="wrap two two--top"><h2 class="h-l">Timing is<br /><em>the whole difficulty.</em></h2><div class="stack"><p class="lede">First tracks mean being on the mountain before the lifts turn, which means the helicopter the previous evening rather than the morning flight.</p><p class="body">A table at nine means the car leaving the house at half past eight, which means the aircraft landing by six. When the flight, the car and the booking are arranged by three different companies, nobody owns that chain. Here, one person does.</p></div></div>
+  </section>
+  <section class="sec">
+    <div class="wrap">
+      <div class="two"><h2 class="h-l">Built around the reason,<br /><em>not the route.</em></h2><p class="lede">Three shapes we arrange often. Illustrative rather than packaged: yours would be built around your dates.</p></div>
+      <div class="list gap-l">
+        {trips.map((t) => (<div class="item trip" style="grid-template-columns:minmax(0,5fr) minmax(0,6fr);column-gap:clamp(40px,6vw,110px)"><div><span class="meta">{t.t}</span><h3 style="margin-top:6px">{t.h}</h3></div><div style="grid-column:2"><p style="grid-column:auto">{t.b}</p><div class="chain" data-chain>{t.chain.map((c) => <span>{c}</span>)}</div></div></div>))}
+      </div>
+    </div>
+  </section>
+  <section class="plate"><img src="/images/n/lunch.webp" alt="A lunch table on a terrace above Lake Geneva" loading="lazy" /></section>
+  <section class="sec bone">
+    <div class="wrap two two--top"><h2 class="h-l">Arranged where it can be.<br /><em>Declined where it cannot.</em></h2><div class="stack"><p class="body">Experiences are arranged through destination partners, venues and guides rather than provided by Lipad. What is possible depends on the place, the season and occasionally on the day of the week.</p><p class="body">So we will tell you what we can reasonably arrange, what we can try for, and what is not realistic for your dates. A concierge that says yes to everything is a concierge that will disappoint you at the destination, where it is too late to do anything about it.</p></div></div>
+  </section>
+  <Closing title="Start with the reason, <em>then the route.</em>" />
+</Site>
+<style is:global>@media (max-width:900px){.trip{grid-template-columns:1fr!important}.trip>div{grid-column:1!important}}</style>
+<script>
+  // each journey lights up stop by stop when it scrolls into view
+  const io = new IntersectionObserver((es) => es.forEach((e) => { if (!e.isIntersecting) return; io.unobserve(e.target); [...e.target.children].forEach((s, i) => setTimeout(() => s.classList.add('is-on'), 300 + i * 320)); }), { threshold: 0.6 });
+  document.querySelectorAll('[data-chain]').forEach((c) => io.observe(c));
+</script>

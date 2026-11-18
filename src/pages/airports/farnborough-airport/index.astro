@@ -1,0 +1,33 @@
+---
+import Site from '../../../layouts/Site.astro';
+import SplitHero from '../../../components/SplitHero.astro';
+import AirportMap from '../../../components/AirportMap.astro';
+import Faq from '../../../components/Faq.astro';
+import Closing from '../../../components/Closing.astro';
+const faqs = [
+  ['Is Farnborough only for business jets?', 'No. It is used for leisure charter too. It simply does not handle scheduled airline traffic, so it suits any private flight regardless of purpose.'],
+  ['How does it compare to Biggin Hill?', 'Both are dedicated private aviation airports; the better choice usually comes down to which side of London you are travelling to or from. We confirm the better option for your specific trip.'],
+];
+---
+<Site title="Private jet charter from Farnborough Airport · Lipad Aviation" description="Private jet charter from Farnborough Airport, London’s dedicated business aviation airport, and what makes it the most requested departure point." current="/private-jets/" image="/images/n/fbo.webp">
+  <SplitHero title="Farnborough,<br /><em>built for this.</em>" lede="A dedicated business aviation airport south-west of London, used almost exclusively for private and corporate flights rather than scheduled traffic." img="fbo" alt="A private aviation terminal with a sweeping curved roof" cta="Request a charter" href="/enquire/?from=Farnborough" more="All six London airports" moreHref="/airports/" cap="EGLF · 51.28°N 0.78°W" />
+  <section class="sec">
+    <div class="wrap">
+      <div class="two"><h2 class="h-l">Why travellers<br /><em>use it.</em></h2><p class="lede">A dedicated terminal means no scheduled passenger traffic to queue behind, and handling built around private flights rather than accommodating them.</p></div>
+      <div class="points points--4 gap-l">
+        <div class="point"><h3>Business travel</h3><p>The most requested departure point for corporate flights, given its proximity to west London and the M3 corridor.</p></div>
+        <div class="point"><h3>Leisure travel</h3><p>A low-fuss start to a European or long-haul leisure trip, without the scale of a commercial airport.</p></div>
+        <div class="point"><h3>Suitable aircraft</h3><p>Everything from light jets to large long-range aircraft. <a href="/private-jets/#categories">See categories</a>.</p></div>
+        <div class="point"><h3>Ground transfer</h3><p>Close to the M3, with routes into central and west London. <a href="/transfers/">See chauffeur transfers</a>.</p></div>
+      </div>
+    </div>
+  </section>
+  <section class="sec pine">
+    <div class="wrap two two--top">
+      <div class="stack stick"><h2 class="h-l">Where it sits.</h2><p class="body">Thirty-odd miles south-west of the centre in a straight line. From west London it is usually the easy choice; from the east, Biggin Hill often wins.</p><a class="link" href="/london/">Nearest airport by area</a></div>
+      <div class="rvx" data-norv><AirportMap on="EGLF" /></div>
+    </div>
+  </section>
+  <section class="sec"><div class="wrap two two--top"><h2 class="h-l stick">Common questions.</h2><Faq items={faqs} /></div></section>
+  <Closing title="Departing <em>from Farnborough?</em>" />
+</Site>

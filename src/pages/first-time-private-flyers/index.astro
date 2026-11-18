@@ -1,0 +1,70 @@
+---
+import Site from '../../layouts/Site.astro';
+import SplitHero from '../../components/SplitHero.astro';
+import Closing from '../../components/Closing.astro';
+const day = [
+  ['Arrival', 'You arrive at a private terminal, not the main building. Cars often drop directly at the door.'],
+  ['Security', 'Screening still happens, but it is done for your flight alone and takes a fraction of the time.'],
+  ['Boarding', 'The aircraft leaves when you are on board. There is no boarding call and no seat allocation.'],
+  ['The other end', 'The same in reverse: a short walk, formalities handled privately, and a car waiting if you asked for one.'],
+];
+const before = [
+  ['Passenger details', 'Names and passport details are submitted ahead of time. Nobody queues to be processed on the day.'],
+  ['Luggage', 'Baggage is limited by the aircraft’s hold, not by an allowance. Tell us what you are carrying, golf clubs, skis, instruments, camera cases, before the aircraft is chosen rather than after.'],
+  ['Children and pets', 'Both are common on charter flights. Rules vary by operator and by destination, particularly for animals crossing borders, so we confirm the specifics for your routing before booking.'],
+  ['Catering and preferences', 'Requests are made in advance and are usually simple to meet. It is worth asking for exactly what you want rather than accepting a default.'],
+];
+const ask = ['Who is operating the flight, and under which licence?', 'What is included in this price, and what is not?', 'What happens if the aircraft goes technical on the morning of the flight?', 'What are the cancellation terms, and when do they start to apply?'];
+---
+<Site title="First time flying private · Lipad Aviation" description="What actually happens on your first private flight, from enquiry to arrival, and the four questions worth asking any charter broker." current="/private-jets/" image="/images/n/family.webp">
+  <SplitHero title="Your first private flight,<br /><em>made simple.</em>" size="clamp(38px,4.3vw,70px)" lede="Most of what people expect from flying does not apply. There is no check-in hall, no gate, and very little waiting. This is what actually happens, from enquiry to arrival." img="family" alt="A family walking across the apron to a private jet" cta="Speak to a broker" href="/contact/" more="Request a charter" moreHref="/enquire/">
+    <div class="otd" data-norv>
+      <div class="otd__bars">{day.map(() => <i><b></b></i>)}</div>
+      <span class="mono" id="otdN">On the day · 01</span>
+      <h2 class="h-m" id="otdH">{day[0][0]}</h2>
+      <p id="otdP">{day[0][1]}</p>
+    </div>
+  </SplitHero>
+  <section class="sec">
+    <div class="wrap two two--top">
+      <div class="stack stick"><h2 class="h-l">Before the day.</h2><p class="body">Everything that would normally happen at an airport happens in advance instead.</p></div>
+      <div class="list">{before.map(([h, b], i) => (<div class="item"><span class="mono">0{i + 1}</span><h3>{h}</h3><p>{b}</p></div>))}</div>
+    </div>
+  </section>
+  <section class="sec bone">
+    <div class="wrap two two--top">
+      <div class="stack stick"><h2 class="h-l">On the day.</h2></div>
+      <ol class="steps">{day.map(([h, b], i) => (<li><span class="mono">0{i + 1}</span><div><h3>{h}</h3><p>{b}</p></div></li>))}</ol>
+    </div>
+  </section>
+  <section class="sec pine">
+    <div class="wrap two two--top">
+      <div class="stack stick"><h2 class="h-l">What to ask<br /><em>your broker.</em></h2><p class="body">Four questions worth asking anyone quoting you a charter, including us.</p><a class="link" href="/standards/">How we answer the first one</a></div>
+      <div class="list">{ask.map((q, i) => (<div class="item"><span class="mono">0{i + 1}</span><h3>{q}</h3></div>))}</div>
+    </div>
+  </section>
+  <Closing title="Tell us the route <em>and the day.</em>" />
+</Site>
+<style is:global>
+.otd{position:absolute;left:18px;right:18px;bottom:18px;background:rgba(11,46,36,.72);backdrop-filter:blur(14px);border-radius:3px;padding:20px 24px 22px;color:var(--on);display:flex;flex-direction:column;gap:8px;min-height:176px}
+.otd .mono{color:var(--live)}.otd p{color:var(--on-m);font-size:15.5px;max-width:34em}
+.otd h2,.otd p{transition:opacity .3s,transform .4s var(--ease)}
+.otd.is-swap h2,.otd.is-swap p{opacity:0;transform:translateY(8px)}
+.otd__bars{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:8px}
+.otd__bars i{height:2px;background:var(--on-hair);overflow:hidden}
+.otd__bars b{display:block;height:100%;background:var(--on);width:0}
+.otd__bars i.is-done b{width:100%}
+.otd__bars i.is-on b{animation:fillbar 4.2s linear forwards}
+@keyframes fillbar{to{width:100%}}
+</style>
+<script define:vars={{ day }}>
+  const box = document.querySelector('.otd'), bars = [...box.querySelectorAll('.otd__bars i')];
+  let i = 0;
+  function show(n) {
+    i = n; box.classList.add('is-swap');
+    bars.forEach((b, k) => { b.classList.toggle('is-done', k < n); b.classList.remove('is-on'); });
+    setTimeout(() => { document.getElementById('otdN').textContent = `On the day · 0${n + 1}`; document.getElementById('otdH').textContent = day[n][0]; document.getElementById('otdP').textContent = day[n][1]; box.classList.remove('is-swap'); void bars[n].offsetWidth; bars[n].classList.add('is-on'); }, 320);
+  }
+  show(0);
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) setInterval(() => { if (!document.hidden) show((i + 1) % day.length); }, 4500);
+</script>

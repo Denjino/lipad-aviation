@@ -1,8 +1,0 @@
----
-const { r, short = false } = Astro.props;
----
-<a class="route" href={`/routes/${r.slug}/`}>
-  <span class="end"><span class="code">{r.from.code}</span><span class="city">{r.from.city}</span></span>
-  <span class="track"><span class="meta data">{r.km.toLocaleString('en-GB')} km · {r.block}{short ? '' : ` · ${r.category}`}</span></span>
-  <span class="end to"><span class="code">{r.to.code}</span><span class="city">{r.to.city}</span></span>
-</a>
