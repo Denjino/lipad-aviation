@@ -10,11 +10,14 @@ export const hm = (d: Date, tz: string, sec = false) => d.toLocaleTimeString('en
 /* nav: solid once the page moves, steps aside on the way down, returns on the way up */
 const nav = $<HTMLElement>('#nav'), dock = $<HTMLElement>('.dock');
 let lastY = scrollY;
+const later = document.querySelector<HTMLElement>('[data-dock-later]');
 function onScroll() {
   const y = scrollY, down = y > lastY + 4, up = y < lastY - 4;
   nav?.classList.toggle('is-solid', y > 24);
   if (y < innerHeight * 0.6 || up) { nav?.classList.remove('is-away'); dock?.classList.remove('is-away'); }
   else if (down && !document.documentElement.classList.contains('menu-open')) { nav?.classList.add('is-away'); dock?.classList.add('is-away'); }
+  // a hero that already holds the enquiry keeps the contact bar out of its way until it has scrolled past
+  if (later && later.getBoundingClientRect().bottom > innerHeight * 0.5) dock?.classList.add('is-away');
   if (down || up) lastY = y;
 }
 addEventListener('scroll', onScroll, { passive: true }); onScroll();
