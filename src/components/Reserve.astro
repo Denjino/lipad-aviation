@@ -1,0 +1,140 @@
+---
+// Chauffeur reservation: a fixed-fare request held against the flight. Posts to the Netlify form "chauffeur".
+import { contact } from '../data/site';
+import { places } from '../data/places';
+const types = [
+  ['airport', 'Airport', 'Met at the terminal or the steps'],
+  ['hourly', 'By the hour', 'A car and driver as directed'],
+  ['occasion', 'Occasion', 'Dinner, a gala, a wedding'],
+  ['tour', 'Tour', 'London or a day out of town'],
+];
+const cities = [['London', 'Europe/London'], ['New York', 'America/New_York'], ['Paris', 'Europe/Paris'], ['Dubai', 'Asia/Dubai'], ['Hong Kong', 'Asia/Hong_Kong'], ['Singapore', 'Asia/Singapore']];
+const count = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : many}`;
+const pax = [...Array.from({ length: 7 }, (_, i) => count(i + 1, 'passenger', 'passengers')), '8 or more'];
+const bags = ['No luggage', ...Array.from({ length: 8 }, (_, i) => count(i + 1, 'case', 'cases')), '9 or more'];
+const cars = ['No preference', 'Business – Mercedes E-Class', 'First – Mercedes S-Class', 'Prestige – Mercedes-Maybach', 'SUV – Range Rover', 'Group – Mercedes V-Class', 'On request – Rolls-Royce'];
+const seats = ['None', '1 infant seat (0–12 months)', '1 child seat (1–4 years)', '1 booster seat (4–12 years)', '2 child seats', '3 or more child seats'];
+const stops = ['None', '1 extra stop', '2 extra stops', '3 or more extra stops'];
+const hours = ['3 hours', '4 hours', '5 hours', '6 hours', '8 hours', '10 hours', 'Full day (12 hours)', 'Several days'];
+const tel = contact.phone.replace(/[^\d+]/g, '');
+const list = (id: string) => (
+  `<ul class="pl" id="${id}" role="listbox" hidden>` +
+  places.map((g) => `<li class="pl__g" role="presentation">${g.group}</li>` + g.items.map((p) => `<li class="pl__o" role="option" data-v="${p.name}, ${p.area}"><b>${p.name}</b><span>${p.area}</span></li>`).join('')).join('') +
+  `</ul>`
+);
+---
+<section class="sec pine rsv" id="reserve">
+  <div class="wrap">
+    <div class="rsv__head">
+      <h2 class="h-l">Reserve <em>a chauffeur.</em></h2>
+      <p class="lede">Share the details and we reply with a fixed fare, agreed in writing before you travel. For a car today, call <a href={`tel:${tel}`}>{contact.phone}</a>.</p>
+    </div>
+    <ul class="rsv__clocks" aria-label="Local times" data-norv>
+      {cities.map(([c, tz]) => <li><span class="tag">{c === 'London' && <i class="live-dot"></i>}{c}</span><time data-clock={tz}>00:00</time></li>)}
+    </ul>
+    <form name="chauffeur" method="POST" action="/thanks/" data-netlify="true" netlify-honeypot="company-url" class="form rsv__form">
+      <input type="hidden" name="form-name" value="chauffeur" />
+      <p class="sr"><label>Leave this empty <input name="company-url" tabindex="-1" autocomplete="off" /></label></p>
+      <fieldset>
+        <legend class="sr">Type of booking</legend>
+        <div class="opts">{types.map(([v, b, s], i) => <label class="opt"><input type="radio" name="booking-type" value={b} data-k={v} checked={i === 0} /><span><b>{b}</b><small>{s}</small></span></label>)}</div>
+      </fieldset>
+      <div class="fields">
+        <div class="field"><label for="r-name">Full name</label><input id="r-name" name="name" autocomplete="name" required /></div>
+        <div class="field"><label for="r-tel">Telephone or WhatsApp</label><input id="r-tel" name="telephone" type="tel" autocomplete="tel" placeholder="+44 …" required /></div>
+        <div class="field"><label for="r-email">Email</label><input id="r-email" name="email" type="email" autocomplete="email" /></div>
+        <div class="field"><label for="r-when">Date and time</label><input id="r-when" name="date-time" type="datetime-local" required /></div>
+        <div class="field rsv__place"><label for="r-from">Collection</label><input id="r-from" name="collection" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="pl-from" autocomplete="off" placeholder="Start typing: Farnborough, The Ritz…" required /><Fragment set:html={list('pl-from')} /></div>
+        <div class="field rsv__place"><label for="r-to" id="r-to-l">Destination</label><input id="r-to" name="destination" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="pl-to" autocomplete="off" placeholder="Start typing: Claridge's, Heathrow T5…" /><Fragment set:html={list('pl-to')} /></div>
+        <div class="field" id="r-hours-f" hidden><label for="r-hours">How long</label><select id="r-hours" name="hours">{hours.map((h) => <option>{h}</option>)}</select></div>
+        <div class="field"><label for="r-flight">Flight or tail number</label><input id="r-flight" name="flight" placeholder="e.g. BA117 or G-LIPA (if flying)" /></div>
+        <div class="field"><label for="r-pax">Passengers</label><select id="r-pax" name="passengers">{pax.map((p) => <option>{p}</option>)}</select></div>
+        <div class="field"><label for="r-bags">Luggage</label><select id="r-bags" name="luggage">{bags.map((p) => <option>{p}</option>)}</select></div>
+        <div class="field"><label for="r-car">Vehicle</label><select id="r-car" name="vehicle">{cars.map((p) => <option>{p}</option>)}</select></div>
+        <div class="field"><label for="r-seats">Child seats</label><select id="r-seats" name="child-seats">{seats.map((p) => <option>{p}</option>)}</select></div>
+        <div class="field"><label for="r-stops">Extra stops</label><select id="r-stops" name="extra-stops">{stops.map((p) => <option>{p}</option>)}</select></div>
+        <div class="field full"><label for="r-notes">Anything else</label><textarea id="r-notes" name="notes" placeholder="A name board, a second car for luggage, a surprise you would like kept quiet. Optional."></textarea></div>
+      </div>
+      <div class="acts"><button class="btn" type="submit">Request a fare</button><span class="small">Nothing is booked until you confirm the fare in writing.</span></div>
+      <p class="note">Your details are shared with {contact.company} and its licensed chauffeur partners only to quote for and arrange this journey. See our <a href="/privacy/">privacy notice</a>.</p>
+    </form>
+  </div>
+</section>
+<style is:global>
+.rsv__head{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(24px,6vw,110px);align-items:end}
+.rsv__head .lede a{color:var(--on)}
+.rsv__clocks{list-style:none;margin:clamp(40px,5vw,64px) 0 clamp(44px,5vw,72px);padding:22px 0;display:grid;grid-template-columns:repeat(6,1fr);border-block:1px solid var(--on-hair)}
+.rsv__clocks li{display:flex;flex-direction:column;gap:8px;padding:0 16px}.rsv__clocks li:first-child{padding-left:0}.rsv__clocks li+li{border-left:1px solid var(--on-hair)}
+.rsv__clocks time{font:300 clamp(28px,2.8vw,40px)/1 var(--serif);font-variant-numeric:tabular-nums}
+.rsv__form{max-width:1080px}
+.rsv__form .opts{margin-bottom:8px}
+.rsv input[type=datetime-local],.rsv select{color-scheme:dark}
+.rsv__place{position:relative}
+.rsv .field[hidden]{display:none}
+.rsv .opt input:checked+span small{color:#5E6B64}
+.pl{position:absolute;z-index:20;top:100%;left:0;right:0;max-height:340px;overflow:auto;margin:6px 0 0;padding:6px 0;list-style:none;background:var(--ground);color:var(--ink);border-radius:2px;box-shadow:0 18px 40px rgba(0,0,0,.3)}
+.pl__g{padding:12px 18px 6px;font:400 12px/1 var(--mono);color:var(--accent)}
+.pine .pl__g{color:#2B8A5E}
+.pl__o{display:flex;flex-direction:column;gap:2px;padding:9px 18px;cursor:pointer}
+.pl__o b{font-weight:500;font-size:15.5px}.pl__o span{font-size:13px;color:#5E6B64}
+.pl__o[aria-selected=true],.pl__o:hover{background:var(--bone)}
+.pl__o[hidden],.pl__g[hidden]{display:none}
+@media (max-width:900px){
+  .rsv__head{grid-template-columns:1fr}
+  .rsv__clocks{grid-template-columns:repeat(3,1fr);row-gap:22px}
+  .rsv__clocks li:nth-child(3n+1){padding-left:0;border-left:0}
+  .rsv__clocks time{font-size:28px}
+}
+</style>
+<script>
+  const form = document.querySelector<HTMLFormElement>('form[name="chauffeur"]')!;
+  // booking type: hourly hire and tours ask how long rather than where to
+  const hoursF = document.getElementById('r-hours-f')!, toL = document.getElementById('r-to-l')!, to = document.getElementById('r-to') as HTMLInputElement;
+  const paint = () => {
+    const k = form.querySelector<HTMLInputElement>('input[name="booking-type"]:checked')!.dataset.k;
+    const long = k === 'hourly' || k === 'tour';
+    hoursF.hidden = !long;
+    toL.textContent = long ? 'First stop (optional)' : 'Destination';
+    to.required = !long;
+  };
+  form.addEventListener('change', (e) => { if ((e.target as HTMLInputElement).name === 'booking-type') paint(); });
+  const q = new URLSearchParams(location.search).get('type');
+  if (q) { const r = form.querySelector<HTMLInputElement>(`input[data-k="${q}"]`); if (r) r.checked = true; }
+  paint();
+
+  // place suggestions: filter as you type, arrows to move, Enter to choose; free text is always fine
+  form.querySelectorAll<HTMLInputElement>('input[role=combobox]').forEach((inp) => {
+    const box = document.getElementById(inp.getAttribute('aria-controls')!)!;
+    const opts = Array.from(box.querySelectorAll<HTMLElement>('.pl__o'));
+    let at = -1;
+    const shown = () => opts.filter((o) => !o.hidden);
+    const mark = (i: number) => {
+      const s = shown(); at = i;
+      opts.forEach((o) => o.removeAttribute('aria-selected'));
+      if (s[i]) { s[i].setAttribute('aria-selected', 'true'); s[i].scrollIntoView({ block: 'nearest' }); }
+    };
+    const open = (on: boolean) => { box.hidden = !on; inp.setAttribute('aria-expanded', String(on)); if (!on) mark(-1); };
+    const filter = () => {
+      const t = inp.value.trim().toLowerCase();
+      opts.forEach((o) => (o.hidden = !!t && !o.dataset.v!.toLowerCase().includes(t)));
+      box.querySelectorAll<HTMLElement>('.pl__g').forEach((g) => {
+        let n = g.nextElementSibling as HTMLElement | null, any = false;
+        while (n && !n.classList.contains('pl__g')) { if (!n.hidden) any = true; n = n.nextElementSibling as HTMLElement | null; }
+        g.hidden = !any;
+      });
+      open(shown().length > 0); mark(-1);
+    };
+    const pick = (o: HTMLElement) => { inp.value = o.dataset.v!; open(false); };
+    inp.addEventListener('focus', filter);
+    inp.addEventListener('input', filter);
+    inp.addEventListener('blur', () => setTimeout(() => open(false), 120));
+    inp.addEventListener('keydown', (e) => {
+      const s = shown();
+      if (e.key === 'ArrowDown') { e.preventDefault(); if (box.hidden) filter(); else mark(Math.min(at + 1, s.length - 1)); }
+      else if (e.key === 'ArrowUp') { e.preventDefault(); mark(Math.max(at - 1, 0)); }
+      else if (e.key === 'Enter' && !box.hidden && s[at]) { e.preventDefault(); pick(s[at]); }
+      else if (e.key === 'Escape') open(false);
+    });
+    opts.forEach((o) => o.addEventListener('mousedown', (e) => { e.preventDefault(); pick(o); }));
+  });
+</script>

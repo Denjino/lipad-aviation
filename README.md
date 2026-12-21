@@ -14,7 +14,7 @@ npm run build    # outputs to dist/
 
 1. In Netlify: **Add new site → Import an existing project → GitHub → `lipad-aviation`**.
 2. Build settings come from `netlify.toml` (`npm run build`, publish `dist`). Nothing else to set.
-3. Every push to `main` redeploys. Forms (`enquiry`, `membership`, `empty-legs`) appear under **Forms** in the Netlify dashboard after the first deploy; turn on email notifications there.
+3. Every push to `main` redeploys. Forms (`enquiry`, `membership`, `empty-legs`, `chauffeur`) appear under **Forms** in the Netlify dashboard after the first deploy; turn on email notifications there.
 
 The whole site carries `noindex` until the domain is live. Remove it from `src/layouts/Base.astro` at launch, and update `site` in `astro.config.mjs` once the domain (assumed `lipadaviation.com`) is secured.
 
@@ -27,6 +27,7 @@ The whole site carries `noindex` until the domain is live. Remove it from `src/l
 | Navigation and footer links | `src/data/site.ts` → `nav`, `footerNav` |
 | Routes (distance, block time, aircraft) | `src/data/site.ts` → `routes` |
 | Membership tiers and prices | `src/data/site.ts` → `tiers` |
+| Chauffeur reservation form (on `/transfers/#reserve`) | `src/components/Reserve.astro`; place suggestions in `src/data/places.ts` |
 | Chinese interface strings | `src/data/i18n.ts` |
 | Chinese homepage copy | `src/components/HomeZh.astro` (Traditional; Simplified is converted at build with OpenCC) |
 | Brand guidelines page | `src/pages/brand/index.astro` → `/brand/` |
