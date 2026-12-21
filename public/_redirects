@@ -7,3 +7,7 @@
 /request-charter/         /enquire/                     301
 /private-world/           /journey/                     301
 /next/                    /                             301
+
+# Short link for the chauffeur reservation form
+/chauffeur                /transfers/#reserve           301
+/chauffeur/               /transfers/#reserve           301

@@ -33,6 +33,7 @@ const channels = [['WhatsApp', 'Most clients in HK and SG'], ['WeChat', 'We add 
           <div class="stack stick"><h2 class="h-l">Anything beyond<br /><em>the flight?</em></h2><p class="body">Choose any that help. We arrange them as part of the same journey, held by the same person.</p></div>
           <div class="form">
             <div class="chips">{extras.map((e) => <label class="chip"><input type="checkbox" name="extras" value={e} /><span>{e}</span></label>)}</div>
+            <p class="note" id="chNote" hidden>Only need the car, with no flight? <a href="/transfers/#reserve">Reserve a chauffeur</a> for a fixed fare instead.</p>
             <div class="field"><label for="f-notes">Anything we should know</label><textarea id="f-notes" name="notes" placeholder="Luggage for a long stay, a pet, a wheelchair, dietary needs, a surprise you would like kept quiet."></textarea></div>
           </div>
         </fieldset>
@@ -90,6 +91,7 @@ const channels = [['WhatsApp', 'Most clients in HK and SG'], ['WeChat', 'We add 
     put('sPax', $('f-pax').value ? `${$('f-pax').value} ${$('f-pax').value === '1' ? 'guest' : 'guests'}` : 'To confirm', !$('f-pax').value);
     put('sExtra', ex.length ? (ex.length > 2 ? `${ex.length} other parts of the trip` : ex.join(', ')) : 'The flight only', !ex.length);
     put('sCh', ch);
+    document.getElementById('chNote')!.hidden = !ex.includes('Chauffeur in London');
     const [l, p] = labels[ch]; $('f-contact-label').textContent = l; $('f-contact').placeholder = p;
   }
   document.querySelector('form')!.addEventListener('input', paint); paint();

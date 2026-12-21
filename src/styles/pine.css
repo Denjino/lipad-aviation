@@ -363,3 +363,7 @@ html.js .sh__img img{animation:settle 2.6s var(--ease) .15s both}
   .kinds{grid-template-columns:1fr 1fr}.kind{min-height:150px;padding:20px 16px}
 }
 @media (max-width:900px){.rd__map{opacity:.5}.ph .h-p br+em,.sh .h-p br+em{display:inline}}
+
+/* laptops: seven menu links need room; below 1060px the menu button takes over */
+@media (min-width:901px) and (max-width:1180px){.nav__links{gap:16px;font-size:14.5px}.nav__lang{display:none}}
+@media (min-width:901px) and (max-width:1060px){.nav{grid-template-columns:1fr auto}.nav__links{display:none}.nav__menu{display:block}}

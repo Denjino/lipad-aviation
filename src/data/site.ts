@@ -13,6 +13,7 @@ export const nav = [
   { href: '/private-jets/', label: 'Private jets' },
   { href: '/helicopters/', label: 'Helicopters' },
   { href: '/journey/', label: 'The journey' },
+  { href: '/transfers/', label: 'Chauffeur' },
   { href: '/routes/', label: 'Routes' },
   { href: '/membership/', label: 'Membership' },
   { href: '/empty-legs/', label: 'Empty legs' },
