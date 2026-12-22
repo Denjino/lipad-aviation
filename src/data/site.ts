@@ -119,6 +119,16 @@ export const routes: Route[] = [
   { slug: 'london-to-milan', from: EGLF, to: { code: 'LIML', city: 'Milan', airport: 'Linate' }, km: 980, block: 'c. 1h 45m', category: 'Light jet', examples: 'Phenom 300, Citation CJ4', seats: '6 to 8 seats', timeChange: 'Milan is 1h ahead', title: 'London to Milan, city-centre to city-centre.', lead: 'Linate sits inside the city. Design week and fashion weeks book up well ahead.', image: 'hangar' },
 ];
 
+// Indicative UK market rates per flying hour, shown on the homepage and the private jets page.
+// Only categories with confirmed figures carry numbers; the rest say so.
+export const rates: [string, string, [number, number] | null][] = [
+  ['Light jets', '£2,200 to £3,500', [2200, 3500]],
+  ['Midsize jets', '£3,000 to £4,500', [3000, 4500]],
+  ['Super-midsize jets', '[£ to confirm]', null],
+  ['Heavy jets', '[£ to confirm]', null],
+  ['Ultra-long-range jets', '[£ to confirm]', null],
+];
+
 export const tiers = [
   {
     id: 'access',

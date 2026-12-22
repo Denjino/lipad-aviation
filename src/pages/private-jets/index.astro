@@ -4,7 +4,7 @@ import Ask from '../../components/Ask.astro';
 import RouteRows from '../../components/RouteRows.astro';
 import Faq from '../../components/Faq.astro';
 import Closing from '../../components/Closing.astro';
-import { routes } from '../../data/site';
+import { routes, rates } from '../../data/site';
 import { EGLF, GEO, dial, ticks } from '../../lib/geo';
 
 // Typical reach is the category's usual endurance at cruise, rounded. It draws the ring on the dial.
@@ -26,7 +26,6 @@ const airports = [
   ['Stansted', 'EGSS', 'North-east, with capacity for heavy and long-range aircraft and fewer constraints at unsociable hours.'],
   ['RAF Northolt', 'EGWU', 'West London, available for civil private movements under its own access arrangements.'],
 ];
-const rates = [['Light jets', '£2,200 to £3,500'], ['Midsize jets', '£3,000 to £4,500'], ['Super-midsize jets', '[£ to confirm]'], ['Heavy jets', '[£ to confirm]'], ['Ultra-long-range jets', '[£ to confirm]']];
 const faqs = [
   ['How far in advance should I book?', 'Short-notice charter is routine, and same-day departures are often possible. Notice mainly affects choice: the earlier you ask, the wider the range of aircraft and airports we can put in front of you.'],
   ['Do I charter by the seat or by the aircraft?', 'By the aircraft. The price covers the whole aeroplane and crew for that flight, whether one person travels or the cabin is full.'],

@@ -23,6 +23,9 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
 const home = lang === 'en' ? '/' : `/${lang.toLowerCase()}/`;
 const order = ['Private jets', 'Helicopters', 'Empty legs', 'Membership', 'The journey', 'Routes', 'Chauffeur'];
 const label = (l: string) => (lang === 'en' ? l : s.nav[order.indexOf(l)] ?? l);
+// Chinese visitors get the translated chauffeur page; everything else is English for now
+const href = (h: string) => (lang !== 'en' && h === '/transfers/' ? `${home}chauffeur/` : h);
+const reserve = lang === 'en' ? '/transfers/#reserve' : `${home}chauffeur/`;
 ---
 <!doctype html>
 <html lang={lang}>
@@ -49,7 +52,7 @@ const label = (l: string) => (lang === 'en' ? l : s.nav[order.indexOf(l)] ?? l);
   <header class:list={['nav', { 'nav--solid': solid }]} id="nav">
     <a class="nav__logo" href={home} aria-label="Lipad Aviation"><img src="/brand/logo/lipad-lockup-horizontal-vellum.svg" width="151" height="48" alt="Lipad Aviation" /></a>
     <nav class="nav__links" aria-label="Main">
-      {nav.map((n) => <a href={n.href} aria-current={current === n.href ? 'page' : undefined}>{label(n.label)}</a>)}
+      {nav.map((n) => <a href={href(n.href)} aria-current={current === n.href ? 'page' : undefined}>{label(n.label)}</a>)}
     </nav>
     <div class="nav__end">
       {lang !== 'en' && <a class="nav__lang" href="/" lang="en">EN</a>}
@@ -61,7 +64,7 @@ const label = (l: string) => (lang === 'en' ? l : s.nav[order.indexOf(l)] ?? l);
   </header>
   <div class="sheet" id="sheet">
     <nav aria-label="Menu">
-      {[...nav, { href: '/enquire/', label: 'Enquire' }].map((n, i) => <a href={n.href} style={`--i:${i}`}>{n.label}</a>)}
+      {[...nav, { href: '/enquire/', label: 'Enquire' }].map((n, i) => <a href={href(n.href)} style={`--i:${i}`}>{lang === 'en' ? n.label : label(n.label) === n.label && n.label === 'Enquire' ? s.request : label(n.label)}</a>)}
     </nav>
     <div class="sheet__foot">
       <a href="/contact/#whatsapp">WhatsApp</a><a href="/contact/#wechat">WeChat</a><a href="/contact/#phone">Call {contact.phone}</a>
@@ -91,7 +94,7 @@ const label = (l: string) => (lang === 'en' ? l : s.nav[order.indexOf(l)] ?? l);
   <nav class="dock" aria-label="Speak to a broker">
     {lang === 'zh-CN' ? <a href="/contact/#wechat">WeChat</a> : <a href="/contact/#whatsapp">WhatsApp</a>}
     {lang === 'zh-CN' ? <a href="/contact/#whatsapp">WhatsApp</a> : <a href="/contact/#wechat">WeChat</a>}
-    <a href="/transfers/#reserve">{s.chauffeur}</a>
+    <a href={reserve}>{s.chauffeur}</a>
   </nav>
   <script>import '../scripts/site.ts';</script>
 </body>

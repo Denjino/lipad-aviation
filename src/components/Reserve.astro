@@ -1,68 +1,99 @@
 ---
 // Chauffeur reservation: a fixed-fare request held against the flight. Posts to the Netlify form "chauffeur".
+// English, or Chinese written in Traditional (Hong Kong) and converted to Simplified at build time.
+import * as OpenCC from 'opencc-js';
 import { contact } from '../data/site';
 import { places } from '../data/places';
-const types = [
-  ['airport', 'Airport', 'Met at the terminal or the steps'],
-  ['hourly', 'By the hour', 'A car and driver as directed'],
-  ['occasion', 'Occasion', 'Dinner, a gala, a wedding'],
-  ['tour', 'Tour', 'London or a day out of town'],
-];
-const cities = [['London', 'Europe/London'], ['New York', 'America/New_York'], ['Paris', 'Europe/Paris'], ['Dubai', 'Asia/Dubai'], ['Hong Kong', 'Asia/Hong_Kong'], ['Singapore', 'Asia/Singapore']];
-const count = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : many}`;
-const pax = [...Array.from({ length: 7 }, (_, i) => count(i + 1, 'passenger', 'passengers')), '8 or more'];
-const bags = ['No luggage', ...Array.from({ length: 8 }, (_, i) => count(i + 1, 'case', 'cases')), '9 or more'];
-const cars = ['No preference', 'Business – Mercedes E-Class', 'First – Mercedes S-Class', 'Prestige – Mercedes-Maybach', 'SUV – Range Rover', 'Group – Mercedes V-Class', 'On request – Rolls-Royce'];
-const seats = ['None', '1 infant seat (0–12 months)', '1 child seat (1–4 years)', '1 booster seat (4–12 years)', '2 child seats', '3 or more child seats'];
-const stops = ['None', '1 extra stop', '2 extra stops', '3 or more extra stops'];
-const hours = ['3 hours', '4 hours', '5 hours', '6 hours', '8 hours', '10 hours', 'Full day (12 hours)', 'Several days'];
+const { lang = 'en', top = false } = Astro.props as { lang?: 'en' | 'zh-HK' | 'zh-CN'; top?: boolean };
+const conv = OpenCC.Converter({ from: 'hk', to: 'cn' });
+const EN = {
+  h: 'Reserve <em>a chauffeur.</em>', lede: 'Share the details and we reply with a fixed fare, agreed in writing before you travel. For a car today, call',
+  types: [['airport', 'Airport', 'Met at the terminal or the steps'], ['hourly', 'By the hour', 'A car and driver as directed'], ['occasion', 'Occasion', 'Dinner, a gala, a wedding'], ['tour', 'Tour', 'London or a day out of town']],
+  cities: ['London', 'New York', 'Paris', 'Dubai', 'Hong Kong', 'Singapore'], legend: 'Type of booking', times: 'Local times',
+  name: 'Full name', tel: 'Telephone or WhatsApp', email: 'Email', when: 'Date and time', from: 'Collection', to: 'Destination', first: 'First stop (optional)', long: 'How long',
+  fromPh: 'Start typing: Farnborough, Harrods, The Ritz…', toPh: "Start typing: Claridge's, the London Eye…",
+  flight: 'Flight or tail number', flightPh: 'e.g. BA117 or G-LIPA (if flying)', pax: 'Passengers', bags: 'Luggage', car: 'Vehicle', seats: 'Child seats', stops: 'Extra stops',
+  notes: 'Anything else', notesPh: 'A name board, a second car for luggage, a surprise you would like kept quiet. Optional.',
+  send: 'Request a fare', sendNote: 'Nothing is booked until you confirm the fare in writing.',
+  privacy: `Your details are shared with ${contact.company} and its licensed chauffeur partners only to quote for and arrange this journey. See our <a href="/privacy/">privacy notice</a>.`,
+  paxO: [...Array.from({ length: 7 }, (_, i) => `${i + 1} ${i ? 'passengers' : 'passenger'}`), '8 or more'],
+  bagsO: ['No luggage', ...Array.from({ length: 8 }, (_, i) => `${i + 1} ${i ? 'cases' : 'case'}`), '9 or more'],
+  carO: ['No preference', 'Business – Mercedes E-Class', 'First – Mercedes S-Class', 'Prestige – Mercedes-Maybach', 'SUV – Range Rover', 'Group – Mercedes V-Class', 'On request – Rolls-Royce'],
+  seatsO: ['None', '1 infant seat (0–12 months)', '1 child seat (1–4 years)', '1 booster seat (4–12 years)', '2 child seats', '3 or more child seats'],
+  stopsO: ['None', '1 extra stop', '2 extra stops', '3 or more extra stops'],
+  hoursO: ['3 hours', '4 hours', '5 hours', '6 hours', '8 hours', '10 hours', 'Full day (12 hours)', 'Several days'],
+  groups: {} as Record<string, string>,
+};
+const HK: typeof EN = {
+  h: '預約專車接送。', lede: '留下行程資料，我們會回覆固定車資，出發前以書面確認。如需即日用車，請致電',
+  types: [['airport', '機場接送', '於航站樓或機艙梯旁迎接'], ['hourly', '按時包車', '專車及司機隨您安排'], ['occasion', '特別場合', '晚宴、慶典、婚禮'], ['tour', '觀光遊覽', '倫敦市內或近郊一日遊']],
+  cities: ['倫敦', '紐約', '巴黎', '杜拜', '香港', '新加坡'], legend: '預約類型', times: '當地時間',
+  name: '姓名', tel: '電話或 WhatsApp', email: '電郵', when: '日期及時間', from: '上車地點', to: '目的地', first: '第一站（可不填）', long: '包車時數',
+  fromPh: '輸入搜尋：Farnborough、Harrods、The Ritz…', toPh: '輸入搜尋：Claridge’s、London Eye…',
+  flight: '航班編號或機尾編號', flightPh: '例如 CX251 或 G-LIPA（如乘搭航班）', pax: '乘客人數', bags: '行李', car: '車型', seats: '兒童座椅', stops: '中途停站',
+  notes: '其他要求', notesPh: '例如接機名牌、另派一輛車載行李，或需要保密的驚喜安排。可不填。',
+  send: '索取車資報價', sendNote: '確認書面報價前，不會作實任何預約。',
+  privacy: `您的資料只會提供予 ${contact.company} 及其持牌專車合作夥伴，用作報價及安排是次行程。詳見<a href="/privacy/">私隱聲明</a>。`,
+  paxO: [...Array.from({ length: 7 }, (_, i) => `${i + 1} 位乘客`), '8 位或以上'],
+  bagsO: ['沒有行李', ...Array.from({ length: 8 }, (_, i) => `${i + 1} 件行李`), '9 件或以上'],
+  carO: ['沒有指定', '商務 – Mercedes E-Class', '頭等 – Mercedes S-Class', '尊尚 – Mercedes-Maybach', 'SUV – Range Rover', '多人 – Mercedes V-Class', '另行安排 – Rolls-Royce'],
+  seatsO: ['不需要', '1 張嬰兒座椅（0–12 個月）', '1 張兒童座椅（1–4 歲）', '1 張增高座墊（4–12 歲）', '2 張兒童座椅', '3 張或以上兒童座椅'],
+  stopsO: ['不需要', '1 個中途站', '2 個中途站', '3 個或以上中途站'],
+  hoursO: ['3 小時', '4 小時', '5 小時', '6 小時', '8 小時', '10 小時', '全日（12 小時）', '數日'],
+  groups: { 'Private terminals': '私人飛機航站', Airports: '機場', Stations: '火車站', Hotels: '酒店', Landmarks: '地標', Shopping: '購物' },
+};
+const cv = (o: any): any => (typeof o === 'string' ? conv(o) : Array.isArray(o) ? o.map(cv) : Object.fromEntries(Object.entries(o).map(([k, v]) => [k, cv(v)])));
+const L: typeof EN = lang === 'en' ? EN : lang === 'zh-HK' ? HK : cv(HK);
+const tzs = ['Europe/London', 'America/New_York', 'Europe/Paris', 'Asia/Dubai', 'Asia/Hong_Kong', 'Asia/Singapore'];
 const tel = contact.phone.replace(/[^\d+]/g, '');
 const list = (id: string) => (
   `<ul class="pl" id="${id}" role="listbox" hidden>` +
-  places.map((g) => `<li class="pl__g" role="presentation">${g.group}</li>` + g.items.map((p) => `<li class="pl__o" role="option" data-v="${p.name}, ${p.area}"><b>${p.name}</b><span>${p.area}</span></li>`).join('')).join('') +
+  places.map((g) => `<li class="pl__g" role="presentation">${L.groups[g.group] ?? g.group}</li>` + g.items.map((p) => `<li class="pl__o" role="option" data-v="${p.name}, ${p.area}"><b>${p.name}</b><span>${p.area}</span></li>`).join('')).join('') +
   `</ul>`
 );
 ---
-<section class="sec pine rsv" id="reserve">
+<section class:list={["sec pine rsv", { "rsv--top": top }]} id="reserve">
   <div class="wrap">
     <div class="rsv__head">
-      <h2 class="h-l">Reserve <em>a chauffeur.</em></h2>
-      <p class="lede">Share the details and we reply with a fixed fare, agreed in writing before you travel. For a car today, call <a href={`tel:${tel}`}>{contact.phone}</a>.</p>
+      {top ? <h1 class="h-l" set:html={L.h} /> : <h2 class="h-l" set:html={L.h} />}
+      <p class="lede">{L.lede} <a href={`tel:${tel}`}>{contact.phone}</a>.</p>
     </div>
-    <ul class="rsv__clocks" aria-label="Local times" data-norv>
-      {cities.map(([c, tz]) => <li><span class="tag">{c === 'London' && <i class="live-dot"></i>}{c}</span><time data-clock={tz}>00:00</time></li>)}
+    <ul class="rsv__clocks" aria-label={L.times} data-norv>
+      {tzs.map((tz, i) => <li><span class="tag">{i === 0 && <i class="live-dot"></i>}{L.cities[i]}</span><time data-clock={tz}>00:00</time></li>)}
     </ul>
-    <form name="chauffeur" method="POST" action="/thanks/" data-netlify="true" netlify-honeypot="company-url" class="form rsv__form">
+    <form name="chauffeur" method="POST" action="/thanks/" data-netlify="true" netlify-honeypot="company-url" class="form rsv__form" data-to={L.to} data-first={L.first}>
+      <input type="hidden" name="language" value={lang} />
       <input type="hidden" name="form-name" value="chauffeur" />
       <p class="sr"><label>Leave this empty <input name="company-url" tabindex="-1" autocomplete="off" /></label></p>
       <fieldset>
-        <legend class="sr">Type of booking</legend>
-        <div class="opts">{types.map(([v, b, s], i) => <label class="opt"><input type="radio" name="booking-type" value={b} data-k={v} checked={i === 0} /><span><b>{b}</b><small>{s}</small></span></label>)}</div>
+        <legend class="sr">{L.legend}</legend>
+        <div class="opts">{L.types.map(([v, b, s], i) => <label class="opt"><input type="radio" name="booking-type" value={b} data-k={v} checked={i === 0} /><span><b>{b}</b><small>{s}</small></span></label>)}</div>
       </fieldset>
       <div class="fields">
-        <div class="field"><label for="r-name">Full name</label><input id="r-name" name="name" autocomplete="name" required /></div>
-        <div class="field"><label for="r-tel">Telephone or WhatsApp</label><input id="r-tel" name="telephone" type="tel" autocomplete="tel" placeholder="+44 …" required /></div>
-        <div class="field"><label for="r-email">Email</label><input id="r-email" name="email" type="email" autocomplete="email" /></div>
-        <div class="field"><label for="r-when">Date and time</label><input id="r-when" name="date-time" type="datetime-local" required /></div>
-        <div class="field rsv__place"><label for="r-from">Collection</label><input id="r-from" name="collection" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="pl-from" autocomplete="off" placeholder="Start typing: Farnborough, Harrods, The Ritz…" required /><Fragment set:html={list('pl-from')} /></div>
-        <div class="field rsv__place"><label for="r-to" id="r-to-l">Destination</label><input id="r-to" name="destination" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="pl-to" autocomplete="off" placeholder="Start typing: Claridge's, the London Eye…" /><Fragment set:html={list('pl-to')} /></div>
-        <div class="field" id="r-hours-f" hidden><label for="r-hours">How long</label><select id="r-hours" name="hours">{hours.map((h) => <option>{h}</option>)}</select></div>
-        <div class="field"><label for="r-flight">Flight or tail number</label><input id="r-flight" name="flight" placeholder="e.g. BA117 or G-LIPA (if flying)" /></div>
-        <div class="field"><label for="r-pax">Passengers</label><select id="r-pax" name="passengers">{pax.map((p) => <option>{p}</option>)}</select></div>
-        <div class="field"><label for="r-bags">Luggage</label><select id="r-bags" name="luggage">{bags.map((p) => <option>{p}</option>)}</select></div>
-        <div class="field"><label for="r-car">Vehicle</label><select id="r-car" name="vehicle">{cars.map((p) => <option>{p}</option>)}</select></div>
-        <div class="field"><label for="r-seats">Child seats</label><select id="r-seats" name="child-seats">{seats.map((p) => <option>{p}</option>)}</select></div>
-        <div class="field"><label for="r-stops">Extra stops</label><select id="r-stops" name="extra-stops">{stops.map((p) => <option>{p}</option>)}</select></div>
-        <div class="field full"><label for="r-notes">Anything else</label><textarea id="r-notes" name="notes" placeholder="A name board, a second car for luggage, a surprise you would like kept quiet. Optional."></textarea></div>
+        <div class="field"><label for="r-name">{L.name}</label><input id="r-name" name="name" autocomplete="name" required /></div>
+        <div class="field"><label for="r-tel">{L.tel}</label><input id="r-tel" name="telephone" type="tel" autocomplete="tel" placeholder="+44 …" required /></div>
+        <div class="field"><label for="r-email">{L.email}</label><input id="r-email" name="email" type="email" autocomplete="email" /></div>
+        <div class="field"><label for="r-when">{L.when}</label><input id="r-when" name="date-time" type="datetime-local" required /></div>
+        <div class="field rsv__place"><label for="r-from">{L.from}</label><input id="r-from" name="collection" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="pl-from" autocomplete="off" placeholder={L.fromPh} required /><Fragment set:html={list('pl-from')} /></div>
+        <div class="field rsv__place"><label for="r-to" id="r-to-l">{L.to}</label><input id="r-to" name="destination" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="pl-to" autocomplete="off" placeholder={L.toPh} /><Fragment set:html={list('pl-to')} /></div>
+        <div class="field" id="r-hours-f" hidden><label for="r-hours">{L.long}</label><select id="r-hours" name="hours">{L.hoursO.map((h) => <option>{h}</option>)}</select></div>
+        <div class="field"><label for="r-flight">{L.flight}</label><input id="r-flight" name="flight" placeholder={L.flightPh} /></div>
+        <div class="field"><label for="r-pax">{L.pax}</label><select id="r-pax" name="passengers">{L.paxO.map((p) => <option>{p}</option>)}</select></div>
+        <div class="field"><label for="r-bags">{L.bags}</label><select id="r-bags" name="luggage">{L.bagsO.map((p) => <option>{p}</option>)}</select></div>
+        <div class="field"><label for="r-car">{L.car}</label><select id="r-car" name="vehicle">{L.carO.map((p) => <option>{p}</option>)}</select></div>
+        <div class="field"><label for="r-seats">{L.seats}</label><select id="r-seats" name="child-seats">{L.seatsO.map((p) => <option>{p}</option>)}</select></div>
+        <div class="field"><label for="r-stops">{L.stops}</label><select id="r-stops" name="extra-stops">{L.stopsO.map((p) => <option>{p}</option>)}</select></div>
+        <div class="field full"><label for="r-notes">{L.notes}</label><textarea id="r-notes" name="notes" placeholder={L.notesPh}></textarea></div>
       </div>
-      <div class="acts"><button class="btn" type="submit">Request a fare</button><span class="small">Nothing is booked until you confirm the fare in writing.</span></div>
-      <p class="note">Your details are shared with {contact.company} and its licensed chauffeur partners only to quote for and arrange this journey. See our <a href="/privacy/">privacy notice</a>.</p>
+      <div class="acts"><button class="btn" type="submit">{L.send}</button><span class="small">{L.sendNote}</span></div>
+      <p class="note" set:html={L.privacy} />
     </form>
   </div>
 </section>
 <style is:global>
 .rsv__head{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(24px,6vw,110px);align-items:end}
 .rsv__head .lede a{color:var(--on)}
+.rsv--top{padding-top:calc(var(--nav) + clamp(48px,7vw,104px))}
 .rsv__clocks{list-style:none;margin:clamp(40px,5vw,64px) 0 clamp(44px,5vw,72px);padding:22px 0;display:grid;grid-template-columns:repeat(6,1fr);border-block:1px solid var(--on-hair)}
 .rsv__clocks li{display:flex;flex-direction:column;gap:8px;padding:0 16px}.rsv__clocks li:first-child{padding-left:0}.rsv__clocks li+li{border-left:1px solid var(--on-hair)}
 .rsv__clocks time{font:300 clamp(28px,2.8vw,40px)/1 var(--serif);font-variant-numeric:tabular-nums}
@@ -94,7 +125,7 @@ const list = (id: string) => (
     const k = form.querySelector<HTMLInputElement>('input[name="booking-type"]:checked')!.dataset.k;
     const long = k === 'hourly' || k === 'tour';
     hoursF.hidden = !long;
-    toL.textContent = long ? 'First stop (optional)' : 'Destination';
+    toL.textContent = (long ? form.dataset.first : form.dataset.to)!;
     to.required = !long;
   };
   form.addEventListener('change', (e) => { if ((e.target as HTMLInputElement).name === 'booking-type') paint(); });

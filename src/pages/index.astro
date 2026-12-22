@@ -2,7 +2,7 @@
 import Site from '../layouts/Site.astro';
 import Ask from '../components/Ask.astro';
 import Closing from '../components/Closing.astro';
-import { routes, tiers } from '../data/site';
+import { routes, tiers, rates } from '../data/site';
 import { EGLF, GEO, chart, mins, tidy, ticks } from '../lib/geo';
 
 const W = 1200, H = 440;
@@ -23,6 +23,13 @@ const day = [
   { t: '11:55', n: 'At the steps', d: 'The closest field, not the biggest, with the car at the aircraft.', img: 'arrival', alt: 'A couple walking from a private jet to a waiting car' },
   { t: '13:00', n: 'The reason you came', d: 'Lunch on the terrace, keys already held. This was the point.', img: 'lunch', alt: 'A lunch table on a terrace above Lake Geneva' },
 ];
+// Guide prices: flying time one way at the indicative hourly rate for the route's lighter category
+const light = rates[0][2]!, mid = rates[1][2]!, r50 = (n: number) => Math.round(n / 50) * 50, gbp = (n: number) => '£' + r50(n).toLocaleString('en-GB');
+const guide = ['london-to-paris', 'london-to-geneva', 'london-to-milan', 'london-to-nice', 'london-to-ibiza'].map((s) => {
+  const r = routes.find((x) => x.slug === s)!, h = mins(r.block) / 60, rate = /^(Very light|Light)/.test(r.category) ? light : mid;
+  return { slug: s, city: r.to.city, block: tidy(r.block), cat: r.category, lo: gbp(h * rate[0]), hi: gbp(h * rate[1]) };
+});
+const tabs = [['Private jet', '/private-jets/', true], ['Helicopter', '/enquire/?service=Helicopter', false], ['Chauffeur', '/transfers/#reserve', false], ['Hotel', '/enquire/?service=Hotel', false]] as const;
 const examples = ['London to Geneva, Friday morning, four of us', 'Nice next Thursday for two, back Sunday', 'Hong Kong on 12 December, six guests', 'Farnborough to Ibiza tomorrow evening, eight of us'];
 ---
 <Site title="Lipad Aviation · Private jet charter and travel, London" description="Lipad arranges the aircraft, and everything on either side of it. Independent private jet and helicopter charter from London, with membership and empty legs.">
@@ -32,6 +39,7 @@ const examples = ['London to Geneva, Friday morning, four of us', 'Nice next Thu
     <div class="hero__stage is-side" id="stage"><i class="hero__vh" aria-hidden="true"></i>
       <div class="hero__copy" id="heroCopy">
         <h1 class="h-xl">Tell us where<br />you want to <em>be.</em></h1>
+        <nav class="tabs" aria-label="What to arrange">{tabs.map(([l, h, on]) => <a href={h} aria-current={on ? 'true' : undefined}>{l}</a>)}</nav>
         <Ask examples={examples} demo />
       </div>
       <div class="hero__sky" id="sky" aria-hidden="true"><img src="/images/n/sky.webp" alt="" fetchpriority="high" /></div>
@@ -125,6 +133,21 @@ const examples = ['London to Geneva, Friday morning, four of us', 'Nice next Thu
     </div>
   </section>
 
+  <!-- Guide prices, before anyone asks -->
+  <section class="sec bone" id="prices">
+    <div class="wrap two two--top">
+      <div class="stack stick"><h2 class="h-l">What it costs,<br /><em>before you ask.</em></h2><p class="lede" style="max-width:24em">Most charter sites make you enquire to see a number. Here is the guide, worked from what the market charges per flying hour.</p><a class="link" href="/private-jets/#cost">How charter is priced</a></div>
+      <div>
+        <div class="gp">
+          {guide.map((g) => <a class="gp__r" href={`/routes/${g.slug}/`}><span class="gp__c">London to {g.city}</span><span class="mono gp__b">{g.block} · {g.cat.toLowerCase()}</span><span class="gp__p">{g.lo} to {g.hi}</span></a>)}
+          <a class="gp__r" href="/transfers/#reserve"><span class="gp__c">Chauffeur in London</span><span class="mono gp__b">Airports, hotels, by the hour</span><span class="gp__p">Fixed fare, in writing</span></a>
+          <a class="gp__r" href="/membership/"><span class="gp__c">Membership</span><span class="mono gp__b">Empty legs first, preferences on file</span><span class="gp__p">From {tiers[0].price} a year</span></a>
+        </div>
+        <p class="note" style="padding-top:16px">Guide for the flying time one way, at indicative UK rates of {rates[0][1]} (light) and {rates[1][1]} (midsize) per hour. Positioning, airport fees, catering and VAT can add to it; your quote names the aircraft, the operator and every inclusion.</p>
+      </div>
+    </div>
+  </section>
+
   <!-- 5. Three ways to fly -->
   <section class="sec bone">
     <div class="wrap two two--top">
@@ -181,10 +204,41 @@ const examples = ['London to Geneva, Friday morning, four of us', 'Nice next Thu
     </div>
   </section>
 
+  <!-- Empty legs by email -->
+  <section class="sec pine" id="alerts">
+    <div class="wrap two">
+      <h2 class="h-l">Empty legs,<br /><em>in your inbox.</em></h2>
+      <form name="alerts" method="POST" action="/thanks/" data-netlify="true" netlify-honeypot="company-url" class="form alerts">
+        <input type="hidden" name="form-name" value="alerts" />
+        <p class="sr"><label>Leave this empty <input name="company-url" tabindex="-1" autocomplete="off" /></label></p>
+        <p class="lede">Repositioning flights from and to London, sent when good ones come up. Nothing you did not ask for, and one click to stop.</p>
+        <div class="alerts__row">
+          <div class="field"><label for="al-email">Email</label><input id="al-email" name="email" type="email" autocomplete="email" required /></div>
+          <div class="field"><label for="al-routes">Routes you fly (optional)</label><input id="al-routes" name="routes" placeholder="Geneva, Nice, Dubai…" /></div>
+        </div>
+        <div class="acts"><button class="btn btn--chalk" type="submit">Send me empty legs</button></div>
+      </form>
+    </div>
+  </section>
+
   <Closing />
 </Site>
 
 <style is:global>
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:calc(-1 * clamp(10px,2vh,24px))}
+.tabs a{padding:8px 14px;border-radius:2px;font-size:14.5px;color:var(--on-m);box-shadow:inset 0 0 0 1px var(--on-hair);text-decoration:none;transition:background .3s,color .3s}
+.tabs a:hover{color:var(--on)}
+.tabs a[aria-current]{background:var(--on);color:var(--pine);box-shadow:none}
+.is-stack .tabs{justify-content:center}
+.gp{border-top:1px solid var(--hair)}
+.gp__r{display:grid;grid-template-columns:1.3fr 1.4fr 1fr;gap:6px 20px;align-items:baseline;padding:18px 0;border-bottom:1px solid var(--hair);text-decoration:none;transition:padding .4s var(--ease)}
+.gp__r:hover{padding-left:10px}
+.gp__c{font:300 clamp(22px,2vw,28px)/1.15 var(--serif)}
+.gp__b{color:var(--muted)}
+.gp__p{text-align:right;font-weight:500}
+.alerts .lede{margin-bottom:8px}
+.alerts__row{display:grid;grid-template-columns:1fr 1fr;gap:0 32px}
+@media (max-width:900px){.gp__r{grid-template-columns:1fr auto}.gp__b{grid-column:1/-1;grid-row:2}.alerts__row{grid-template-columns:1fr}.tabs a{font-size:13.5px;padding:7px 11px}}
 /* hero */
 .hero{background:var(--pine);color:var(--on);height:230vh;position:relative;--hair:var(--on-hair);--muted:var(--on-m)}
 .hero__vh{position:absolute;top:0;left:0;width:0;height:100vh;height:100svh;visibility:hidden;pointer-events:none}
