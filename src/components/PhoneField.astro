@@ -1,0 +1,38 @@
+---
+// A phone number with a country code drop-down. Netlify receives `<name>-code` (e.g. "+44 United Kingdom") and `<name>`.
+// The drop-down is the real <select>, laid invisibly over a short "🇬🇧 +44" so the box stays narrow.
+import { top, rest } from '../data/dialling';
+const { id, name = 'telephone', label, required = false, lang = 'en', full = false, cls = '' } = Astro.props as {
+  id: string; name?: string; label: string; required?: boolean; lang?: 'en' | 'zh-HK' | 'zh-CN'; full?: boolean; cls?: string;
+};
+const pick = lang === 'zh-HK' ? 'Hong Kong' : lang === 'zh-CN' ? 'China' : 'United Kingdom';
+const def = top.find((d) => d[2] === pick)!;
+const opt = (d: (typeof top)[number]) => `<option value="${d[1]} ${d[2]}" data-s="${d[0]} ${d[1]}"${d === def ? ' selected' : ''}>${d[0]} ${d[2]} ${d[1]}</option>`;
+const options = top.map(opt).join('') + `<option disabled>──────────</option>` + rest.map(opt).join('');
+---
+<div class:list={['field', 'tel', cls, { full }]}>
+  <label for={id} id={`${id}-l`}>{label}</label>
+  <div class="tel__row">
+    <span class="tel__cc"><span class="tel__show" aria-hidden="true" style="display:inline-block">{def[0]} {def[1]}</span><select id={`${id}-cc`} name={`${name}-code`} aria-label="Country code"><Fragment set:html={options} /></select></span>
+    <input id={id} name={name} type="tel" inputmode="tel" autocomplete="tel-national" placeholder="7700 900123" required={required} />
+  </div>
+</div>
+<style is:global>
+.tel__row{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:end}
+.tel__cc{position:relative;display:block;overflow:hidden;width:5.4em;box-sizing:border-box;border-bottom:1px solid var(--hair);padding:8px 22px 11px 0;font:300 21px/1.3 var(--serif);white-space:nowrap;background:linear-gradient(45deg,transparent 50%,currentColor 50%) calc(100% - 9px) 55%/5px 5px no-repeat,linear-gradient(-45deg,transparent 50%,currentColor 50%) calc(100% - 4px) 55%/5px 5px no-repeat}
+.tel__cc[hidden]{display:none}
+.tel__cc:focus-within{border-color:currentColor}
+.field .tel__cc select{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer;padding:0;border:0}
+.tel__row input{min-width:0}
+.tel select option{color:#0E2A21}
+</style>
+<script>
+  document.querySelectorAll<HTMLSelectElement>('.tel__cc select').forEach((s) => {
+    const show = s.previousElementSibling as HTMLElement;
+    const box = s.parentElement as HTMLElement;
+    // the box is sized from the short label, never from the long country names inside the drop-down
+    const paint = () => { show.textContent = s.selectedOptions[0]?.dataset.s ?? ''; box.style.width = show.offsetWidth + 26 + 'px'; };
+    s.addEventListener('change', paint);
+    paint();
+  });
+</script>

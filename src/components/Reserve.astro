@@ -1,4 +1,5 @@
 ---
+import PhoneField from './PhoneField.astro';
 import NameFields from './NameFields.astro';
 // Chauffeur reservation: a fixed-fare request held against the flight. Posts to the Netlify form "chauffeur".
 // English, or Chinese written in Traditional (Hong Kong) and converted to Simplified at build time.
@@ -72,7 +73,7 @@ const list = (id: string) => (
       </fieldset>
       <div class="fields">
         <NameFields id="r" lang={lang} />
-        <div class="field"><label for="r-tel">{L.tel}</label><input id="r-tel" name="telephone" type="tel" autocomplete="tel" placeholder="+44 …" required /></div>
+        <PhoneField id="r-tel" label={L.tel} lang={lang} required />
         <div class="field"><label for="r-email">{L.email}</label><input id="r-email" name="email" type="email" autocomplete="email" /></div>
         <div class="field"><label for="r-when">{L.when}</label><input id="r-when" name="date-time" type="datetime-local" required /></div>
         <div class="field rsv__place"><label for="r-from">{L.from}</label><input id="r-from" name="collection" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="pl-from" autocomplete="off" placeholder={L.fromPh} required /><Fragment set:html={list('pl-from')} /></div>

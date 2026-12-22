@@ -1,4 +1,5 @@
 ---
+import PhoneField from './PhoneField.astro';
 // Hotel request: the stay, the room and anything to arrange around it. Posts to the Netlify form "hotel".
 import NameFields from './NameFields.astro';
 import { hotels } from '../data/hotels';
@@ -35,7 +36,7 @@ const list = `<ul class="pl" id="pl-hotel" role="listbox" hidden>` + hotels.map(
         <div class="field full"><label for="h-budget">Budget</label><select id="h-budget" name="budget">{budgets.map((o) => <option>{o}</option>)}</select></div>
         <fieldset class="field full"><legend class="legend">Also arrange</legend><div class="chips">{extras.map((e) => <label class="chip"><input type="checkbox" name="also-arrange" value={e} /><span>{e}</span></label>)}</div></fieldset>
         <NameFields id="h" />
-        <div class="field"><label for="h-tel">Telephone or WhatsApp</label><input id="h-tel" name="telephone" type="tel" autocomplete="tel" placeholder="+44 …" required /></div>
+        <PhoneField id="h-tel" label="Telephone or WhatsApp" required />
         <div class="field"><label for="h-email">Email</label><input id="h-email" name="email" type="email" autocomplete="email" /></div>
         <div class="field full"><label for="h-notes">Anything else</label><textarea id="h-notes" name="notes" placeholder="A view, a floor, early check-in after a night flight, allergies, a surprise you would like kept quiet. Optional."></textarea></div>
       </div>
