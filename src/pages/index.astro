@@ -1,4 +1,5 @@
 ---
+import NameFields from '../components/NameFields.astro';
 import Site from '../layouts/Site.astro';
 import Ask from '../components/Ask.astro';
 import Closing from '../components/Closing.astro';
@@ -29,7 +30,7 @@ const guide = ['london-to-paris', 'london-to-geneva', 'london-to-milan', 'london
   const r = routes.find((x) => x.slug === s)!, h = mins(r.block) / 60, rate = /^(Very light|Light)/.test(r.category) ? light : mid;
   return { slug: s, city: r.to.city, block: tidy(r.block), cat: r.category, lo: gbp(h * rate[0]), hi: gbp(h * rate[1]) };
 });
-const tabs = [['Private jet', '/private-jets/', true], ['Helicopter', '/enquire/?service=Helicopter', false], ['Chauffeur', '/transfers/#reserve', false], ['Hotel', '/enquire/?service=Hotel', false]] as const;
+const tabs = [['Private jet', '/private-jets/', true], ['Helicopter', '/enquire/?service=Helicopter', false], ['Chauffeur', '/transfers/#reserve', false], ['Hotel', '/hotels/#book', false]] as const;
 const examples = ['London to Geneva, Friday morning, four of us', 'Nice next Thursday for two, back Sunday', 'Hong Kong on 12 December, six guests', 'Farnborough to Ibiza tomorrow evening, eight of us'];
 ---
 <Site title="Lipad Aviation · Private jet charter and travel, London" description="Lipad arranges the aircraft, and everything on either side of it. Independent private jet and helicopter charter from London, with membership and empty legs.">
@@ -213,6 +214,7 @@ const examples = ['London to Geneva, Friday morning, four of us', 'Nice next Thu
         <p class="sr"><label>Leave this empty <input name="company-url" tabindex="-1" autocomplete="off" /></label></p>
         <p class="lede">Repositioning flights from and to London, sent when good ones come up. Nothing you did not ask for, and one click to stop.</p>
         <div class="alerts__row">
+          <NameFields id="al" />
           <div class="field"><label for="al-email">Email</label><input id="al-email" name="email" type="email" autocomplete="email" required /></div>
           <div class="field"><label for="al-routes">Routes you fly (optional)</label><input id="al-routes" name="routes" placeholder="Geneva, Nice, Dubai…" /></div>
         </div>

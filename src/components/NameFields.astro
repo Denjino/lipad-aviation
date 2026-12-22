@@ -1,0 +1,19 @@
+---
+// Title, first name and surname, used by every form. Sits inside a `.fields` grid and spans its full width.
+// Netlify receives them as `title`, `first-name` and `surname`.
+const { id = 'n', lang = 'en' } = Astro.props as { id?: string; lang?: 'en' | 'zh-HK' | 'zh-CN' };
+const zh = lang !== 'en', cn = lang === 'zh-CN';
+const L = zh
+  ? { title: '稱謂', pick: '請選擇', first: '名字', last: '姓氏', opts: cn ? ['先生', '太太', '女士', '小姐', '博士', '教授', '爵士'] : ['先生', '太太', '女士', '小姐', '博士', '教授', '爵士'] }
+  : { title: 'Title', pick: 'Choose', first: 'First name', last: 'Surname', opts: ['Mr', 'Mrs', 'Ms', 'Miss', 'Mx', 'Dr', 'Prof', 'Sir', 'Dame', 'Lord', 'Lady'] };
+---
+<div class="field full names">
+  <div class="field"><label for={`${id}-title`}>{L.title}</label><select id={`${id}-title`} name="title" autocomplete="honorific-prefix" required><option value="" disabled selected>{L.pick}</option>{L.opts.map((o) => <option>{o}</option>)}</select></div>
+  <div class="field"><label for={`${id}-first`}>{L.first}</label><input id={`${id}-first`} name="first-name" autocomplete="given-name" required /></div>
+  <div class="field"><label for={`${id}-last`}>{L.last}</label><input id={`${id}-last`} name="surname" autocomplete="family-name" required /></div>
+</div>
+<style is:global>
+.field.names{display:grid;grid-template-columns:minmax(96px,.55fr) 1fr 1fr;gap:26px 28px}
+.names select:invalid{color:var(--muted)}
+@media (max-width:600px){.field.names{grid-template-columns:minmax(92px,.6fr) 1fr}.names>.field:last-child{grid-column:1/-1}}
+</style>

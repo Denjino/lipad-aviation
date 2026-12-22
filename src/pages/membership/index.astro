@@ -1,4 +1,5 @@
 ---
+import NameFields from '../../components/NameFields.astro';
 import Site from '../../layouts/Site.astro';
 import Faq from '../../components/Faq.astro';
 import { tiers } from '../../data/site';
@@ -115,7 +116,7 @@ const faqs = [
           </div>
         </fieldset>
         <div class="fields">
-          <div class="field"><label for="m-name">Name</label><input id="m-name" name="name" required autocomplete="name" placeholder="As you would like to be addressed" /></div>
+          <NameFields id="m" />
           <div class="field"><label for="m-contact">Email or phone</label><input id="m-contact" name="contact" required placeholder="Where to reach you" /></div>
           <div class="field"><label for="m-routes">Routes you fly most</label><input id="m-routes" name="routes" placeholder="London to Geneva, Nice" /></div>
           <div class="field"><label for="m-freq">Flights a year</label><select id="m-freq" name="frequency"><option>1 to 3</option><option>4 to 10</option><option>More than 10</option></select></div>

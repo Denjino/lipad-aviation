@@ -1,4 +1,5 @@
 ---
+import NameFields from '../../components/NameFields.astro';
 import Site from '../../layouts/Site.astro';
 const extras = ['Chauffeur in London', 'Car on arrival', 'Helicopter transfer', 'Hotel', 'Villa or residence', 'A car to drive', 'An experience'];
 const channels = [['WhatsApp', 'Most clients in HK and SG'], ['WeChat', 'We add your WeChat ID'], ['Phone', 'A broker calls you'], ['Email', 'A written shortlist']];
@@ -53,7 +54,7 @@ const channels = [['WhatsApp', 'Most clients in HK and SG'], ['WeChat', 'We add 
           <div class="stack stick"><h2 class="h-l">Who are we<br /><em>speaking to?</em></h2></div>
           <div class="form">
             <div class="fields">
-              <div class="field"><label for="f-name">Name</label><input id="f-name" name="name" required autocomplete="name" placeholder="As you would like to be addressed" /></div>
+              <NameFields id="f" />
               <div class="field"><label for="f-contact" id="f-contact-label">WhatsApp number</label><input id="f-contact" name="contact" required placeholder="+44 …" /></div>
               <div class="field full"><label for="f-member">Membership</label><select id="f-member" name="membership"><option>Not a member</option><option>Access</option><option>Priority</option><option>Patron</option><option>Interested in membership</option></select></div>
             </div>

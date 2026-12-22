@@ -1,0 +1,65 @@
+---
+// Hotel request: the stay, the room and anything to arrange around it. Posts to the Netlify form "hotel".
+import NameFields from './NameFields.astro';
+import { hotels } from '../data/hotels';
+const n = (k: number, one: string, many: string) => `${k} ${k === 1 ? one : many}`;
+const adults = [...Array.from({ length: 7 }, (_, i) => n(i + 1, 'adult', 'adults')), '8 or more'];
+const kids = ['No children', ...Array.from({ length: 3 }, (_, i) => n(i + 1, 'child', 'children')), '4 or more'];
+const rooms = [...Array.from({ length: 4 }, (_, i) => n(i + 1, 'room', 'rooms')), '5 or more', 'Whole floor or buyout'];
+const types = ['No preference', 'Room', 'Junior suite', 'Suite', 'Signature or penthouse suite', 'Connecting rooms', 'Villa or residence'];
+const beds = ['No preference', 'King', 'Twin'];
+const occasions = ['None', 'Birthday', 'Anniversary', 'Honeymoon', 'Proposal', 'Business'];
+const budgets = ['Flexible', 'Up to £1,000 a night', '£1,000 to £2,500 a night', '£2,500 to £5,000 a night', 'Over £5,000 a night'];
+const extras = ['Private jet', 'Chauffeur from the airport', 'Helicopter transfer', 'Restaurant reservations', 'An experience'];
+const list = `<ul class="pl" id="pl-hotel" role="listbox" hidden>` + hotels.map((g) => `<li class="pl__g" role="presentation">${g.group}</li>` + g.items.map((h) => `<li class="pl__o" role="option" data-v="${h.name}, ${h.area}"><b>${h.name}</b><span>${h.area}</span></li>`).join('')).join('') + `</ul>`;
+---
+<section class="sec pine" id="book">
+  <div class="wrap">
+    <div class="rsv__head">
+      <h2 class="h-l">Request <em>a stay.</em></h2>
+      <p class="lede">Name the hotel, or describe the kind of place. We come back with availability, the room and the rate, and hold nothing until you confirm.</p>
+    </div>
+    <form name="hotel" method="POST" action="/thanks/" data-netlify="true" netlify-honeypot="company-url" class="form htl">
+      <input type="hidden" name="form-name" value="hotel" />
+      <p class="sr"><label>Leave this empty <input name="company-url" tabindex="-1" autocomplete="off" /></label></p>
+      <div class="fields">
+        <div class="field full"><label for="h-hotel">Hotel or destination</label><input id="h-hotel" name="hotel" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="pl-hotel" autocomplete="off" placeholder="Start typing: Claridge's, Gstaad, Hôtel du Cap…" required /><Fragment set:html={list} /></div>
+        <div class="field"><label for="h-in">Check in</label><input id="h-in" name="check-in" type="date" required /></div>
+        <div class="field"><label for="h-out">Check out</label><input id="h-out" name="check-out" type="date" required /></div>
+        <div class="field"><label for="h-adults">Adults</label><select id="h-adults" name="adults">{adults.map((o, i) => <option selected={i === 1}>{o}</option>)}</select></div>
+        <div class="field"><label for="h-kids">Children</label><select id="h-kids" name="children">{kids.map((o) => <option>{o}</option>)}</select></div>
+        <div class="field"><label for="h-rooms">Rooms</label><select id="h-rooms" name="rooms">{rooms.map((o) => <option>{o}</option>)}</select></div>
+        <div class="field"><label for="h-type">Room type</label><select id="h-type" name="room-type">{types.map((o) => <option>{o}</option>)}</select></div>
+        <div class="field"><label for="h-bed">Beds</label><select id="h-bed" name="beds">{beds.map((o) => <option>{o}</option>)}</select></div>
+        <div class="field"><label for="h-occ">Occasion</label><select id="h-occ" name="occasion">{occasions.map((o) => <option>{o}</option>)}</select></div>
+        <div class="field full"><label for="h-budget">Budget</label><select id="h-budget" name="budget">{budgets.map((o) => <option>{o}</option>)}</select></div>
+        <fieldset class="field full"><legend class="legend">Also arrange</legend><div class="chips">{extras.map((e) => <label class="chip"><input type="checkbox" name="also-arrange" value={e} /><span>{e}</span></label>)}</div></fieldset>
+        <NameFields id="h" />
+        <div class="field"><label for="h-tel">Telephone or WhatsApp</label><input id="h-tel" name="telephone" type="tel" autocomplete="tel" placeholder="+44 …" required /></div>
+        <div class="field"><label for="h-email">Email</label><input id="h-email" name="email" type="email" autocomplete="email" /></div>
+        <div class="field full"><label for="h-notes">Anything else</label><textarea id="h-notes" name="notes" placeholder="A view, a floor, early check-in after a night flight, allergies, a surprise you would like kept quiet. Optional."></textarea></div>
+      </div>
+      <div class="acts"><button class="btn" type="submit">Request availability</button><span class="small">Nothing is booked until you confirm in writing.</span></div>
+    </form>
+  </div>
+</section>
+<style is:global>
+.htl{max-width:1080px;margin-top:clamp(40px,5vw,64px)}
+.htl input[type=date],.htl select{color-scheme:dark}
+.htl fieldset.field{border:0;padding:0;margin:0}
+.htl .chips{margin-top:8px}
+</style>
+<script>
+  import { suggest } from '../scripts/suggest';
+  const form = document.querySelector<HTMLFormElement>('form[name="hotel"]')!;
+  suggest(form);
+  const $ = (id: string) => document.getElementById(id) as HTMLInputElement;
+  // check-out can never be before check-in, and defaults to the next day
+  const tomorrow = (d: string) => { const x = new Date(d + 'T12:00'); x.setDate(x.getDate() + 1); return x.toISOString().slice(0, 10); };
+  $('h-in').min = new Date().toISOString().slice(0, 10);
+  $('h-in').addEventListener('change', () => { const v = $('h-in').value; if (!v) return; $('h-out').min = tomorrow(v); if (!$('h-out').value || $('h-out').value <= v) $('h-out').value = tomorrow(v); });
+  // arriving from a link: ?hotel= names the hotel, ?collection= the kind of place
+  const q = new URLSearchParams(location.search);
+  if (q.get('hotel')) $('h-hotel').value = q.get('hotel')!;
+  if (q.get('collection')) $('h-notes').value = `Interested in: ${q.get('collection')}. `;
+</script>
