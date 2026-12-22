@@ -14,7 +14,7 @@ npm run build    # outputs to dist/
 
 1. In Netlify: **Add new site → Import an existing project → GitHub → `lipad-aviation`**.
 2. Build settings come from `netlify.toml` (`npm run build`, publish `dist`). Nothing else to set.
-3. Every push to `main` redeploys. Forms (`enquiry`, `membership`, `empty-legs`, `chauffeur`, `hotel`, `alerts`) appear under **Forms** in the Netlify dashboard after the first deploy; turn on email notifications there.
+3. Every push to `main` redeploys. Forms (`enquiry`, `membership`, `empty-legs`, `chauffeur`, `hotel`, `car-hire`, `alerts`) appear under **Forms** in the Netlify dashboard after the first deploy; turn on email notifications there.
 
 The whole site carries `noindex` until the domain is live. Remove it from `src/layouts/Base.astro` at launch, and update `site` in `astro.config.mjs` once the domain (assumed `lipadaviation.com`) is secured.
 
@@ -29,6 +29,8 @@ The whole site carries `noindex` until the domain is live. Remove it from `src/l
 | Membership tiers and prices | `src/data/site.ts` → `tiers` |
 | Chauffeur reservation form (on `/transfers/#reserve`, Chinese at `/zh-hk/chauffeur/`, `/zh-cn/chauffeur/`) | `src/components/Reserve.astro`; place suggestions in `src/data/places.ts` |
 | Hotel request form (on `/hotels/#book`) | `src/components/HotelBook.astro`; hotel suggestions in `src/data/hotels.ts` |
+| Car request form (on `/vehicles/#book`) | `src/components/CarBook.astro`; car suggestions in `src/data/cars.ts` |
+| Phone numbers with country code | `src/components/PhoneField.astro`; codes in `src/data/dialling.ts` |
 | Title, first name and surname on every form | `src/components/NameFields.astro` |
 | Chinese interface strings | `src/data/i18n.ts` |
 | Chinese homepage copy | `src/components/HomeZh.astro` (Traditional; Simplified is converted at build with OpenCC) |

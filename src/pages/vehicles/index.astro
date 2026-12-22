@@ -3,6 +3,7 @@ import Site from '../../layouts/Site.astro';
 import SplitHero from '../../components/SplitHero.astro';
 import Faq from '../../components/Faq.astro';
 import Closing from '../../components/Closing.astro';
+import CarBook from '../../components/CarBook.astro';
 const kinds = [
   ['Executive saloons', 'The default for city arrivals and business travel: quiet, discreet, and unremarkable in the right way.'],
   ['Large SUVs and estates', 'For families, luggage, skis and dogs, or where the last stretch of road is not tarmac.'],
@@ -17,7 +18,8 @@ const faqs = [
 ];
 ---
 <Site title="Luxury and performance car hire · Lipad Aviation" description="Luxury and performance cars arranged at the destination, from a saloon waiting at the aircraft steps to a weekend behind something rarer." current="/journey/" image="/images/n/cars.webp">
-  <SplitHero title="Something waiting<br /><em>when you land.</em>" lede="A car at the aircraft steps, or something rarer for the days you are there. Arranged alongside the flight, by the people who know when it lands." img="cars" alt="Two dark green cars on a gravel forecourt" href="/enquire/?service=car" more="Chauffeur transfers" moreHref="/transfers/" current="/vehicles/" />
+  <SplitHero title="Something waiting<br /><em>when you land.</em>" lede="A car at the aircraft steps, or something rarer for the days you are there. Arranged alongside the flight, by the people who know when it lands." img="cars" alt="Two dark green cars on a gravel forecourt" cta="Request a car" href="#book" more="Chauffeur transfers" moreHref="/transfers/" current="/vehicles/" />
+  <CarBook />
   <section class="sec">
     <div class="wrap two two--top">
       <div class="stack stick"><h2 class="h-l">A car that drives you,<br /><em>or a car you drive.</em></h2><p class="body">Worth separating, because they solve different problems. A chauffeur removes the last hour of a journey. A vehicle on hire is for when the road itself is part of why you went.</p></div>
@@ -36,5 +38,5 @@ const faqs = [
       <Faq items={faqs} />
     </div>
   </section>
-  <Closing title="Say what you want <em>to be driving.</em>" />
+  <Closing title="Say what you want <em>to be driving.</em>" cta="Request a car" href="#book" />
 </Site>

@@ -1,0 +1,71 @@
+---
+// Request for a car to drive (or a chauffeured one) at the destination. Posts to the Netlify form "car-hire".
+import NameFields from './NameFields.astro';
+import PhoneField from './PhoneField.astro';
+import { cars } from '../data/cars';
+import { places } from '../data/places';
+const ul = (id: string, groups: { group: string; items: { name: string; area: string }[] }[]) =>
+  `<ul class="pl" id="${id}" role="listbox" hidden>` + groups.map((g) => `<li class="pl__g" role="presentation">${g.group}</li>` + g.items.map((i) => `<li class="pl__o" role="option" data-v="${i.name}"><b>${i.name}</b><span>${i.area}</span></li>`).join('')).join('') + `</ul>`;
+const where = places.filter((g) => ['Private terminals', 'Airports', 'Hotels'].includes(g.group));
+const ulPlace = (id: string) => `<ul class="pl" id="${id}" role="listbox" hidden>` + where.map((g) => `<li class="pl__g" role="presentation">${g.group}</li>` + g.items.map((p) => `<li class="pl__o" role="option" data-v="${p.name}, ${p.area}"><b>${p.name}</b><span>${p.area}</span></li>`).join('')).join('') + `</ul>`;
+const modes = [['Self-drive', 'You drive, insured in your name'], ['Chauffeured', 'The same car, with a driver'], ['Both', 'A driver for some days or legs']];
+const ages = ['30 to 69', '25 to 29', '21 to 24', '70 or over'];
+const drivers = ['Just me', '1 additional driver', '2 additional drivers'];
+const budgets = ['Flexible', 'Up to £500 a day', '£500 to £1,000 a day', '£1,000 to £2,500 a day', 'Over £2,500 a day'];
+const extras = ['Private jet', 'Chauffeur for evenings', 'Hotel', 'A second car for luggage', 'A driving route planned'];
+---
+<section class="sec pine" id="book">
+  <div class="wrap">
+    <div class="rsv__head">
+      <h2 class="h-l">Request <em>a car.</em></h2>
+      <p class="lede">Name the car, or the kind of car, and where you want it. We confirm the exact vehicle, the insurance and the deposit before anything is booked.</p>
+    </div>
+    <form name="car-hire" method="POST" action="/thanks/" data-netlify="true" netlify-honeypot="company-url" class="form htl">
+      <input type="hidden" name="form-name" value="car-hire" />
+      <p class="sr"><label>Leave this empty <input name="company-url" tabindex="-1" autocomplete="off" /></label></p>
+      <div class="fields">
+        <div class="field full"><label for="c-car">Car</label><input id="c-car" name="car" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="pl-car" autocomplete="off" placeholder="Start typing: Rolls-Royce Cullinan, Ferrari, Range Rover…" required /><Fragment set:html={ul('pl-car', cars)} /></div>
+        <div class="field full"><label for="c-second">Second choice (optional)</label><input id="c-second" name="second-choice" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="pl-car2" autocomplete="off" placeholder="In case the first is taken" /><Fragment set:html={ul('pl-car2', cars)} /></div>
+        <fieldset class="field full"><legend class="legend">Who drives</legend><div class="opts opts--3">{modes.map(([m, s], i) => <label class="opt"><input type="radio" name="driving" value={m} checked={i === 0} /><span><b>{m}</b><small>{s}</small></span></label>)}</div></fieldset>
+        <div class="field"><label for="c-from">Deliver to</label><input id="c-from" name="deliver-to" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="pl-cfrom" autocomplete="off" placeholder="An airport, terminal, hotel or address" required /><Fragment set:html={ulPlace('pl-cfrom')} /></div>
+        <div class="field"><label for="c-to">Collect from</label><input id="c-to" name="collect-from" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="pl-cto" autocomplete="off" placeholder="Same place, unless you say otherwise" /><Fragment set:html={ulPlace('pl-cto')} /></div>
+        <div class="field"><label for="c-start">Start</label><input id="c-start" name="start" type="datetime-local" required /></div>
+        <div class="field"><label for="c-end">Finish</label><input id="c-end" name="finish" type="datetime-local" required /></div>
+        <div class="field" data-self><label for="c-age">Main driver's age</label><select id="c-age" name="driver-age">{ages.map((o) => <option>{o}</option>)}</select></div>
+        <div class="field" data-self><label for="c-drivers">Other drivers</label><select id="c-drivers" name="other-drivers">{drivers.map((o) => <option>{o}</option>)}</select></div>
+        <div class="field" data-self><label for="c-licence">Licence issued in</label><input id="c-licence" name="licence-country" placeholder="United Kingdom" /></div>
+        <div class="field"><label for="c-budget">Budget</label><select id="c-budget" name="budget">{budgets.map((o) => <option>{o}</option>)}</select></div>
+        <fieldset class="field full"><legend class="legend">Also arrange</legend><div class="chips">{extras.map((e) => <label class="chip"><input type="checkbox" name="also-arrange" value={e} /><span>{e}</span></label>)}</div></fieldset>
+        <NameFields id="c" />
+        <PhoneField id="c-tel" label="Telephone or WhatsApp" required />
+        <div class="field"><label for="c-email">Email</label><input id="c-email" name="email" type="email" autocomplete="email" /></div>
+        <div class="field full"><label for="c-notes">Anything else</label><textarea id="c-notes" name="notes" placeholder="A colour, child seats, roof boxes or ski racks, a route you have in mind. Optional."></textarea></div>
+      </div>
+      <div class="acts"><button class="btn" type="submit">Request the car</button><span class="small">Nothing is booked until you confirm the car, insurance and deposit in writing.</span></div>
+    </form>
+  </div>
+</section>
+<style is:global>
+.htl{max-width:1080px;margin-top:clamp(40px,5vw,64px)}
+.htl input[type=datetime-local],.htl select{color-scheme:dark}
+.htl fieldset.field{border:0;padding:0;margin:0}
+.htl .chips{margin-top:8px}
+.htl .opts--3{grid-template-columns:repeat(3,1fr);margin-top:8px}
+.htl .opt input:checked+span small{color:#5E6B64}
+@media (max-width:700px){.htl .opts--3{grid-template-columns:1fr}}
+.htl .field[hidden]{display:none}
+</style>
+<script>
+  import { suggest } from '../scripts/suggest';
+  const form = document.querySelector<HTMLFormElement>('form[name="car-hire"]')!;
+  suggest(form);
+  const $ = (id: string) => document.getElementById(id) as HTMLInputElement;
+  // driver questions only matter when someone is driving themselves
+  const paint = () => { const m = form.querySelector<HTMLInputElement>('input[name="driving"]:checked')!.value; form.querySelectorAll<HTMLElement>('[data-self]').forEach((f) => (f.hidden = m === 'Chauffeured')); };
+  form.addEventListener('change', (e) => { if ((e.target as HTMLInputElement).name === 'driving') paint(); });
+  paint();
+  // finish can never be before start
+  $('c-start').addEventListener('change', () => { $('c-end').min = $('c-start').value; if ($('c-end').value && $('c-end').value < $('c-start').value) $('c-end').value = ''; });
+  const q = new URLSearchParams(location.search);
+  if (q.get('car')) $('c-car').value = q.get('car')!;
+</script>
