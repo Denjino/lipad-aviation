@@ -30,6 +30,7 @@ The whole site carries `noindex` until the domain is live. Remove it from `src/l
 | Chauffeur reservation form (on `/transfers/#reserve`, Chinese at `/zh-hk/chauffeur/`, `/zh-cn/chauffeur/`) | `src/components/Reserve.astro`; place suggestions in `src/data/places.ts` |
 | Hotel request form (on `/hotels/#book`) | `src/components/HotelBook.astro`; hotel suggestions in `src/data/hotels.ts` |
 | Car request form (on `/vehicles/#book`) | `src/components/CarBook.astro`; car suggestions in `src/data/cars.ts` |
+| Empty legs listed on `/empty-legs/` | Google Sheet "Lipad empty legs (website)", published as CSV; URL in `src/data/site.ts` → `emptyLegsCsv`. Rows with Show = Yes and a date (dd/mm/yyyy) from today appear within minutes |
 | Phone numbers with country code | `src/components/PhoneField.astro`; codes in `src/data/dialling.ts` |
 | Title, first name and surname on every form | `src/components/NameFields.astro` |
 | Chinese interface strings | `src/data/i18n.ts` |

@@ -119,6 +119,10 @@ export const routes: Route[] = [
   { slug: 'london-to-milan', from: EGLF, to: { code: 'LIML', city: 'Milan', airport: 'Linate' }, km: 980, block: 'c. 1h 45m', category: 'Light jet', examples: 'Phenom 300, Citation CJ4', seats: '6 to 8 seats', timeChange: 'Milan is 1h ahead', title: 'London to Milan, city-centre to city-centre.', lead: 'Linate sits inside the city. Design week and fashion weeks book up well ahead.', image: 'hangar' },
 ];
 
+// Empty legs listed on /empty-legs/, read in the visitor's browser from this Google Sheet ("Lipad empty legs (website)"),
+// published to the web as CSV. Rows with Show = Yes and a date from today on appear within a few minutes of an edit.
+export const emptyLegsCsv = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vTfq1VF0ewi-OqjHwATThHnsTIkY1HDNsxufrea-5ZL18Qh3CwOtLvI9OU_SqAqdVyFtlAGBmglQhgb/pub?output=csv';
+
 // Indicative UK market rates per flying hour, shown on the homepage and the private jets page.
 // Only categories with confirmed figures carry numbers; the rest say so.
 export const rates: [string, string, [number, number] | null][] = [

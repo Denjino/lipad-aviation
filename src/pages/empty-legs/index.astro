@@ -2,6 +2,7 @@
 import NameFields from '../../components/NameFields.astro';
 import Site from '../../layouts/Site.astro';
 import Faq from '../../components/Faq.astro';
+import { emptyLegsCsv } from '../../data/site';
 // Sample rows show the format only. Live legs are shared with members and on request.
 const pool = [
   ['EGLF', 'LSGG', 'London to Geneva', 'Within 3 days', 'Light jet', '7'],
@@ -26,13 +27,22 @@ const faqs = [
       <div class="ph__copy">
         <h1 class="h-p">An aircraft already<br /><em>flying your way.</em></h1>
         <p class="lede">An empty leg is a flight an aircraft is making without passengers, repositioning after a charter or returning to base. It costs less, and bends less, than a charter built around you.</p>
-        <div class="acts"><a class="btn" href="#register">Register your dates</a><a class="link" href="/membership/">Members hear first</a></div>
+        <div class="acts"><a class="btn" href="#available">See available flights</a><a class="link" href="#register">Register your dates</a></div>
       </div>
       <div class="board rvx" data-norv aria-label="Example empty-leg listings">
         <div class="board__top"><span class="tag"><i class="live-dot"></i>The format members receive</span><span class="mono">Example, not live availability</span></div>
         {pool.slice(0, 5).map((r) => (
           <div class="board__row"><span class="mono c">{r[0]} to {r[1]}</span><span class="r">{r[2]}</span><span class="mono w">{r[3]}</span><span class="mono a">{r[4]} · up to {r[5]}</span></div>
         ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="available">
+    <div class="wrap">
+      <div class="two"><h2 class="h-l">Available<br /><em>now.</em></h2><p class="lede">Whole aircraft, priced for the flight, not per seat. Every leg is confirmed with the operator before you pay, and can change if the charter behind it does.</p></div>
+      <div class="legs gap-l" data-csv={emptyLegsCsv} aria-live="polite">
+        <p class="legs__msg mono">Checking today’s flights…</p>
       </div>
     </div>
   </section>
@@ -58,6 +68,7 @@ const faqs = [
         <input type="hidden" name="form-name" value="empty-legs" />
         <p class="sr"><label>Leave this empty <input name="company-url" tabindex="-1" autocomplete="off" /></label></p>
         <div class="fields">
+          <input type="hidden" name="flight-requested" id="l-leg" value="" />
           <div class="field full"><label for="l-routes">Routes you would consider</label><input id="l-routes" name="routes" placeholder="London to anywhere in the Alps" required /></div>
           <div class="field"><label for="l-dates">Dates</label><input id="l-dates" name="dates" placeholder="Any weekend in March" /></div>
           <div class="field"><label for="l-pax">Guests</label><input id="l-pax" name="guests" inputmode="numeric" placeholder="How many" /></div>
@@ -75,6 +86,20 @@ const faqs = [
 </Site>
 
 <style is:global>
+.btn--sm{min-height:0;padding:11px 16px;font-size:14px}
+.legs{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px}
+.legs__msg{grid-column:1/-1;color:var(--muted);padding:26px 0;border-top:1px solid var(--hair)}
+.legs__empty{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:18px 32px;align-items:center;justify-content:space-between;padding:28px 0;border-block:1px solid var(--hair)}
+.legs__empty p{margin:0;max-width:34em}
+.leg{display:flex;flex-direction:column;gap:6px;border:1px solid var(--hair);border-radius:3px;padding:22px 22px 20px;background:#fff}
+.leg__when{color:var(--accent)}
+.leg__route{font:300 28px/1.15 var(--serif);margin:2px 0 0}
+.leg__ap{color:var(--muted);font-size:14px}
+.leg__ac{margin-top:10px;font-size:15px}
+.leg__note{color:var(--muted);font-size:14px}
+.leg__foot{margin-top:auto;padding-top:16px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;border-top:1px solid var(--hair)}
+.leg__price{font:400 22px/1 var(--serif)}
+.leg__price small{display:block;font:400 12px/1.4 var(--mono);color:var(--muted);margin-top:4px}
 .board{border:1px solid var(--on-hair);border-radius:3px;padding:22px clamp(18px,2.2vw,30px) 8px;background:rgba(255,255,255,.025)}
 .board__top{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;color:var(--on-m);padding-bottom:18px;border-bottom:1px solid var(--on-hair)}
 .board__top .mono{font-size:12px}
@@ -104,4 +129,62 @@ const faqs = [
     [...row.children].forEach((c, i) => setTimeout(() => settle(c, vals[i]), i * 90));
     at += 2; next++;
   }, 2600);
+</script>
+<script>
+  // Empty legs from the published Google Sheet. Read on each visit; Google refreshes the published copy every few minutes.
+  const box = document.querySelector<HTMLElement>('.legs')!;
+  const esc = (s: string) => s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]!);
+  function csv(text: string): string[][] {
+    const rows: string[][] = []; let row: string[] = [], cell = '', q = false;
+    for (let i = 0; i < text.length; i++) {
+      const c = text[i];
+      if (q) { if (c === '"') { if (text[i + 1] === '"') { cell += '"'; i++; } else q = false; } else cell += c; }
+      else if (c === '"') q = true;
+      else if (c === ',') { row.push(cell); cell = ''; }
+      else if (c === '\n' || c === '\r') { if (c === '\r' && text[i + 1] === '\n') i++; row.push(cell); rows.push(row); row = []; cell = ''; }
+      else cell += c;
+    }
+    if (cell || row.length) { row.push(cell); rows.push(row); }
+    return rows;
+  }
+  // dd/mm/yyyy (how dates are typed in the sheet), or yyyy-mm-dd
+  function day(s: string): Date | null {
+    s = s.trim(); let m;
+    if ((m = s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/))) return new Date(+m[1], +m[2] - 1, +m[3]);
+    if ((m = s.match(/^(\d{1,2})[\/.\-](\d{1,2})[\/.\-](\d{2,4})/))) return new Date(+m[3] < 100 ? 2000 + +m[3] : +m[3], +m[2] - 1, +m[1]);
+    const d = new Date(s); return isNaN(+d) ? null : d;
+  }
+  const empty = () => {
+    box.innerHTML = `<div class="legs__empty"><p class="lede">No empty legs are listed right now. They come and go within days, so tell us the routes you fly and we will send you the next one.</p><a class="btn" href="#register">Register your routes</a></div>`;
+  };
+  (async () => {
+    try {
+      const res = await fetch(box.dataset.csv + '&t=' + Math.floor(Date.now() / 60000), { cache: 'no-store' });
+      if (!res.ok) throw new Error(String(res.status));
+      const [head, ...body] = csv(await res.text());
+      const col = (name: string) => head.findIndex((h) => h.trim().toLowerCase() === name);
+      const C = { show: col('show'), from: col('from'), fromAp: col('from airport'), to: col('to'), toAp: col('to airport'), date: col('date'), time: col('departure time'), ac: col('aircraft'), cat: col('category'), seats: col('seats'), price: col('price gbp'), note: col('notes') };
+      const v = (r: string[], k: keyof typeof C) => (C[k] >= 0 ? (r[C[k]] ?? '').trim() : '');
+      const today = new Date(); today.setHours(0, 0, 0, 0);
+      const legs = body
+        .map((r) => ({ r, d: day(v(r, 'date')) }))
+        .filter(({ r, d }) => /^y/i.test(v(r, 'show')) && v(r, 'from') && v(r, 'to') && d && d >= today)
+        .sort((a, b) => +a.d! - +b.d!);
+      if (!legs.length) return empty();
+      const gbp = (s: string) => { const n = parseFloat(s.replace(/[^\d.]/g, '')); return n > 0 ? '£' + n.toLocaleString('en-GB', { maximumFractionDigits: 0 }) : ''; };
+      box.innerHTML = legs.map(({ r, d }) => {
+        const when = d!.toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' }) + (v(r, 'time') ? ' · ' + v(r, 'time') : '');
+        const ac = [v(r, 'ac'), v(r, 'cat'), v(r, 'seats') ? 'up to ' + v(r, 'seats') + ' guests' : ''].filter(Boolean).join(' · ');
+        const ap = [v(r, 'fromAp'), v(r, 'toAp')].filter(Boolean).join(' to ');
+        const price = gbp(v(r, 'price'));
+        const label = `${v(r, 'from')} to ${v(r, 'to')}, ${v(r, 'date')}${v(r, 'time') ? ' ' + v(r, 'time') : ''}${v(r, 'ac') ? ', ' + v(r, 'ac') : ''}${price ? ', ' + price : ''}`;
+        return `<article class="leg"><span class="mono leg__when">${esc(when)}</span><h3 class="leg__route">${esc(v(r, 'from'))} to ${esc(v(r, 'to'))}</h3>${ap ? `<span class="leg__ap">${esc(ap)}</span>` : ''}${ac ? `<span class="leg__ac">${esc(ac)}</span>` : ''}${v(r, 'note') ? `<span class="leg__note">${esc(v(r, 'note'))}</span>` : ''}<div class="leg__foot"><span class="leg__price">${price ? esc(price) + '<small>whole aircraft, one way</small>' : 'Price on request'}</span><a class="btn btn--sm" href="#register" data-leg="${esc(label)}" data-dates="${esc(v(r, 'date'))}">Request this flight</a></div></article>`;
+      }).join('');
+      box.querySelectorAll<HTMLAnchorElement>('[data-leg]').forEach((a) => a.addEventListener('click', () => {
+        (document.getElementById('l-leg') as HTMLInputElement).value = a.dataset.leg!;
+        (document.getElementById('l-routes') as HTMLInputElement).value = a.dataset.leg!;
+        (document.getElementById('l-dates') as HTMLInputElement).value = a.dataset.dates!;
+      }));
+    } catch { empty(); }
+  })();
 </script>
