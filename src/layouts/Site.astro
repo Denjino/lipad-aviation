@@ -21,7 +21,7 @@ const { title, description, lang = 'en', current = '', solid = false, image = '/
 const s = t[lang];
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const home = lang === 'en' ? '/' : `/${lang.toLowerCase()}/`;
-const order = ['Private jets', 'Helicopters', 'Empty legs', 'Membership', 'The journey', 'Routes', 'Chauffeur'];
+const order = ['Private jets', 'Helicopters', 'Empty legs', 'Membership', 'Hotels & cars', 'Routes', 'Chauffeur'];
 const label = (l: string) => (lang === 'en' ? l : s.nav[order.indexOf(l)] ?? l);
 // Chinese visitors get the translated chauffeur page; everything else is English for now
 const href = (h: string) => (lang !== 'en' && h === '/transfers/' ? `${home}chauffeur/` : h);

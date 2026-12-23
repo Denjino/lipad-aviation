@@ -18,11 +18,8 @@ const ox = C.x(EGLF.lon), oy = C.y(EGLF.lat);
 
 const day = [
   { t: '08:10', n: 'Your door', d: 'The car is outside, and the driver knows the flight, not just a pickup time.', img: 'door', alt: 'A chauffeur waiting beside a dark green car outside a London townhouse' },
-  { t: '09:05', n: 'Private terminal', d: 'Arrive minutes before, not hours. No queue, no hall, no announcement.', img: 'terminal', alt: 'A quiet private terminal lounge looking onto the apron' },
-  { t: '09:25', n: 'Wheels up', d: 'Your aircraft, your departure time. If you run late, it waits.', img: 'apron', alt: 'A private jet on the apron in morning light with the airstair down' },
   { t: '10:10', n: 'In the cabin', d: 'Set to your brief before you board, down to the tea.', img: 'cabin', alt: 'A tea service on a walnut table beside an aircraft window above the clouds' },
   { t: '11:55', n: 'At the steps', d: 'The closest field, not the biggest, with the car at the aircraft.', img: 'arrival', alt: 'A couple walking from a private jet to a waiting car' },
-  { t: '13:00', n: 'The reason you came', d: 'Lunch on the terrace, keys already held. This was the point.', img: 'lunch', alt: 'A lunch table on a terrace above Lake Geneva' },
 ];
 // Guide prices: flying time one way at the indicative hourly rate for the route's lighter category
 const light = rates[0][2]!, mid = rates[1][2]!, r50 = (n: number) => Math.round(n / 50) * 50, gbp = (n: number) => '£' + r50(n).toLocaleString('en-GB');
@@ -30,6 +27,15 @@ const guide = ['london-to-paris', 'london-to-geneva', 'london-to-milan', 'london
   const r = routes.find((x) => x.slug === s)!, h = mins(r.block) / 60, rate = /^(Very light|Light)/.test(r.category) ? light : mid;
   return { slug: s, city: r.to.city, block: tidy(r.block), cat: r.category, lo: gbp(h * rate[0]), hi: gbp(h * rate[1]) };
 });
+// What Lipad arranges, each straight to its form
+const offer = [
+  ['Private jets', 'Your aircraft, your time, from the closest field.', '/private-jets/', 'Plan a flight', 'apron'],
+  ['Empty legs', 'An aircraft already flying the route, for less.', '/empty-legs/#available', 'See flights', 'taxi'],
+  ['Helicopters', 'Over the traffic, or onto the mountain.', '/helicopters/', 'Plan a transfer', 'heli'],
+  ['Chauffeur', 'Airports, evenings and days by the hour in London.', '/transfers/#reserve', 'Reserve a car', 'door'],
+  ['Hotels', 'The room, held around your arrival.', '/hotels/#book', 'Request a stay', 'hotel'],
+  ['Cars to drive', 'Something waiting at the terminal.', '/vehicles/#book', 'Request a car', 'cars'],
+];
 const tabs = [['Private jet', '/private-jets/', true], ['Helicopter', '/enquire/?service=Helicopter', false], ['Chauffeur', '/transfers/#reserve', false], ['Hotel', '/hotels/#book', false]] as const;
 const examples = ['London to Geneva, Friday morning, four of us', 'Nice next Thursday for two, back Sunday', 'Hong Kong on 12 December, six guests', 'Farnborough to Ibiza tomorrow evening, eight of us'];
 ---
@@ -51,7 +57,31 @@ const examples = ['London to Geneva, Friday morning, four of us', 'Nice next Thu
     </div>
   </section>
 
-  <!-- 2. One day, door to door -->
+  <!-- 2. What we arrange -->
+  <section class="sec" id="arrange">
+    <div class="wrap">
+      <div class="two"><h2 class="h-l">Everything between<br /><em>your door and theirs.</em></h2><p class="lede">One broker for the flight and everything around it. We own no aircraft, so there is no fleet steering the advice.</p></div>
+      <div class="offer gap-l">
+        {offer.map(([h, d, href, cta, img]) => (<a class="offer__i" href={href}><div class="offer__f"><img src={`/images/n/${img}-900.webp`} alt="" loading="lazy" /></div><h3>{h}</h3><p>{d}</p><span class="link">{cta}</span></a>))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Guide prices, before anyone asks -->
+  <section class="sec bone" id="prices">
+    <div class="wrap two two--top">
+      <div class="stack stick"><h2 class="h-l">What it costs,<br /><em>before you ask.</em></h2><p class="lede" style="max-width:24em">Most charter sites make you enquire to see a number. Here is the guide, worked from what the market charges per flying hour.</p><a class="link" href="/private-jets/#cost">How charter is priced</a></div>
+      <div>
+        <div class="gp">
+          {guide.map((g) => <a class="gp__r" href={`/routes/${g.slug}/`}><span class="gp__c">London to {g.city}</span><span class="mono gp__b">{g.block} · {g.cat.toLowerCase()}</span><span class="gp__p">{g.lo} to {g.hi}</span></a>)}
+          <a class="gp__r" href="/transfers/#reserve"><span class="gp__c">Chauffeur in London</span><span class="mono gp__b">Airports, hotels, by the hour</span><span class="gp__p">Fixed fare, in writing</span></a>
+        </div>
+        <p class="note" style="padding-top:16px">Guide for the flying time one way, at indicative UK rates of {rates[0][1]} (light) and {rates[1][1]} (midsize) per hour. Positioning, airport fees, catering and VAT can add to it; your quote names the aircraft, the operator and every inclusion.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. One day, door to door -->
   <section class="story" id="story" style={`--n:${day.length}`}>
     <div class="story__stage">
       <div class="story__head">
@@ -78,27 +108,6 @@ const examples = ['London to Geneva, Friday morning, four of us', 'Nice next Thu
           <path class="profile__done" clip-path="url(#pc)" d="M0,120 L400,120 C480,120 520,24 600,24 L690,24 C740,24 760,120 810,120 L1200,120" />
         </svg>
         <span class="profile__dot" id="profDot"><i></i><b class="mono" id="profAlt">On the ground</b></span>
-      </div>
-    </div>
-  </section>
-
-  <!-- 3. The desk -->
-  <section class="sec pine" id="desk">
-    <div class="wrap two two--top">
-      <div class="stack stick" style="gap:26px">
-        <h2 class="h-l">Software does the searching.<br /><em>A broker makes the call.</em></h2>
-        <p class="lede">The tedious part of a charter is checking. We have automated the checking, so the person who knows you spends their time on the decision.</p>
-      </div>
-      <div class="log rvx" data-norv>
-        <div class="log__top"><span class="live"><i></i>Charter desk, London</span><span class="mono" id="deskClock">09:02</span></div>
-        <div class="market" id="market">{Array.from({ length: 84 }, () => <i></i>)}</div>
-        <ol class="steps" id="steps">
-          <li><span class="mono">09:02</span><div><h3>Request received</h3><p>Your sentence, read as a flight plan.</p></div></li>
-          <li><span class="mono">09:03</span><div><h3>The market, searched</h3><p>Availability, positioning and empty legs across licensed operators.</p></div></li>
-          <li><span class="mono">09:06</span><div><h3>Every candidate, checked</h3><p>Operator certificate, insurance, crew duty and slots for your date.</p></div></li>
-          <li><span class="mono">09:20</span><div><h3>Your broker calls</h3><p>A short list, the operator named, and a view on which to take.</p></div></li>
-        </ol>
-        <p class="note" style="margin-top:10px">Shown for illustration. Timings vary by request.</p>
       </div>
     </div>
   </section>
@@ -131,48 +140,6 @@ const examples = ['London to Geneva, Friday morning, four of us', 'Nice next Thu
         ))}
       </div>
       <div class="routes__foot"><p class="small">Typical flight times. Your broker confirms routing for your date.</p><div class="acts"><a class="link" href="/private-jets/#cost">What charter costs</a><a class="link" href="/routes/">All routes from London</a></div></div>
-    </div>
-  </section>
-
-  <!-- Guide prices, before anyone asks -->
-  <section class="sec bone" id="prices">
-    <div class="wrap two two--top">
-      <div class="stack stick"><h2 class="h-l">What it costs,<br /><em>before you ask.</em></h2><p class="lede" style="max-width:24em">Most charter sites make you enquire to see a number. Here is the guide, worked from what the market charges per flying hour.</p><a class="link" href="/private-jets/#cost">How charter is priced</a></div>
-      <div>
-        <div class="gp">
-          {guide.map((g) => <a class="gp__r" href={`/routes/${g.slug}/`}><span class="gp__c">London to {g.city}</span><span class="mono gp__b">{g.block} · {g.cat.toLowerCase()}</span><span class="gp__p">{g.lo} to {g.hi}</span></a>)}
-          <a class="gp__r" href="/transfers/#reserve"><span class="gp__c">Chauffeur in London</span><span class="mono gp__b">Airports, hotels, by the hour</span><span class="gp__p">Fixed fare, in writing</span></a>
-          <a class="gp__r" href="/membership/"><span class="gp__c">Membership</span><span class="mono gp__b">Empty legs first, preferences on file</span><span class="gp__p">From {tiers[0].price} a year</span></a>
-        </div>
-        <p class="note" style="padding-top:16px">Guide for the flying time one way, at indicative UK rates of {rates[0][1]} (light) and {rates[1][1]} (midsize) per hour. Positioning, airport fees, catering and VAT can add to it; your quote names the aircraft, the operator and every inclusion.</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- 5. Three ways to fly -->
-  <section class="sec bone">
-    <div class="wrap two two--top">
-      <div class="stack"><h2 class="h-l">Charter it, catch it,<br /><em>or keep it close.</em></h2><p class="lede" style="max-width:22em">We own no aircraft, so there is no fleet steering the advice.</p></div>
-      <div class="list">
-        <a class="item" href="/private-jets/"><span class="mono">01</span><h3>Private charter</h3><p>Your aircraft, your time, your airport.</p></a>
-        <a class="item" href="/empty-legs/"><span class="mono">02</span><h3>Empty legs</h3><p>An aircraft already flying the route, at a lower rate. Fixed times.</p></a>
-        <a class="item" href="/membership/"><span class="mono">03</span><h3>Membership</h3><p>Empty legs first, preferences on file. From {tiers[0].price} a year.</p></a>
-      </div>
-    </div>
-  </section>
-
-  <section class="sec" style="padding-bottom:0">
-    <div class="pair">
-      <a class="cap" href="/helicopters/"><div class="fig"><img src="/images/n/heli.webp" alt="A helicopter landing beside an alpine chalet" loading="lazy" /></div><div class="cap__t"><h3>Helicopters for the last hour.</h3><p>Over the traffic, or onto a mountain with no runway.</p><span class="link">Helicopters</span></div></a>
-      <a class="cap" href="/journey/"><div class="fig"><img src="/images/n/villa-900.webp" alt="A villa terrace and pool above the sea" loading="lazy" /></div><div class="cap__t"><h3>Somewhere to arrive.</h3><p>The car, the house and the reason, held by the same person.</p><span class="link">The whole journey</span></div></a>
-    </div>
-  </section>
-
-  <!-- Chauffeur on its own -->
-  <section class="sec">
-    <div class="wrap two">
-      <h2 class="h-l">Only need the car?<br /><em>Reserve a chauffeur.</em></h2>
-      <div class="stack"><p class="lede">Airport collections, evenings and days by the hour across London, met at the terminal or the aircraft steps. A fixed fare, agreed in writing before you travel.</p><div class="acts"><a class="btn" href="/transfers/#reserve">Reserve a chauffeur</a><a class="link" href="/transfers/">How it works</a></div></div>
     </div>
   </section>
 
@@ -241,6 +208,15 @@ const examples = ['London to Geneva, Friday morning, four of us', 'Nice next Thu
 .alerts .lede{margin-bottom:8px}
 .alerts__row{display:grid;grid-template-columns:1fr 1fr;gap:0 32px}
 @media (max-width:900px){.gp__r{grid-template-columns:1fr auto}.gp__b{grid-column:1/-1;grid-row:2}.alerts__row{grid-template-columns:1fr}.tabs a{font-size:13.5px;padding:7px 11px}}
+.offer{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px 28px}
+.offer__i{display:flex;flex-direction:column;gap:6px;text-decoration:none}
+.offer__f{aspect-ratio:3/2;overflow:hidden;border-radius:2px;margin-bottom:10px;background:var(--bone)}
+.offer__f img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
+.offer__i:hover .offer__f img{transform:scale(1.04)}
+.offer__i h3{font:300 clamp(24px,2vw,30px)/1.15 var(--serif)}
+.offer__i p{color:var(--muted);font-size:15.5px;margin:0 0 6px}
+.offer__i .link{align-self:flex-start;margin-top:auto}
+@media (max-width:900px){.offer{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 14px}.offer__i h3{font-size:21px}.offer__i p{font-size:14px}.offer__f{margin-bottom:6px}}
 /* hero */
 .hero{background:var(--pine);color:var(--on);height:230vh;position:relative;--hair:var(--on-hair);--muted:var(--on-m)}
 .hero__vh{position:absolute;top:0;left:0;width:0;height:100vh;height:100svh;visibility:hidden;pointer-events:none}
@@ -337,7 +313,7 @@ const examples = ['London to Geneva, Friday morning, four of us', 'Nice next Thu
   .stages{margin-top:40px}
   .stage{opacity:1;grid-template-columns:58px 1fr;padding:22px 0;border-top:1px solid var(--hair)}
   .stage p{max-height:none;opacity:1;margin-top:6px}
-  .stage__img{display:block;margin-top:16px;aspect-ratio:4/3;width:100%;object-fit:cover;border-radius:2px}
+  .stage__img{display:block;margin-top:14px;aspect-ratio:16/9;width:100%;object-fit:cover;border-radius:2px}
   .market{grid-template-columns:repeat(14,1fr)}
   .routes__head{align-items:flex-start}.readout{text-align:left}
   .row{grid-template-columns:1fr auto;gap:4px 16px;padding:18px 0}
@@ -440,21 +416,6 @@ const examples = ['London to Geneva, Friday morning, four of us', 'Nice next Thu
     const grow = (t: number) => { intro = clamp((t - t0) / 1700); frame(); if (intro < 1) requestAnimationFrame(grow); };
     requestAnimationFrame(grow);
   }
-
-  /* ---------- The desk plays when it comes into view ---------- */
-  const mk = $$<HTMLElement>('#market i'), steps = $$<HTMLElement>('#steps li'), clock = $('#deskClock');
-  const keep = [5, 11, 19, 26, 33, 40, 47, 52, 58, 66, 71, 79], pick = [19, 47, 66];
-  const stepAt = (n: number) => { steps.forEach((s, i) => s.classList.toggle('is-on', i <= n)); clock.textContent = ['09:02', '09:03', '09:06', '09:20'][n]; };
-  let deskIn = false;
-  function play() {
-    mk.forEach((d) => (d.className = '')); stepAt(0);
-    const T = (ms: number, f: () => void) => setTimeout(f, calm ? 0 : ms);
-    T(1300, () => { stepAt(1); mk.forEach((d, i) => T(i * 16, () => d.classList.add('s'))); });
-    T(3600, () => { stepAt(2); mk.forEach((d, i) => d.classList.add(keep.includes(i) ? 'ok' : 'out')); });
-    T(5600, () => { stepAt(3); pick.forEach((i) => mk[i].classList.add('pick')); });
-    if (!calm) T(11500, () => { if (deskIn) play(); });
-  }
-  new IntersectionObserver(([e]) => { const was = deskIn; deskIn = e.isIntersecting; if (deskIn && !was) play(); }, { threshold: 0.35 }).observe($('.log'));
 
   /* ---------- Routes ---------- */
   const chart = $('#chart'), rows = $$<HTMLAnchorElement>('.row'), roNow = $('#roNow'), roLine = $('#roLine');

@@ -12,7 +12,7 @@ export const contact = {
 export const nav = [
   { href: '/private-jets/', label: 'Private jets' },
   { href: '/helicopters/', label: 'Helicopters' },
-  { href: '/journey/', label: 'The journey' },
+  { href: '/journey/', label: 'Hotels & cars' },
   { href: '/transfers/', label: 'Chauffeur' },
   { href: '/routes/', label: 'Routes' },
   { href: '/membership/', label: 'Membership' },
